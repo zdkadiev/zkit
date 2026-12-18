@@ -6,6 +6,7 @@ To add a prefix: add it here, to its step's template, and to the list in flow/SK
 """
 
 IDS = {   # prefix: (owner document, what it names)
+    "DM": ("domain.md", "domain concept"), "DL": ("domain.md", "domain relation"),
     "FR": ("requirements.md", "functional requirement"), "NFR": ("requirements.md", "non-functional requirement"),
     "C": ("requirements.md", "constraint"), "P": ("requirements.md", "precondition or deferred validation"),
     "Q": ("requirements.md", "conflict, risk or open question"),

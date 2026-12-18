@@ -8,7 +8,7 @@ import os, re, sys, shutil
 
 d = next((a for a in sys.argv[1:] if not a.startswith("--")), ".")
 STEPS = ["concept", "requirements", "resource-math", "ux", "contracts", "data", "architecture", "mechanics", "resilience", "roadmap"]
-FILES = {s + ".md" for s in STEPS} | {"decisions.md"}
+FILES = {s + ".md" for s in STEPS} | {"decisions.md", "domain.md"}
 DIRS = {"resource-math", "contracts", "mechanics", "resilience", "roadmap", "diagrams", "research", "checks", "appendix"}
 TARGET = {"concept": 2500, "requirements": 3500, "resource-math": 3000, "ux": 2500, "contracts": 5000, "data": 3000, "architecture": 4500, "mechanics": 4500, "resilience": 5000, "roadmap": 4500}
 MOVES = {"resource_model.py": "resource-math/model.py", "resilience_model.py": "resilience/model.py"}

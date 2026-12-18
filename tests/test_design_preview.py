@@ -65,6 +65,27 @@ Path(sys.argv[sys.argv.index("-o") + 1]).write_text('<svg xmlns="http://www.w3.o
             process.communicate(timeout=10)
 
     @unittest.skipUnless(PANDOC, "preview integration requires local pandoc")
+    def test_domain_before_architecture_needs_no_likec4_or_published_views(self):
+        self.project = self.root / "early"
+        self.project.mkdir()
+        template = ROOT / "skills/domain/references/domain-template.md"
+        example = template.read_text().split("## Example\n\n")[1].split("\n---\n")[0]
+        domain = self.project / "domain.md"
+        domain.write_text(example)
+        self.cli.unlink()
+        with self.server() as base:
+            with urlopen(base, timeout=3) as response:
+                html = response.read().decode()
+                self.assertIn('id="DL-1"', html)
+                self.assertIn('href="#DM-1"', html)
+                self.assertIn('src="/docs/_mermaid/', html)
+                self.assertIn("sandbox", response.headers["Content-Security-Policy"])
+            with urlopen(base.rsplit("/", 1)[0] + "/diagrams/DESIGN.md", timeout=3) as response:
+                self.assertIn('href="../domain.md#DM-1"', response.read().decode())
+        self.assertEqual(domain.read_text(), example)
+        self.assertFalse((self.project / "diagrams").exists())
+
+    @unittest.skipUnless(PANDOC, "preview integration requires local pandoc")
     def test_viewer_inventory_legacy_source_contracts_and_model(self):
         architecture = self.project / "high-level-design.md"
         (self.project / "architecture.md").rename(architecture)

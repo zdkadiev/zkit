@@ -1,6 +1,6 @@
 ---
 name: requirements
-description: Turn a zkit concept document into a numbered, testable requirements specification. Reads the concept and decisions in docs/zkit/, drafts functional and non-functional requirements, constraints and load assumptions straight from the concept, then closes the gaps with one question at a time (numbers, priorities, v1 boundary), and writes docs/zkit/<project>/requirements.md with acceptance criteria and traceability back to the concept. Use this whenever the user wants requirements, an SRS, "what must the system do", acceptance criteria, NFRs/SLOs, a v1 scope cut, or says the concept is ready and asks for the next step — even if they never say "requirements". It states WHAT the system must do and HOW WELL, never how it is built.
+description: Turn the concept and decisions into testable functional and non-functional requirements, constraints, priorities, assumptions, acceptance criteria and traceability in requirements.md. Use for an SRS, NFRs/SLOs, a v1 scope cut, observable behaviour or the next stage after concepting. For modelling what terms mean in the world, use domain.
 ---
 
 # Requirements
@@ -8,6 +8,8 @@ description: Turn a zkit concept document into a numbered, testable requirements
 Take the concept document and produce **one file**: a numbered, testable statement of what the system must do and how well, precise enough that the next stage (`resource-math`) can be judged against it and the last stage (`roadmap`) can be traced to it. The concept said *what we'd build and why*; this step pins down *what exactly must be true when it is built*.
 
 Be a rigorous editor, not a stenographer. Concepts are vague on purpose; the value of this step is exposing what is still undecided (a missing number, two requirements that contradict, a "must" that is really a wish) while it is cheap to fix. Equally, don't invent precision: a number nobody can justify is worse than an honest "assumed, validate in pilot".
+
+If `domain.md` exists, use relevant DM and DL records to test terms, identity and scope against observable cases. Check their sources. A proposal or unanswered question alone cannot establish a Must. Cite the applicable records without requiring a domain stage.
 
 ## Who does what
 The main agent is assumed to be a strong frontier reasoning model (Opus-class) and owns the judgment: deriving requirements from the concept, spotting gaps and conflicts, choosing priorities and targets, the interview. Sub-agents only gather evidence (typical load of comparable products, legal or compliance duties, vendor limits) and never decide a requirement. Treat the steps as a shape, not a checklist: compress what adds nothing for this system, go deeper where it is risky.

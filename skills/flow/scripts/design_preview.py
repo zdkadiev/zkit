@@ -24,7 +24,7 @@ from preview_mermaid import MermaidPreview
 from record_anchors import add_record_anchors, content_lines
 
 
-DOCUMENTS = ("concept.md", "requirements.md", "decisions.md", "resource-math.md", "ux.md",
+DOCUMENTS = ("concept.md", "domain.md", "requirements.md", "decisions.md", "resource-math.md", "ux.md",
              "contracts.md", "data.md", "architecture.md", "high-level-design.md", "mechanics.md",
              "resilience.md", "roadmap.md")
 # Tables also carry plain paths in Spec and Verified by cells.
@@ -148,17 +148,29 @@ def build_preview(project, work, site, docs_url, likec4, pandoc, mmdc):
     inventory.parent.mkdir(parents=True, exist_ok=True)
     inventory.write_text(render_inventory(records, inventory), encoding="utf-8")
 
-    diagrams = work / "model"
-    diagrams.mkdir()
-    output = diagrams / "design.c4"
-    model, warnings = generate(records, output, docs_url)
-    for warning in warnings:
-        print(f"WARN: {warning}", file=sys.stderr)
-    output.write_text(model, encoding="utf-8")
-    run([likec4, "build", str(diagrams), "--output", str(site), "--base", "/",
-         "--use-hash-history", "--no-app-config", "--no-build-webcomponent"], cwd=work)
-    if not (site / "index.html").is_file():
-        raise ValueError("LikeC4 build produced no index.html")
+    has_domain = bool(records.of_kind("DM"))
+    domain_only = has_domain and not records.of_kind("B", "X")
+    if has_domain:
+        checker = Path(__file__).resolve().parents[2] / "domain/scripts/check_domain.py"
+        run([sys.executable, "-B", str(checker), str(sources), "--update"], cwd=work)
+    if not domain_only:
+        likec4 = executable(likec4, "likec4")
+        diagrams = work / "model"
+        diagrams.mkdir()
+        output = diagrams / "design.c4"
+        model, warnings = generate(records, output, docs_url)
+        for warning in warnings:
+            print(f"WARN: {warning}", file=sys.stderr)
+        output.write_text(model, encoding="utf-8")
+        run([likec4, "build", str(diagrams), "--output", str(site), "--base", "/",
+             "--use-hash-history", "--no-app-config", "--no-build-webcomponent"], cwd=work)
+        if not (site / "index.html").is_file():
+            raise ValueError("LikeC4 build produced no index.html")
+    navigation = ['<a href="/docs/diagrams/DESIGN.md">Design inventory</a>']
+    if not domain_only:
+        navigation.insert(0, '<a href="/">Interactive diagrams</a>')
+    if has_domain:
+        navigation.append('<a href="/docs/domain.md">Domain</a>')
     mermaid = MermaidPreview(site, mmdc)
     for path in sorted(sources.rglob("*")):
         if not path.is_file():
@@ -175,9 +187,9 @@ def build_preview(project, work, site, docs_url, likec4, pandoc, mmdc):
         title = escape(str(relative))
         html = (f'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" '
                 f'content="width=device-width,initial-scale=1"><title>{title}</title><style>{STYLE}</style>'
-                '</head><body><nav><a href="/">Interactive diagrams</a> · '
-                '<a href="/docs/diagrams/DESIGN.md">Design inventory</a></nav>' + body + '</body></html>')
+                '</head><body><nav>' + ' · '.join(navigation) + '</nav>' + body + '</body></html>')
         dest.write_text(html, encoding="utf-8")
+    return "docs/domain.md" if domain_only else ""
 
 
 class PreviewHandler(SimpleHTTPRequestHandler):
@@ -237,7 +249,6 @@ def main():
         project = args.project.resolve(strict=True)
         if not project.is_dir():
             raise ValueError(f"project is not a directory: {project}")
-        likec4 = executable(args.likec4, "likec4")
         pandoc = executable(args.pandoc, "pandoc")
         mmdc = executable(args.mmdc, "mmdc", optional=True)
         with tempfile.TemporaryDirectory(prefix="zkit-design-preview-") as directory:
@@ -246,8 +257,8 @@ def main():
             handler = partial(PreviewHandler, directory=str(site))
             with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
                 base = f"http://127.0.0.1:{server.server_port}/"
-                build_preview(project, work, site, base + "docs/", likec4, pandoc, mmdc)
-                print(f"Preview: {base}", flush=True)
+                start = build_preview(project, work, site, base + "docs/", args.likec4, pandoc, mmdc)
+                print(f"Preview: {base}{start}", flush=True)
                 server.serve_forever()
     except KeyboardInterrupt:
         return

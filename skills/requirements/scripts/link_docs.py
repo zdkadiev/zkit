@@ -101,7 +101,8 @@ rmp_p = P("roadmap.md")
 ct_p = P("contracts.md")
 dt_p = P("data.md")
 if_p = P("ux.md")
-design_paths = [path for path in (hld_p, ct_p, dt_p, mc_p, rm_p) if os.path.isfile(path)]
+domain_p = P("domain.md")
+design_paths = [path for path in (hld_p, ct_p, dt_p, mc_p, rm_p, domain_p) if os.path.isfile(path)]
 
 def publish_design_anchors():
     changed = 0
@@ -119,7 +120,7 @@ if anchors_only:
     sys.exit(0)
 
 rfiles = {re.match(rx("R"), os.path.basename(f)).group(0): f for f in glob.glob(P("research", "R-*.md"))}
-stage_docs = [p for p in (concept_p, req_p, rm_p, if_p, ct_p, dt_p, hld_p, mc_p, rs_p, rmp_p) if os.path.exists(p)]
+stage_docs = [p for p in (concept_p, domain_p, req_p, rm_p, if_p, ct_p, dt_p, hld_p, mc_p, rs_p, rmp_p) if os.path.exists(p)]
 
 # ---------- repair links that no longer resolve (after a migration or a rename)
 legacy_roots = [Path(d).resolve()]
@@ -266,7 +267,7 @@ for key, f in rfiles.items():
 print("linked: %s — %d stage documents, %d decisions, %d reports" % (os.path.basename(os.path.abspath(d)), len(stage_docs), len(d_ids()), len(rfiles)))
 
 # ---------- 5. verify ids against the registry: cited ids must exist in their owner, validations must be planned
-owner_p = {"requirements.md": req_p, "resource-math.md": rm_p, "ux.md": if_p, "contracts.md": ct_p, "data.md": dt_p,
+owner_p = {"domain.md": domain_p, "requirements.md": req_p, "resource-math.md": rm_p, "ux.md": if_p, "contracts.md": ct_p, "data.md": dt_p,
            "architecture.md": hld_p, "mechanics.md": mc_p, "resilience.md": rs_p, "roadmap.md": rmp_p}
 def nofence(text): return "\n".join(line for _, line in content_lines(text.splitlines()))
 docs_all = stage_docs + glob.glob(P("roadmap", "**", "*.md"), recursive=True) + list(rfiles.values()) + ([dec_p] if os.path.exists(dec_p) else [])
@@ -286,6 +287,8 @@ for path in design_paths:
 def owner_defs(pre, path):
     t = texts[path]
     if pre in ("P", "Q"): return set("%s-%s" % m for m in re.findall(BULLET % pre, t, re.M))
+    if path == domain_p:
+        return {rid for rid in design_ids[path] if rid.partition("-")[0] == pre}
     if pre in NAME_COLUMNS:
         found = {rid for rid in design_ids[path] if rid.partition("-")[0] == pre}
     else:

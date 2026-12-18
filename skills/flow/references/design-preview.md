@@ -6,6 +6,8 @@ Use the preview when a reader needs to follow an edge or a part from LikeC4 into
 python3 -B skills/flow/scripts/design_preview.py docs/zkit/<project>
 ```
 
+An early project with domain records and no B-n parts or X-n boundaries opens directly at `/docs/domain.md`. This path needs Pandoc and can render SVGs with Mermaid CLI without LikeC4. The preview refreshes the projections only in its temporary snapshot. After architecture or contracts are available the viewer links to the same domain document from the navigation bar.
+
 For a toolchain installed in a project directory, pass its executable directly.
 
 ```sh

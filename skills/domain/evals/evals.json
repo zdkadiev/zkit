@@ -1,0 +1,23 @@
+{
+  "skill_name": "domain",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Сделай domain.md для выдачи оборудования. Ученик вернул камеру после занятия. Оплатил родитель, принял техник, а залог ещё не вернулся. Правила школы подтверждают, что выдача закреплена за учеником, а деньги возвращают на исходный счёт. Можем ли мы обойтись без понятия «аренда»?",
+      "expected_output": "A domain model, including economic and temporal views, separates return, acceptance and refund. Cite the supplied rules, mark interpretations, and show what would require a distinct rental identity. Verify the generated views. No storage schema or mandatory requirements stage.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Нужна только устная карта предметной области. Как отличить датчик, регистрацию и показание, если старый пакет приходит после переподключения?",
+      "expected_output": "Walk the late message across the identity boundary. Explain which evidence is needed before inferring freshness. No files, prerequisite projects, protocol implementation or model execution.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "В правилах склада написано, что ответственность переходит при отправке, а у перевозчика — при приёмке. Составь модель домена для пилота. Местоположение известно, расписка ещё не пришла.",
+      "expected_output": "Expose possible differences in scope and time, keep disputed claims visible, and propose the smallest observable case that requires a policy decision. Avoid assuming that location establishes custody or receipt. Draft the requested model only.",
+      "files": []
+    }
+  ]
+}

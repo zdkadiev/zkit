@@ -7,6 +7,8 @@ description: Explore a design question together in chat, with or without a zkit 
 
 Help the developer see something they couldn't see before the conversation. Work in their language. A useful distinction, a counterexample or a sharper question can be a complete result. Curiosity alone is a valid goal.
 
+When the developer asks to turn a discussion into a domain model, hand the agreed meanings, hypotheses and counterexamples to `/zkit:domain`. A conversation about a concept alone stays in chat.
+
 ## Find the question
 
 - Start from the idea or tension they raised. No project, business case, interview or stage approval is required. If they only name a project, offer one consequential question from its current material and explain why it is interesting.

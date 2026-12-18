@@ -5,6 +5,7 @@ from pathlib import Path
 from design_constraints import parse_design_constraints
 from design_markdown import ANCHOR, HEADING, ID_HEADERS, INLINE_TOKEN, cell_matches, cell_values, content_lines
 from ids import IDS, rx
+from domain_records import parse_domain
 
 NAME_COLUMNS = {
     "DC": r"parameter or rule|параметр или правило",
@@ -91,6 +92,11 @@ def heading_records(document_name, text):
 def record_rows(document_name, text):
     """Yield (zero-based line index, record ID, name column) for canonical catalog rows."""
     owner = _owner(document_name)
+    if owner == "domain.md":
+        records, _ = parse_domain(text)
+        for record in records.values():
+            yield record.line - 1, record.id, record.name_column
+        return
     if owner == "architecture.md":
         constraints, _ = parse_design_constraints(text)
         for record in constraints.values():
