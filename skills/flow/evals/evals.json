@@ -18,6 +18,24 @@
       "prompt": "В концепции осталось Validate first. Открытый вопрос про старые показания уже проверили, R-2 подтверждает отбрасывание во всех согласованных сценариях. Других рисков сейчас нет. Что дальше по документам, если согласована только концепция?",
       "expected_output": "Identify requirements as the next document. Do not repeat the experiment offer based on an old verdict alone or begin editing in response to a status question.",
       "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "/zkit:flow Упрости эту архитектуру, сохранив все гарантии доставки. В проекте требования пока в черновике.",
+      "expected_output": "Route to challenge in simplify mode without updating links, assigning an extra stage or requiring prior approval of the draft.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "/zkit:flow Оспорь необходимость единой очереди, принятой в D-8. Нужен вывод, документы не трогай.",
+      "expected_output": "Use challenge on the named decision, inspect relevant evidence and leave project state unchanged.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Концепция согласована. Возможность смены поставщика пока не проверили, я отложил это решение до архитектуры. Продолжим требования без критики.",
+      "expected_output": "Respect the deferral. No challenge run or repeated prompt. Resume the next document while the assumption remains unresolved.",
+      "files": []
     }
   ]
 }

@@ -1,9 +1,11 @@
 ---
 name: concepting
-description: Develop a researched product or system concept, assess whether to build, buy, validate or stop, and write concept.md. Use for a new project concept, feasibility verdict, one-pager or revision. For informal exploration of an idea without a deliverable, use think.
+description: Develop a researched product or system concept, assess whether to build, buy, validate or stop, and write concept.md. Use for a new project concept, feasibility verdict, one-pager or revision. For informal exploration use think. Use challenge to stress-test an existing concept without rewriting it.
 ---
 
 # Concepting
+
+For an explicit critique of an existing concept without a requested revision, route to `/zkit:challenge` before the interview or file creation.
 
 If the developer wants to think aloud or test a model in conversation, hand off to `/zkit:think` before starting the interview, research or file creation. When turning a prior discussion into a concept, carry over confirmed answers and label tentative ideas explicitly.
 

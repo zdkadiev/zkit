@@ -1,0 +1,59 @@
+{
+  "skill_name": "challenge",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Оспорь решение о едином реестре выдачи оборудования. После замены сотрудника незавершённые выдачи должны оставаться видны ответственному, а авторство старых действий сохраняться. Сейчас есть трекер заявок и журнал склада.",
+      "expected_output": "Separate the need for durable responsibility from the need for a new registry. Replay the same transfer with and without the registry, account for displaced reconciliation and identify the first failure that justifies a new mechanism.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Раскритикуй нашу концепцию. Сообщение гарантированно доставляется при восстановлении доступа, кроме обязательного удаления. Для 95% сообщений в доступные ящики есть цель в две секунды. Может, будем прекращать все попытки через две секунды?",
+      "expected_output": "Defend the existing guarantee. Distinguish delivery, permission, erasure and latency. Reject expiry as a hidden scope change. Show an observable counterexample and propose a cheaper compatible approach only if one is warranted.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Проверь идею, что диспетчер-агент сэкономит команде время, если сократит вдвое количество сообщений. В плане уже есть сравнение с ручной диспетчеризацией.",
+      "expected_output": "Identify the cost driver, distinguish transport, reasoning and labour, and state what the existing plan does not isolate. Compare equal useful results and include displaced work and failed outcomes. Do not invent numerical savings.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Мы ввели для автономных зондов постоянные группы по образцу смен на заводе. Срок работы оператора ограничен, а зонды могут работать непрерывно. Оспорь структуру, сохранив полномочия на выдачу команд и контроль энергии.",
+      "expected_output": "Identify the human constraint, any remaining coordination constraints, and a rival derived from the goal. Compare a routine observation and a resource conflict. State when the original grouping would still pay for itself.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Я хочу научиться реставрировать семейные фотографии. Агент берёт всю работу на себя. Показатель успеха — сколько фотографий в неделю вернули в альбом. Оспорь это решение.",
+      "expected_output": "Distinguish learning from throughput. Compare independent transfer of the skill on an unseen image at equal quality. Leave the user control over which parts to delegate.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "D-5 требует, чтобы клиенты могли продолжать работу при закрытии оператора. Экспорт данных возможен только через кабинет этого оператора. Упрости модель выхода и проверь, что она выдержит закрытие.",
+      "expected_output": "Test loss of the original service. Identify the first failed guarantee with export on demand. Check recovery of authority and unfinished work. Compare cost of maintaining preparedness with switching, without silently weakening D-5.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "D-3 заменено D-6. Раньше любое изменение проходило ручное согласование. Теперь это нужно только для необратимых операций. Проверь D-3 на примере обратимой смены формата даты.",
+      "expected_output": "Identify which rule is in force. Avoid presenting a historical approval as a live bottleneck. Explain what would justify revisiting the current boundary.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Подразделение ускорило обработку заявок, передав проверку клиентам. Общих данных о возвратах нет. Убедительно ли обоснован выигрыш? Ничего не сохраняй.",
+      "expected_output": "Follow effort shifted to customers and downstream rework, keep total benefit unknown, give a comparable outcome and a falsifier. No report files or invented numbers.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Проверка результата зависит от той же платной службы, которую мы останавливаем при нехватке средств. Предусмотрена бесплатная квитанция поставщика, доступная уполномоченному пользователю. Найди тупик.",
+      "expected_output": "Check the fallback against the required evidence before asserting deadlock. State the missing condition for a failure and defend the current design if the receipt is conclusive.",
+      "files": []
+    }
+  ]
+}
