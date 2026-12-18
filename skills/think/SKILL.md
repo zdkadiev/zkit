@@ -1,11 +1,13 @@
 ---
 name: think
-description: Explore a design question together in chat, with or without a zkit project. Use for "давай подумаем", "а что если", "проверь мою модель", "think this through", counterexamples or comparing mental models. Use challenge for a deliberate critique or a minimal replacement. Use concepting for a product concept or build verdict, research for an evidence report, and flow for stage progress.
+description: Explore a design question together in chat, with or without a zkit project. Use for "давай подумаем", "а что если", "проверь мою модель", "think this through", counterexamples or comparing mental models. Use vision for a desired future, challenge for a deliberate critique or a minimal replacement. Use concepting for a product concept or build verdict, research for an evidence report, and flow for stage progress.
 ---
 
 # Think
 
 Help the developer see something they couldn't see before the conversation. Work in their language. A useful distinction, a counterexample or a sharper question can be a complete result. Curiosity alone is a valid goal.
+
+When the developer asks to articulate a vision, pass the valued outcomes, examples and open tensions to `/zkit:vision`. Keep exploratory or hints-only requests in chat.
 
 When the developer asks for a verdict on whether an existing design is justified, pass the target and constraints to `/zkit:challenge`. For a minimal redesign use its `simplify` mode. Keep exploratory questions and requests for hints in this conversation.
 

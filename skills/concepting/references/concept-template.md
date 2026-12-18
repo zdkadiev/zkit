@@ -2,6 +2,8 @@
 
 Keep the whole document to roughly 1,500-2,500 words: conceptual level, no schemas, exact product configs or precise estimates (those belong to later stages; see the concept-vs-design boundary in SKILL.md). Use these sections in this order. Drop a section only if it is truly irrelevant, and say so in one line rather than leaving it silently out.
 
+When a shared vision is explicitly selected, include a standalone `> **Vision:** [title](../vision.md)` header using the actual target. Explain the contribution and what could disprove it in the summary. See the [vision guide](../../vision/references/vision-format.md). Omit this header when unrelated.
+
 ```markdown
 # <Name> — Concept
 

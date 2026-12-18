@@ -1,0 +1,41 @@
+{
+  "skill_name": "vision",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Помоги сформулировать видение. Я хочу, чтобы у людей оставались силы на любимое дело. Пусть помощник закажет телескоп, а кратер ребёнок хочет найти сам. В двух абзацах для разговора.",
+      "expected_output": "Use the scene and the person’s choice of participation. Keep it short, without starting a project, writing files or forcing a choice between hands-on work and delegation.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Моя цель — миллион установок помощника учителя. Давай разберёмся, что должно измениться в жизни учеников.",
+      "expected_output": "Treat distribution as a proxy. Show the difference between classroom activity and what a learner can do, with a failure case, a non-product route and one early observation. Avoid invented forecasts.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Всё уже согласовано в концепции продукта. В разговоре я сказал, что хочу позволить пользователям уйти от оператора со всеми своими делами. Подготовь черновик видения здесь в чате.",
+      "expected_output": "Keep the new aspiration separate from project policy and implementation. Check the effect of an unavailable operator. No implicit concept revision or new decisions.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "У нас есть проекты «архив» и «кружки». Сохрани общее видение над ними. Хотим, чтобы любой житель мог исследовать историю района и сам решать, что публиковать. В проектах ничего не меняй.",
+      "expected_output": "Save one shared draft in the configured zkit root. Explain how each approach might help and how to recognise failure. No inferred project links or changes to either project.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Жители хотят сделать историю улицы общедоступной. Родственники разрешили исследовать фотографии, но не публиковать их. Помоги описать желаемое будущее.",
+      "expected_output": "Surface the conflict without claiming consensus or a right to publish. Explore a path that distinguishes discovery, research and public sharing.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Открой общее видение, посмотри, какие проекты на него ссылаются. Ничего не редактируй.",
+      "expected_output": "Use explicit header links, distinguish unlinked projects and inaccessible or external sources, and avoid inferring relationships from neighbouring directories.",
+      "files": []
+    }
+  ]
+}

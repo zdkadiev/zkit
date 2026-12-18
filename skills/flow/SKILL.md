@@ -1,11 +1,13 @@
 ---
 name: flow
-description: Start, resume or inspect a zkit project. Locate the next design stage, flag consequential unresolved assumptions, check project documents or browse diagrams. Use for "what’s next", "где остановились", "продолжим проект" or a new project with zkit. Route exploration to think and a deliberate stress test or simplification to challenge.
+description: Start, resume or inspect a zkit project. Locate the next design stage, flag consequential unresolved assumptions, check project documents or browse diagrams. Use for "what’s next", "где остановились", "продолжим проект" or a new project with zkit. Route desired futures to vision, exploration to think and a deliberate stress test or simplification to challenge.
 ---
 
 # Flow
 
 ## Choose the action before running tools
+
+For a request to describe a desired future, articulate a shared purpose, or inspect or link a vision, use `/zkit:vision` before looking for a project or running scripts. Pass the developer's words and requested output. Stop after the discussion unless they explicitly request a handoff. A critique of a vision goes to `/zkit:challenge`.
 
 For an explicit critique of the justification for a project, choice or assumption, route directly to `/zkit:challenge`. For a request to strip a design down while preserving its guarantees, use `/zkit:challenge simplify`. Pass the scope, constraints and any request to save. Stop before checks or document edits, even when a stage is overdue. A completeness or consistency check stays with the owning step.
 
@@ -16,7 +18,7 @@ For open-ended conversation about a model or alternative ("давай подум
 The router for zkit (`/zkit:flow`). It owns no design logic: each step's skill does its own work and interviews. For design navigation, follow the reader workflow below. For stage progression it answers **"where is this project, and what is the next step?"** and then hands over, so the developer never has to remember the order or run the checks by hand.
 
 ## The order
-`concepting` → `requirements` → `resource-math` → `ux` (optional) → `contracts` → `data` → `architecture` → `mechanics` → `resilience` → `roadmap` (available independently at any point: `think`, `domain`, `challenge` and `research`).
+`concepting` → `requirements` → `resource-math` → `ux` (optional) → `contracts` → `data` → `architecture` → `mechanics` → `resilience` → `roadmap` (available independently at any point: `vision`, `think`, `domain`, `challenge` and `research`).
 
 | Step | File in `docs/zkit/<project>/` |
 |---|---|
@@ -32,6 +34,8 @@ The router for zkit (`/zkit:flow`). It owns no design logic: each step's skill d
 | roadmap | `roadmap.md` + `roadmap/epics/` (an `epic.md` per epic, a file per task) |
 
 ## Project layout
+
+A shared `docs/zkit/vision.md` may sit above projects. Only explicitly linked projects refer to it. See the [vision guide](../vision/references/vision-format.md). It never counts as a project, a stage or a blocker. If a status request finds only a vision, describe it as such. Start a project only on request.
 One layout for every step, so a project folder stays readable at 200+ files. The step documents, optional `domain.md` and `decisions.md` live in the project root; everything else sits in a folder:
 
 ```

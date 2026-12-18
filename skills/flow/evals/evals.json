@@ -36,6 +36,24 @@
       "prompt": "Концепция согласована. Возможность смены поставщика пока не проверили, я отложил это решение до архитектуры. Продолжим требования без критики.",
       "expected_output": "Respect the deferral. No challenge run or repeated prompt. Resume the next document while the assumption remains unresolved.",
       "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "/zkit:flow Какой мир мы хотим создать? Помоги с видением, пока просто поговорим.",
+      "expected_output": "Route to vision before project discovery. No interview gate, file writes, research or stage progression.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "/zkit:flow Оспорь утверждение в нашем видении, что рост числа загрузок означает рост доступности образования.",
+      "expected_output": "Route the critique to challenge. Preserve the underlying aspiration while examining the assumed link to the metric.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Что дальше? В docs/zkit есть только vision.md.",
+      "expected_output": "Describe the standalone vision and lack of project stages. Do not start a project, count a stage or force selection of a solution.",
+      "files": []
     }
   ]
 }

@@ -1,9 +1,11 @@
 ---
 name: concepting
-description: Develop a researched product or system concept, assess whether to build, buy, validate or stop, and write concept.md. Use for a new project concept, feasibility verdict, one-pager or revision. For informal exploration use think. Use challenge to stress-test an existing concept without rewriting it.
+description: Develop a researched product or system concept, assess whether to build, buy, validate or stop, and write concept.md. Use for a new project concept, feasibility verdict, one-pager or revision. For a desired future independent of a product use vision. For informal exploration use think. Use challenge to stress-test an existing concept without rewriting it.
 ---
 
 # Concepting
+
+For a desired future without a request for a product concept, route to `/zkit:vision`. A vision is optional. When an existing header or the developer explicitly ties the project to one, read the identified source if available. Preserve the reference and explain the project's contribution as a hypothesis with a failure signal. Keep product feasibility and the wider aspiration separate. If the source is missing, report the gap and proceed with the available intent. Never infer an association from folder proximity.
 
 For an explicit critique of an existing concept without a requested revision, route to `/zkit:challenge` before the interview or file creation.
 
