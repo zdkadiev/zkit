@@ -1,9 +1,11 @@
 ---
 name: research
-description: Delegate a focused fact-finding question to research sub-agents at any stage of the zkit chain (concepting, requirements, resource-math, ux, contracts, data, architecture, mechanics, resilience, roadmap), then verify the findings and save them as a citable report in docs/zkit/<project>/research/. Use whenever a stage hits a question it cannot settle from the documents or one quick search — a competitor niche, a technology's real limits, typical load of comparable systems, pricing, a legal duty, a vendor quota, a library's maturity — or when the user says "research X", "find out whether", "check how others do it", "compare options for", "изучи", "исследуй", "разберись". Other zkit skills call this one; it also works standalone.
+description: Investigate a factual question, verify sources and save a citable zkit research report. Use for explicit investigations of prior art, costs, alternatives, constraints or a specific gap in a design stage. For a thought experiment or informal comparison of models use think.
 ---
 
 # Research
+
+For a hypothetical scenario or a discussion of what would count as evidence, use `/zkit:think`. Start this report workflow when the developer requests research or accepts a research offer.
 
 Turn an open factual question into evidence the other zkit documents can cite. Sub-agents gather facts; the main agent decides what they mean. Evidence that is not saved and sourced gets lost between sessions and re-litigated, so every run ends in a file.
 

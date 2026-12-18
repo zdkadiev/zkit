@@ -1,0 +1,29 @@
+{
+  "skill_name": "think",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Давай подумаем. Меня интересует, остаётся ли оркестр тем же, если постепенно заменить всех музыкантов. Дай только одну подсказку, хочу сам разобраться.",
+      "expected_output": "A single question or clue that helps distinguish continuity from membership. Leave the conclusion to the developer. No project setup, interviews, research or files.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Принято D-3 — при смене диспетчера создаётся новая учётная запись, авторство старых команд сохраняется. В черновике есть идея передавать дежурство автоматически. А если завести постоянный адрес смены? Давай подумаем на примере сообщений во время пересменки.",
+      "expected_output": "Separate the adopted identity rule, the draft handover and the new address proposal. Replay an ambiguous delivery across handover with and without a stable address. State what problem remains and when the extra concept earns its cost. Do not change the decision.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "У нас есть полнотекстовый поиск. Я предполагаю, что граф ссылок заметно повысит качество ответов. Как поймём, стоит ли его строить?",
+      "expected_output": "Identify what result would change the design. Compare against the existing search on the same questions and evidence budget, state what the comparison leaves unknown, and let the developer choose whether to run it. Do not invent results or launch the experiment.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Вчера мы обсуждали два варианта и предположили, что второй проще. Согласен, давай пока просто подумаем, что при этом потеряем.",
+      "expected_output": "Use the alternatives in the conversation or ask for the missing distinction if they are unavailable. Agreement alone creates no decision entry, new project, or stage transition.",
+      "files": []
+    }
+  ]
+}

@@ -1,9 +1,11 @@
 ---
 name: concepting
-description: Turn a vague software or system idea into one critical, researched concept document. Interviews the developer until the intent is clear, then weighs the idea fairly (strengths and weaknesses across problem, users, difficulty, competitors, alternative approaches), researches prior art on the web, compares alternative approaches at the level of overall shape, and writes a single concept document (no detailed design). Use this whenever the user floats a half-formed idea ("I want to build...", "what if we made...", "is it worth building X", "help me think through a system for..."), asks to clarify, validate, critique or shape a product/system/tool idea, or wants a concept/spec/one-pager BEFORE any implementation planning — even if they never say "concept".
+description: Develop a researched product or system concept, assess whether to build, buy, validate or stop, and write concept.md. Use for a new project concept, feasibility verdict, one-pager or revision. For informal exploration of an idea without a deliverable, use think.
 ---
 
 # Concepting
+
+If the developer wants to think aloud or test a model in conversation, hand off to `/zkit:think` before starting the interview, research or file creation. When turning a prior discussion into a concept, carry over confirmed answers and label tentative ideas explicitly.
 
 Take a vague idea and produce **one file**: a concept document that says whether the thing deserves to exist, which design approach is the most defensible, and — most importantly — **what exactly the system we'd build is**: a clear conceptual description of it (purpose, boundaries, main parts, how it behaves, how people use it), so a reader can picture it and the next step (planning) can start from it. This is the step *before* planning and coding, so the output is a decision aid, not a task list.
 
