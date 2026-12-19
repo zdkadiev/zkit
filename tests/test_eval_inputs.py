@@ -35,3 +35,16 @@ class EvalInputsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             with self.assertRaises(FileExistsError):
                 prepare({"files": []}, Path(root))
+
+    def test_bundled_skill_guides_resolve_in_the_same_plugin(self):
+        import re
+
+        for skill in sorted((ROOT / "skills").glob("*/SKILL.md")):
+            with self.subTest(skill=skill.parent.name):
+                body = skill.read_text(encoding="utf-8")
+                for name in re.findall(r"\]\(([^)#]*\.md)(?:#[^)]*)?\)", body):
+                    if "<" in name or "://" in name:
+                        continue
+                    target = (skill.parent / name).resolve()
+                    self.assertIn(ROOT / "skills", target.parents)
+                    self.assertTrue(target.is_file(), name)

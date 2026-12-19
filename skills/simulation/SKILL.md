@@ -5,6 +5,8 @@ description: Design, run or replay a bounded simulation with synthetic events, r
 
 # Simulation
 
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+
 Treat the simulated world, the participants’ observations, their decisions and the judge as separate things. Work in the developer’s language. This is an optional tool, even without a project.
 
 ## Choose the requested mode
@@ -18,7 +20,7 @@ Treat the simulated world, the participants’ observations, their decisions and
 
 Start with the decision at stake. Reuse the experiment protocol if present. Define the baseline, paired cases, unit of success, failure conditions, acceptance rule and stopping limit. Set the allowed inputs, number of participants, calls, retries, time or spending bounds before execution. Use an isolated workspace and synthetic fixtures by default. Keep real people, accounts, repositories, orders and messages outside the simulated actions.
 
-For each participant specify the facts and history it can observe and what it may actually do. Keep hidden state and future shocks out of prompts. If a role, hierarchy or decision rule is being tested, allow it to be absent. Identify which rules came from participants and which were supplied by the experimenter.
+For each participant specify the facts and history it can observe and what it may actually do. Keep hidden state and future shocks out of prompts. If a role, hierarchy or decision rule is being tested, allow it to be absent. Identify which rules came from participants and which were supplied by the experimenter. When autonomy is in question, distinguish who noticed the problem, proposed the action, put a decision to the group, carried it out and checked its result. An organiser introducing the choice is an intervention. Keep prompted and spontaneous outcomes separate.
 
 ## Execute and check
 

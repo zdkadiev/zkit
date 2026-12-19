@@ -95,3 +95,26 @@ class SessionStatusTests(unittest.TestCase):
         self.assertIn("Step 8/10", line)
         self.assertIn("data", line)
         self.assertIn("stale", line.lower())
+
+    def test_session_start_does_not_read_or_expose_local_preferences(self):
+        self.stage("work", "concept", "> **Status:** agreed\n")
+        profile = self.root / "home/.config/zkit/profile.md"
+        profile.parent.mkdir(parents=True)
+        profile.write_text("Personal example visible only by explicit request.\n")
+        # A new session starts with no authorisation, even if a local profile exists.
+        probe = """
+from pathlib import Path
+import os, runpy, sys
+os.environ['HOME'] = str(Path('home').resolve())
+def check(event, args):
+    if event == 'open' and str(args[0]).endswith('profile.md'):
+        raise AssertionError('profile opened at startup')
+sys.addaudithook(check)
+runpy.run_path(sys.argv[1], run_name="__main__")
+"""
+        result = subprocess.run([sys.executable, "-B", "-c", probe, str(HOOK)],
+                                cwd=self.root, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("next document: requirements", result.stdout)
+        self.assertNotIn("Personal example", result.stdout + result.stderr)
+        self.assertEqual(profile.read_text(), "Personal example visible only by explicit request.\n")

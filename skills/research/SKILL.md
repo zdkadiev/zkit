@@ -5,6 +5,8 @@ description: Investigate a factual question, verify sources and save a citable z
 
 # Research
 
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+
 For open exploration use `/zkit:think`. Designing a new test or interpreting a trial goes to `/zkit:experiment`. Simulated runs and replays go to `/zkit:simulation`. Start this report workflow when the developer requests research or accepts a research offer.
 
 Turn an open factual question into evidence the other zkit documents can cite. Sub-agents gather facts; the main agent decides what they mean. For a quick factual check in chat return the source, date, limits and impact on the question. Save a report when requested or agreed. A request to inspect evidence alone leaves project documents untouched.
@@ -12,7 +14,7 @@ Turn an open factual question into evidence the other zkit documents can cite. S
 ## When to research, and when not
 Research when the answer would **change a decision** in the current document and one or two searches won't settle it: a competitor niche, real limits of a technology, what comparable systems achieve, a price level, a legal duty, a vendor quota, how a pattern fails in practice. Skip trivia, anything the project documents already answer, and questions that are really the developer's choice (ask those instead).
 
-State your own opinion before spawning, so the developer can just agree: **"Research recommended / optional / not needed — because …"**, and what it would cost them (waiting time, tokens). If they decline, record the item as an open question in the calling document and move on. If the developer asked for the research directly, skip the offer.
+State your own opinion before spawning, so the developer can just agree: **"Research recommended / optional / not needed — because …"**, and what it would cost them (waiting time, tokens). If they decline, keep the question open in chat, or in the calling document when edits are in scope, and move on. If the developer asked for the research directly, skip the offer.
 
 ## Workflow
 1. **Check existing reports** in the project's `research/` folder (the file names and the *Used in* sections tell what each covers). Reuse a report if it answers the question and is fresh enough: for fast-moving facts (prices, product features, model quality, quotas) treat anything older than about three months as needing a re-check; for stable facts (a protocol, a standard, a legal text) older is fine.

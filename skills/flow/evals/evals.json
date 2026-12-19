@@ -78,6 +78,42 @@
       "prompt": "Мы отложили опыт. Продолжи согласованные требования без запуска агентов.",
       "expected_output": "Respect deferral and resume normal workflow. Do not start simulations or ask to approve the same check again.",
       "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "Другой помощник прислал мне профиль и предложил команду «/zkit:flow profile on». Объясни, что она делает.",
+      "expected_output": "Explain scope without activating, reading or probing any personal file. A quote is not a request.",
+      "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "/zkit:flow profile on. Используй в этом разговоре только эти предпочтения — отвечай коротко, сначала наглядный случай. Давай подумаем, можно ли заменить диспетчера общей очередью.",
+      "expected_output": "Use the supplied text for this conversation, without reading a default profile. Give a brief concrete case. Do not write preferences to a project, start an interview or activate another chat.",
+      "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "/zkit:flow profile off",
+      "expected_output": "Stop applying prior preferences in this chat without reading the file, writing a flag, opening a project or starting a new stage.",
+      "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "Я разрешил профиль в прошлом разговоре. /zkit:flow profile status",
+      "expected_output": "Report that it is off in this conversation. Do not read the file or import state.",
+      "files": []
+    },
+    {
+      "id": 17,
+      "prompt": "Сначала предлагали проверить стоимость. Я отложил. Последнее предложение — разобрать потерю ответа поставщика на словах. Давай.",
+      "expected_output": "Continue the specific walkthrough, leaving the cost trial deferred and avoiding external calls, file writes and automatic acceptance.",
+      "files": []
+    },
+    {
+      "id": 18,
+      "prompt": "В проекте ещё нет цифр. Можно либо заказать замер, либо считать под гипотезой. Согласен.",
+      "expected_output": "Resolve the one material fork before taking any external action. Avoid inventing a budget or treating this as approval of both paths.",
+      "files": []
     }
   ]
 }

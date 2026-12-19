@@ -5,6 +5,8 @@ description: Stress-test the case for a project, requirement, design or decision
 
 # Challenge
 
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+
 For a vision, challenge the assumed route from action to outcome. Follow explicit vision links when relevant. Compare the stated aspiration, the project’s contribution and evidence of progress. Keep the vision available even if a particular product fails.
 
 Give the strongest defensible recommendation in the developer's language. A design that survives the challenge deserves an explicit defence. Default to read-only work in chat. Skip project creation, link refresh, automatic stage progression and edits to decisions. Save a report only on request.
@@ -34,7 +36,7 @@ Use only the relevant tests. Concentrate on the few findings that could change a
 
 ## Stress-test the alternative
 
-Use the strongest credible simpler rival, including existing practice when appropriate. Replay the same ordinary case and a discriminating failure through both options under the same constraints. Specify what disappears, what remains, who now does the work, and the first observable divergence. Apply the same scrutiny to your preferred option. Retract weak objections. A shorter diagram alone proves little.
+For a new rule, abstraction or document, find the concrete decision, handoff or failure it improves. Check whether an existing source can answer the question without maintaining another copy. Volume alone cannot establish waste. Use the strongest credible simpler rival, including existing practice when appropriate. Replay the same ordinary case and a discriminating failure through both options under the same constraints. Specify what disappears, what remains, who now does the work, and the first observable divergence. Apply the same scrutiny to your preferred option. Retract weak objections. A shorter diagram alone proves little.
 
 ## Return a recommendation
 

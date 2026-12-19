@@ -24,6 +24,12 @@
       "prompt": "Ребёнок хочет сам найти созвездие. Как проверить помощника, который делает это быстрее?",
       "expected_output": "Preserve the chosen part of the task. Include a failure where speed improves but the learner loses discovery.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Мы ускорили подсказки, но польза для оператора пока непонятна. Нужна самая короткая проверка перед сменой архитектуры.",
+      "expected_output": "Compare one matched task with and without the change, including quality and operator effort. Say what would keep or change the decision and what cannot be inferred. No full study, new budget or automatic run.",
+      "files": []
     }
   ]
 }

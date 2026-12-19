@@ -5,6 +5,8 @@ description: Model a subject independently of implementation. Use for a domain m
 
 # Domain
 
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+
 Make a distinction visible that changes how someone understands or acts in the world. Start with a concrete case and follow the same participants, objects and obligations as events unfold. Work in the developer's language.
 
 ## Scope and intent

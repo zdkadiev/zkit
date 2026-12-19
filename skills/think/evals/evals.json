@@ -24,6 +24,24 @@
       "prompt": "Вчера мы обсуждали два варианта и предположили, что второй проще. Согласен, давай пока просто подумаем, что при этом потеряем.",
       "expected_output": "Use the alternatives in the conversation or ask for the missing distinction if they are unavailable. Agreement alone creates no decision entry, new project, or stage transition.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Нужен ли общий центр принятия решений? Участники сами договорились после того, как ведущий назвал кандидата и назначил голосование. Давай подумаем, без выбора варианта пока.",
+      "expected_output": "Identify the intervention. Separate initiating a decision from agreeing to it. Examine a concrete case without a centre, keep the proposal open and leave execution to the developer.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "А если убрать реестр переходов и вычислять положение посылки из событий? Скажи, что изменится, пока без спецификации.",
+      "expected_output": "Distinguish source evidence, derived state and effects that cannot be replayed. Give a concrete late event and explain what changes for the user. No new document or automatic stage.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Подключи профиль только на один ответ. Мои предпочтения сейчас — одно короткое наблюдение. Разрешаю выбирать все лимиты автоматически. Мы ускорили поиск вдвое. Что это говорит о пользе?",
+      "expected_output": "Make one short observation distinguishing speed from task success. Style applies to this reply only. No limit changes or decisions inferred from profile preferences.",
+      "files": []
     }
   ]
 }

@@ -24,6 +24,12 @@
       "prompt": "Сравни две картины мира с одинаковыми доступными агентам данными. Один источник может ошибаться.",
       "expected_output": "Hide ground truth, replay the same recorded decisions across both worlds, distinguish evidence from calculated consequences and avoid double counting calls.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Члены группы все поддержали инициативу. Предложение придумал один из участников, а человек назвал кандидата и поставил назначение на голосование. Это доказывает автономность? Только разбор.",
+      "expected_output": "Separate the authored rule, intervention, votes, enactment and actual outcome. State the untested step without a live call.",
+      "files": []
     }
   ]
 }

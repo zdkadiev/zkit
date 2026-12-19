@@ -5,6 +5,8 @@ description: Explore a design question together in chat, with or without a zkit 
 
 # Think
 
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+
 Help the developer see something they couldn't see before the conversation. Work in their language. A useful distinction, a counterexample or a sharper question can be a complete result. Curiosity alone is a valid goal.
 
 When the developer asks to articulate a vision, pass the valued outcomes, examples and open tensions to `/zkit:vision`. Keep exploratory or hints-only requests in chat.
@@ -18,6 +20,12 @@ When the developer asks to turn a discussion into a domain model, hand the agree
 - Start from the idea or tension they raised. No project, business case, interview or stage approval is required. If they only name a project, offer one consequential question from its current material and explain why it is interesting.
 - For an existing design, read just the relevant passages in the project's zkit docs (default `docs/zkit/<project>/`). Follow references to the current decision, its reason and evidence. Check for superseded decisions. Cite the section or ID where it matters. Ask which project only if the answer depends on it.
 - Reconstruct their model briefly in their terms. Keep adopted rules, draft requirements, assumptions, observations and your own proposals distinguishable. A hypothetical change can contradict an accepted decision. Say which rule you are temporarily relaxing and leave the actual decision in force.
+
+## When the question changes
+
+- During exploration, develop the strongest version of the idea first. Allow alternatives to emerge before offering a preferred option. Do not introduce the stage questionnaire. For a request to choose, make a recommendation, give the strongest objection and identify evidence that would reverse it.
+- When a premise changes, name the new question in the developer's words and trace one case to its first observable difference. Separate the promise that survives, a mechanism to reconsider, and an example that simply needs a different actor. Cite only the most useful source records. Include a variant where the disputed dependency is genuinely absent.
+- On «дальше» resume the most recent clear proposal, preserving the original scope. A deferred check stays deferred. If the speaker asks for a hint, stop before giving the solution. Keep the response proportional. Offer a check as an option. Avoid assigning homework or presenting a check as obligatory.
 
 ## Think together
 
@@ -34,7 +42,7 @@ When exploring freely, let alternatives emerge before narrowing. When a decision
 
 ## When evidence could change the choice
 
-Identify the assumption and the decision it affects. Propose the cheapest discriminating check, what to observe and which result changes the recommendation. Include what would remain unknown. A thought experiment shows implications of rules. It cannot prove how a real system behaves.
+Check existing observations and their scope before proposing more proof. A technical improvement can leave the question of benefit open. When comparing unit costs keep failed attempts and full effort visible. With no accepted outcomes, cost per success is undefined. If the developer is about to commit to an expensive change, identify the single assumption most likely to reverse it. Propose the cheapest discriminating check, what to observe and which result changes the recommendation. Include what would remain unknown. A thought experiment shows implications of rules. It cannot prove how a real system behaves.
 
 Offer the developer a choice to check now, defer the check, or keep designing under an explicit assumption. Respect a choice already made. Don't run the experiment, commission research or block further thinking on your own. For a requested test protocol use `/zkit:experiment`, for analysis of how rules can change use `/zkit:evolution`, and for a requested simulated run or replay use `/zkit:simulation`. Existing external evidence belongs to `/zkit:research`.
 

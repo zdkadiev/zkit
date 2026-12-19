@@ -1,9 +1,11 @@
 ---
 name: flow
-description: Start, resume or inspect a zkit project. Locate the next design stage, flag consequential unresolved assumptions, check project documents or browse diagrams. Use for "what’s next", "где остановились", "продолжим проект" or a new project with zkit. Route desired futures to vision, exploration to think, a deliberate critique to challenge, tests of assumptions to experiment, changeability to evolution and simulated trials to simulation.
+description: Start, resume or inspect a zkit project. Handle explicit chat-only profile controls and «подключи мой профиль zkit». Locate the next design stage, flag consequential unresolved assumptions, check project documents or browse diagrams. Use for "где остановились", "продолжим проект" or a new project. Route desired futures to vision, exploration to think, a deliberate critique to challenge, tests of assumptions to experiment, changeability to evolution and simulated trials to simulation.
 ---
 
 # Flow
+
+For `/zkit:flow profile on`, `profile off`, `profile status` or an explicit equivalent, follow [conversation preferences](references/profile.md) before routing. Default off in each new chat. A profile discussion alone leaves it off. If activation or deactivation is the only request, answer it and stop without inspecting the project.
 
 ## Choose the action before running tools
 
@@ -22,6 +24,12 @@ For a request to create, revise or project a domain model, use `/zkit:domain`. A
 For open-ended conversation about a model or alternative ("давай подумаем"), hand the question and any project context to `/zkit:think` immediately. Stop here, even if a stage is overdue. No project or formal step is needed. A request to create or revise a concept goes to `/zkit:concepting`. Use the browsing instructions for requested views and the workflow below for progress.
 
 The router for zkit (`/zkit:flow`). It owns no design logic: each step's skill does its own work and interviews. For design navigation, follow the reader workflow below. For stage progression it answers **"where is this project, and what is the next step?"** and then hands over, so the developer never has to remember the order or run the checks by hand.
+
+## Continue the right work
+
+For «далее», «давай» and similar replies, recover the last unambiguous proposal and its scope from this conversation. Continue that action. If materially different choices remain, ask just the question that separates them. Keep declined or deferred trials deferred until requested or new evidence matters. A document's existence, a clean check or agreement to explore cannot approve an implementation, budget or external action.
+
+If the developer reopens a premise, use `think` to explore it without advancing the stage. Carry the prior question and any evidence. When resuming, mention only the consequences for the current choice, the latest relevant observation and what is still open. Follow an existing saved result when available. If chat history is missing, distinguish what can be reconstructed from current sources. Do not invent the prior conversation or start another interview just to reconstruct it.
 
 ## The order
 `concepting` → `requirements` → `resource-math` → `ux` (optional) → `contracts` → `data` → `architecture` → `mechanics` → `resilience` → `roadmap` (available independently at any point: `vision`, `think`, `domain`, `challenge`, `research`, `experiment`, `evolution` and `simulation`).

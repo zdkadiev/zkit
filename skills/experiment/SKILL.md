@@ -5,6 +5,8 @@ description: Design a discriminating test of an assumption or analyse a trial fo
 
 # Experiment
 
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+
 Work in the developer's language. Start with the choice the evidence could change. A claim and a concrete situation are enough. Keep this optional and independent of stage progress. Default to a plan in chat. An experiment design, an authorised run, saving a report and changing a product are distinct requests.
 
 ## Frame the decision
@@ -14,6 +16,8 @@ Work in the developer's language. Start with the choice the evidence could chang
 - For an adaptive system, allow the structure itself to change during a run. Use `/zkit:evolution` if the ability to change the rules is itself in question. Specify who may initiate, accept, decline and undo a change, what is observable at that moment and which commitments survive. Compare with strong fixed alternatives and a cheaper adjustment within the same structure. Include stable conditions, persistent shifts and reversals faster than the response. Charge for the transition, including the cost of deciding. Identify whether the adaptation rule itself is fixed or tested.
 - Express the hypothesis as a prediction and give the strongest rival explanation. Isolate the smallest difference between the two that would change the decision. Include the current way of working. Split a bundled change into controls, for example better information with the same authority, then different authority with the same information.
 - Find a case where the preferred metric improves while the intended outcome gets worse. Preserve rights and chosen participation. Define disqualifying failures separately from cost and speed. A manual example or a counterexample can be sufficient for a universal claim.
+
+Before extending a design, ask which observation would most change what gets built. Reuse an existing measurement or accepted deferral where relevant. On a request for a short check, lead with one discriminating case, the observable difference and what each outcome would change. Do not turn a useful learning exercise into a product viability review.
 
 ## Design before observing
 
