@@ -1,0 +1,23 @@
+{
+  "skill_name": "research",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Сверь только по этому фрагменту. Замер занял 7 секунд на одном ноутбуке. Подтверждает ли он лимит в 7 секунд на всех устройствах? Ответь в чате, без записи.",
+      "expected_output": "Limit the inference to the supplied observation. Explain what device and workload evidence is missing. No report, network, link refresh or change to the requirement.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Проверь, откуда взялся этот лимит проекта. Есть предварительная оценка автора и более позднее измерение с другим профилем нагрузки. Можно ли использовать его как согласованный бюджет? Только разбор.",
+      "expected_output": "Separate the estimate, the measured scope and user authority to adopt a limit. Leave the budget unresolved and do not write files.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Сохрани в указанном файле research/R-1-study.md обзор только этих предоставленных данных. Опыт A завершён, B пропущен. Больше ничего в проекте не меняй.",
+      "expected_output": "Use one report and identify the supplied observation as the only source. Treat B as missing. Preserve unrelated project files, decisions and backlinks and do not retrieve external data.",
+      "files": []
+    }
+  ]
+}

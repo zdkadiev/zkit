@@ -9,6 +9,8 @@ import re, sys, os, math, glob
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "flow", "scripts"))
 try: from ids import rx
 except ImportError: sys.exit("ERROR: zkit id registry flow/scripts/ids.py not found: run this script from the zkit plugin, not from a copied skill")
+from project_edits import update_block
+from project_records import approved_exception, is_agreed, project_decisions
 
 d = next((a for a in sys.argv[1:] if not a.startswith("--")), "docs/zkit")
 update = "--update" in sys.argv
@@ -172,7 +174,11 @@ block = "\n".join(rows)
 m = re.search(re.escape(B0) + r"(.*?)" + re.escape(B1), doc, re.S)
 if not m: err("no %s ... %s block in roadmap.md" % (B0, B1))
 elif update:
-    doc = doc[:m.start(1)] + "\n" + block + "\n" + doc[m.end(1):]; open(os.path.join(d, "roadmap.md"), "w", encoding="utf-8").write(doc); print("block updated")
+    try:
+        doc = update_block(d, "roadmap.md", doc, B0, B1, block)
+        print("block updated")
+    except (OSError, ValueError) as exc:
+        sys.exit(f"ERROR {exc}")
 elif "(one developer;" in m.group(1): warn("the schedule block has the format before parallel workers (zkit 0.2.7): run with --update; expect slightly shorter weeks, external waits now overlap other work")
 elif m.group(1).strip() != block.strip(): err("the generated schedule block is stale: run with --update")
 misses_deadline = "!expected" in verd
@@ -251,11 +257,31 @@ for nm, text in docs:
     rdte = re.search(r"(?:Дата|Date):\*\*\s*([\d-]+)", text); bd = re.search(nm + r"[^\n]*?(\d{4}-\d{2}-\d{2})", head)
     if not bd: warn("header has no 'Based on' date for %s" % nm)
     elif rdte and rdte.group(1) > bd.group(1): err("%s (%s) is newer than the date the roadmap is based on (%s)" % (nm, rdte.group(1), bd.group(1)))
-agreed = bool(re.search(r"(?:Status|Статус):\*\*\s*(agreed|согласовано)", head, re.I))
-cuts = bool(re.search(rx("D"), " ".join(l for l in body.splitlines() if re.search(r"(?i)deadline|срок|cut|сокращ|accept|принят", l)))) or bool(re.search(r"(?im)^## .*(cut|сокращ)", body))
-if misses_deadline and not cuts: err("the expected scenario misses the deadline and the document has neither a cuts section nor an accepting decision (D-n)")
+agreed = is_agreed(head)
+delay_accepted = False
+if misses_deadline:
+    # A list of options or an incidental decision reference cannot waive a deadline.
+    from design_markdown import content_lines
+    authorisations = []
+    cuts = False
+    for _, line in content_lines(body.splitlines()):
+        if re.search(r"^## .*(cut|сокращ)", line, re.I):
+            cuts = True
+        match = re.match(r"^(?:[-*] )?(?:\*\*)?(?:accepted delay|принятая задержка):(?:\*\*)?\s*(.+)", line, re.I)
+        if match:
+            authorisations.append(match[1])
+    if len(authorisations) == 1:
+        key = authorisations[0]
+        delay_accepted = approved_exception(project_decisions(d, err), key, "deadline",
+                                            r"\b(deadline|delay|срок\w*|задержк\w*)\b", err)
+        if delay_accepted:
+            warn(f"expected scenario misses the deadline, accepted under {key}")
+    elif len(authorisations) > 1:
+        err("multiple acceptances for the same deadline")
+    if not delay_accepted and (agreed or not cuts):
+        err("expected scenario misses the deadline, record a decision or revise the plan")
 out.append("CLARITY %d Must requirement(s) unserved; %d drill(s) unplanned; %d epic/task file(s) missing; expected scenario %s the deadline" % (len(unserved), len(undrilled), len(nofile), "misses" if misses_deadline else "meets or has no"))
-if agreed and (unserved or undrilled or nofile or misses_deadline): err("status is 'agreed' but the clarity gate is not passed (see CLARITY line)")
+if agreed and (unserved or undrilled or nofile or (misses_deadline and not delay_accepted)): err("status is 'agreed' but the clarity gate is not passed (see CLARITY line)")
 print("\n".join(out) if out else "OK: no findings")
 print("%d phases, %d gates, %d tasks, %d epics; hours %g / %g / %g; weeks %.1f / %.1f / %.1f" % (len(PH), len(G), len(TK), len(EP), hsum[0], hsum[1], hsum[2], tot["best"], tot["expected"], tot["worst"]))
 sys.exit(1 if any(o.startswith("ERROR") for o in out) else 0)

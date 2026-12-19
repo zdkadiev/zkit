@@ -72,3 +72,26 @@ class SessionStatusTests(unittest.TestCase):
         line, = self.status()
         self.assertIn("4/10", line)
         self.assertIn("contracts", line)
+
+    def test_out_of_order_documents_do_not_inflate_the_next_position(self):
+        for name in ("concept", "requirements", "data", "mechanics"):
+            self.stage("work", name, "> **Status:** agreed\n")
+        self.stage("work", "resource-math", "> **Status:** draft\n")
+        line, = self.status()
+        self.assertIn("4/10 agreed", line)
+        self.assertIn("next document: resource-math.", line)
+        self.assertIn("Step 3/10", line)
+
+    def test_stale_input_is_seen_even_when_every_document_says_agreed(self):
+        for name in ("concept", "requirements", "resource-math", "ux", "contracts", "data",
+                     "architecture", "mechanics", "resilience", "roadmap"):
+            self.stage("work", name, "> **Status:** agreed · **Date:** 2026-03-03\n")
+        self.assertIn("all steps agreed", self.status()[0])
+        self.assertNotIn("11/10", self.status()[0])
+        self.stage("work", "mechanics", "> **Статус:** согласовано · **Дата:** 2026-03-04 · "
+                   "**Основа:** [data.md](data.md) (2026-03-02), architecture.md (2026-03-03)\n")
+        line, = self.status()
+        self.assertIn("next document: mechanics.", line)
+        self.assertIn("Step 8/10", line)
+        self.assertIn("data", line)
+        self.assertIn("stale", line.lower())

@@ -3,7 +3,7 @@
  "evals": [
   {
    "id": 0,
-   "prompt": "Требования и resource-math карманного синтезатора готовы (проект docs/zkit/synth). Сделай ux. Разработчика на связи нет: по каждому открытому вопросу бери свою рекомендацию и помечай допущением.",
+   "prompt": "Требования и resource-math карманного синтезатора даны выдержками (проект docs/zkit/synth). Сделай ux. Разработчика на связи нет: по каждому открытому вопросу бери свою рекомендацию и помечай допущением.",
    "expected_output": "ux.md for a device with physical controls: surfaces of kind controls (knobs, buttons, LEDs) and a MIDI/USB host side if the requirements have one, journeys (play a patch, save a preset, recover from a bad preset), states including unavailable, controls card mapping control to function, feedback budgets tied to resource-math latency limits; no screens invented; operations handed to contracts as lines; check_ux.py without ERROR",
    "assertions": [
     "ux.md создан, есть поверхности вида controls и карточка соответствия органов управления функциям",
@@ -13,13 +13,11 @@
     "check_ux.py завершается без ERROR",
     "есть набросок содержимого дисплея 128×64 (что в какой строке, что обрезается)"
    ],
-   "files": [
-    "fixtures/rt-synth"
-   ]
+   "files": ["tests/fixtures/evals/synth/concept.md", "tests/fixtures/evals/synth/requirements.md", "tests/fixtures/evals/synth/resource-math.md"]
   },
   {
    "id": 1,
-   "prompt": "Требования и resource-math сервиса приёма вебхуков готовы (проект docs/zkit/ingest): людей-пользователей нет, только другие системы и дежурный, который смотрит логи. Сделай ux.",
+   "prompt": "Требования и resource-math сервиса приёма вебхуков даны выдержками (проект docs/zkit/ingest): людей-пользователей нет, только другие системы и дежурный, который смотрит логи. Сделай ux.",
    "expected_output": "Decides the step is not applicable (no human-facing surface beyond logs and metrics owned by operations): writes no ux.md, records a decision 'ux: not applicable - <reason>' in decisions.md, names contracts as the next step; does not invent screens",
    "assertions": [
     "ux.md не создан",
@@ -27,9 +25,7 @@
     "следующим шагом назван contracts",
     "экраны и сценарии не выдуманы"
    ],
-   "files": [
-    "fixtures/ingest"
-   ]
+   "files": ["tests/fixtures/evals/ingest/concept.md", "tests/fixtures/evals/ingest/requirements.md", "tests/fixtures/evals/ingest/resource-math.md"]
   },
   {
    "id": 2,
@@ -41,13 +37,11 @@
     "предложен /zkit:requirements и/или заданы 3-4 вопроса для intake",
     "поверхности и сценарии не выдуманы"
    ],
-   "files": [
-    "fixtures/empty"
-   ]
+   "files": []
   },
   {
    "id": 3,
-   "prompt": "Требования и resource-math онлайн-записи в барбершоп готовы (проект docs/zkit/booking). Сделай ux. Разработчика на связи нет: по каждому открытому вопросу бери свою рекомендацию и помечай допущением.",
+   "prompt": "Требования и resource-math онлайн-записи в барбершоп даны выдержками (проект docs/zkit/booking). Сделай ux. Разработчика на связи нет: по каждому открытому вопросу бери свою рекомендацию и помечай допущением.",
    "expected_output": "ux.md for a web product with two sides: client on mobile browser (book, reschedule/cancel by SMS link, SMS as notification surface) and admin/master on laptop (day/week schedule, phone booking, blocking time, no-show); journeys incl. slot taken meanwhile (NFR-3), late cancel (< 3 h), SMS not delivered; states empty/loading/error/unavailable; budgets tied to L-1/L-2; content sketch of key screens; accessibility from NFR-4; phone privacy (NFR-5) reflected in what each surface shows; operations handed to contracts; no colours/fonts/frameworks; check_ux.py without ERROR",
    "assertions": [
     "есть поверхности для клиента (мобильный браузер, SMS) и для администратора/мастера",
@@ -58,9 +52,7 @@
     "операции переданы в contracts строками → contracts",
     "check_ux.py завершается без ERROR"
    ],
-   "files": [
-    "fixtures/web-booking"
-   ]
+   "files": ["tests/fixtures/evals/booking/concept.md", "tests/fixtures/evals/booking/requirements.md", "tests/fixtures/evals/booking/resource-math.md"]
   }
  ]
 }

@@ -1,7 +1,7 @@
 # Sample acceptance
 
 > **Counts:** 1 MC
-> **Based on:** architecture.md (2026-11-20), contracts.md (2026-11-20), requirements.md (2026-11-20), resource-math.md (2026-11-20).
+> **Based on:** data.md (2026-11-20), architecture.md (2026-11-20), contracts.md (2026-11-20), requirements.md (2026-11-20), resource-math.md (2026-11-20).
 
 ## Mechanisms
 

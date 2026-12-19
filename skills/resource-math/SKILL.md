@@ -1,6 +1,6 @@
 ---
 name: resource-math
-description: Turn agreed zkit requirements into resource math - the workload the system must carry, the resources that bind it (compute, memory, storage, network, external quotas, money, human time), a small executable model with best / expected / worst scenarios, a verdict against every numeric requirement and the budget, and a sensitivity ranking of the assumptions that move the result most. Reads requirements, concept and decisions in docs/zkit/<project>/, settles unknown inputs with the developer one question at a time (research sub-agents for prices and benchmarks), writes docs/zkit/<project>/resource-math.md plus resource-math/model.py that recomputes everything when an assumption changes, and checks them with a script and an independent reviewer. Use this whenever the user wants capacity or cost estimates, "will it fit the budget / the hardware / the frame time", throughput, sizing, unit economics, or says requirements are agreed and asks for the next step before architecture - even if they never say "math". It does not choose components, products or data formats; those belong to the later steps.
+description: Estimate workload, capacity, unit economics and binding constraints for a zkit design. Use for costs, quotas, throughput, memory, frame or time budgets, sensitivity, «хватит ли ресурсов» or the stage after requirements. For the impact of switching policies use evolution.
 ---
 
 # Resource math
@@ -72,7 +72,7 @@ Write the **consequences for the design**: ceilings and unit costs the architect
 **Clarity gate** for *agreed*: every numeric Must requirement is either tested by a limit or marked not resource-bound; no limit fails in the expected scenario without a decision; every *assumed* input that moves a verdict has a validation; the reviewer's findings are resolved or recorded. The developer may end the loop earlier; the status then stays *draft* with open items on top.
 
 ### 7. Write the files
-`resource-math.md` in the developer's language per `references/resource-math-template.md` (read it first); the results block is generated, never typed. Header `Based on` = the requirements' actual date. Run `link_docs.py` at the end. No index files. Then a short chat summary: the verdict in one sentence, the 2-3 assumptions that decide it, what the design must respect, what to measure first, what is open; name the next step (`contracts`). Don't paste the document.
+`resource-math.md` in the developer's language per `references/resource-math-template.md` (read it first); the results block is generated, never typed. Header `Based on` = the requirements' actual date. Run `link_docs.py` at the end. No index files. Then a short chat summary: the verdict in one sentence, the 2-3 assumptions that decide it, what the design must respect, what to measure first, what is open; name the next step (`ux` assesses applicability before `contracts`). Don't paste the document.
 
 ## Quality bar
 - Every number is an input with a source, or a result of the model; none is typed twice by hand.

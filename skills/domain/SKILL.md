@@ -34,7 +34,7 @@ python3 skills/domain/scripts/check_domain.py <project-dir> --update
 python3 skills/domain/scripts/check_domain.py <project-dir>
 ```
 
-The update publishes anchors and Mermaid views in `domain.md` only. Review the projected edges beside the event walkthrough. The checker verifies structure and freshness. Test the actual meaning against the sources, including unresolved conflicts and exceptional cases. To check IDs and backlinks across a project, use `skills/requirements/scripts/link_docs.py` on a disposable copy unless project-wide link updates were requested.
+The update publishes anchors and Mermaid views in `domain.md` only. Review the projected edges beside the event walkthrough. The checker verifies structure and freshness. Test the actual meaning against the sources, including unresolved conflicts and exceptional cases. To check IDs and backlinks across a project, use `skills/requirements/scripts/link_docs.py <project-dir> --check`. Omit `--check` only for an authorised project-wide link refresh.
 
 ## Hand off by meaning
 

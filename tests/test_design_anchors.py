@@ -152,9 +152,14 @@ Additional context.
 | E-8 | Hidden |
 -->
 """)
+        before = path.read_bytes()
         result = self.link()
-        content = path.read_text()
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertEqual(path.read_bytes(), before)
+        # Partial designs can still publish anchors explicitly, independently of ID validation.
+        anchors = self.link("--anchors-only")
+        self.assertEqual(anchors.returncode, 0, anchors.stdout + anchors.stderr)
+        content = path.read_text()
         for rid in ("E-1", "E-2", "E-3", "E-4"):
             self.assertRegex(result.stdout, rid + r".*not defined in data.md")
             self.assertNotIn(f'<a id="{rid}"></a>', content)

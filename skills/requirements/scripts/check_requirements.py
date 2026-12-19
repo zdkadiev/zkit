@@ -6,15 +6,15 @@ import re, sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "flow", "scripts"))
 try: from ids import rx
 except ImportError: sys.exit("ERROR: zkit id registry flow/scripts/ids.py not found: run this script from the zkit plugin, not from a copied skill")
+from project_records import checked_decisions, is_agreed
 
 d = sys.argv[1] if len(sys.argv) > 1 else "docs/zkit"
-import glob
+from design_markdown import HEADING, cell_values, content_lines
 def rdp(p): return open(p, encoding="utf-8").read() if os.path.exists(p) else None
 req_p, con_p, dec_p = [os.path.join(d, n) for n in ("requirements.md", "concept.md", "decisions.md")]
 req, con, dec = rdp(req_p), rdp(con_p), rdp(dec_p)
 if req is None:
     sys.exit("ERROR: no requirements.md in %s (pass the project folder, e.g. docs/zkit/mvp)" % d)
-dec_anchors = set(re.findall((r'<a id="(' + rx("D") + r')"></a>'), dec or ""))
 out = []
 def err(m): out.append("ERROR  " + m)
 def warn(m): out.append("WARN   " + m)
@@ -23,9 +23,9 @@ def warn(m): out.append("WARN   " + m)
 col = {"priority": r"приоритет|priority", "source": r"источник|source",
        "basis": r"основа|basis", "check": r"критерий|измеря|acceptance|measured"}
 rows, hdr = {}, None
-for l in req.splitlines():
+for _, l in content_lines(req.splitlines()):
     if not l.startswith("|"): hdr = None; continue
-    c = [x.strip() for x in l.strip().strip("|").split("|")]
+    c = cell_values(l)
     if c and c[0].lower() == "id": hdr = [x.lower() for x in c]; continue
     m = re.match(r"(FR|NFR|C)-(\d+)$", c[0]) if hdr else None
     if not m: continue
@@ -34,6 +34,8 @@ for l in req.splitlines():
         i = next((n for n, h in enumerate(hdr) if re.search(pat, h)), None)
         r[k] = c[i] if i is not None and i < len(c) else None
     if r["id"] in rows: err("duplicate ID " + r["id"])
+    r["measure"] = " ".join(cell for name, cell in zip(hdr, c)
+                            if re.search(r"requirement|требован|acceptance|measured|критерий|измеря", name))
     rows[r["id"]] = r
 reqs = [r for r in rows.values() if r["kind"] != "C"]
 
@@ -47,7 +49,10 @@ for r in rows.values():
     for k in ("check", "source", "basis"):
         if r[k] is None: missing.add(k)
         elif not r[k]: err("%s has empty %s" % (r["id"], k))
-    if r["kind"] == "NFR" and not re.search(r"\d", r["text"].split("|")[0] + (r["check"] or "") + r["text"]): warn("%s has no number" % r["id"])
+    if r["kind"] == "NFR":
+        measurable = re.sub(r"\b[A-Z]+-\d+\b", "", r["measure"])
+        if not re.search(r"\d", measurable):
+            warn("%s has no number" % r["id"])
 
 for k in sorted(missing): warn("some requirement table has no %s column (template: ID, requirement, priority, acceptance, source, basis)" % k)
 
@@ -68,20 +73,18 @@ if reqs and cnt["Must"] * 100 / len(reqs) > 40:
 if dec is None:
     if re.search(r"\b" + rx("D") + r"\b", req): warn("cites decisions, but no decisions document for this pass")
 else:
-    known = set(re.findall(r"^###\s*(" + rx("D") + r")", dec, re.M))
-    dead = set()
-    for m in re.finditer(r"^###\s*(" + rx("D") + r")[^\n]*\n(?:> \*\*Статус:\*\*\s*([^\n]*))?", dec, re.M):
-        if re.search(r"заменено|superseded", (m.group(2) or "") + m.group(0).split("\n")[0], re.I): dead.add(m.group(1))
+    known = checked_decisions(dec, err)
+    dec_anchors = {key for key, record in known.items() if record.anchored}
+    dead = {key for key, record in known.items() if record.retired}
     for dn in sorted(set(re.findall(r"\b" + rx("D") + r"\b", req))):
         if dn not in known: err("cites %s, not in decisions" % dn)
         elif dn in dead: err("cites %s, which is superseded" % dn)
-    if True:
-        for dn in sorted(known - dec_anchors): warn("%s has no anchor in the decisions file (run link_docs.py)" % dn)
-        text = re.sub(r"```.*?```", "", "\n".join(l for l in req.split("\n") if not l.startswith(("#", ">"))), flags=re.S)
-        bare = sorted(set(re.findall(r"(?<![\w\[/(#-])(" + rx("D") + r")(?![\w\]-])(?!\]\()", text)))
-        if bare: err("decisions cited without a link: " + ", ".join(bare) + " (run link_docs.py)")
-        for dn, frag in re.findall(r"\[(" + rx("D") + r")\]\([^)#]*#([^)]*)\)", req):
-            if frag != dn or dn not in dec_anchors: err("link for %s points to a missing anchor #%s" % (dn, frag))
+    for dn in sorted(set(known) - dec_anchors): warn("%s has no anchor in the decisions file (run link_docs.py)" % dn)
+    text = re.sub(r"```.*?```", "", "\n".join(l for l in req.split("\n") if not l.startswith(("#", ">"))), flags=re.S)
+    bare = sorted(set(re.findall(r"(?<![\w\[/(#-])(" + rx("D") + r")(?![\w\]-])(?!\]\()", text)))
+    if bare: err("decisions cited without a link: " + ", ".join(bare) + " (run link_docs.py)")
+    for dn, frag in re.findall(r"\[(" + rx("D") + r")\]\([^)#]*#([^)]*)\)", req):
+        if frag != dn or dn not in dec_anchors: err("link for %s points to a missing anchor #%s" % (dn, frag))
 
 # --- research reports: cited ones exist and are real links; asked-for ones are linked both ways
 rdir = os.path.join(d, "research")
@@ -93,7 +96,7 @@ for f in files:
     rn = f.split("-")[0] + "-" + f.split("-")[1]
     head_r = open(os.path.join(rdir, f), encoding="utf-8").read().split("\n## ")[0]
     if re.search(r"requirements", head_r, re.I):
-        if f not in req: warn("%s was asked by requirements but 02-requirements.md does not link it" % f)
+        if f not in req: warn("%s was asked by requirements but requirements.md does not link it" % f)
         if not re.search(r"requirements", open(os.path.join(rdir, f), encoding="utf-8").read()): warn("%s has no back-link to the requirements (run link_docs.py)" % f)
 
 # --- cited concept sections exist
@@ -121,7 +124,7 @@ if con is not None:
     cd = re.search(r"\*\*Дата:\*\*\s*([\d-]+)|\*\*Date:\*\*\s*([\d-]+)", con)
     bd = re.search(r"Основа:\*\*[^\n]*?(\d{4}-\d{2}-\d{2})|Based on:\*\*[^\n]*?(\d{4}-\d{2}-\d{2})", head)
     if cd and bd and (cd.group(1) or cd.group(2)) > (bd.group(1) or bd.group(2)): err("concept (%s) is newer than the date the requirements are based on (%s)" % (cd.group(1) or cd.group(2), bd.group(1) or bd.group(2)))
-    if not bd: warn("header has no 'Based on: 01-concept.md (date)'")
+    if not bd: warn("header has no 'Based on: concept.md (date)'")
     v = re.search(r"(Validate first|Build smaller|Buy or reuse|Don't build|Build)\b", con.split("\n## ")[0])
     if v and v.group(1) in ("Validate first",) and not re.search(r"(?i)предусловия?|precondition", req): err("concept verdict is Validate first, but no preconditions")
     if v and not v.group(1) in re.sub(r"\*", "", head): warn("header does not repeat the concept verdict (%s)" % v.group(1))
@@ -132,9 +135,65 @@ tech = re.findall(r"(?i)\b(postgres\w*|redis|kafka|rabbitmq|kubernetes|k8s|mongo
 if tech: warn("solution words outside constraints: " + ", ".join(sorted(set(t.lower() for t in tech))))
 
 # --- clarity gate: how much still rests on unconfirmed assumptions
-agreed = bool(re.search(r"Status:\*\*\s*(согласовано|agreed)", head, re.I))
-loose = [r["id"] for r in reqs if r["priority"] == "Must" and r["basis"] and re.search(r"assumed", r["basis"], re.I) and not re.search(r"confirmed|подтвержд|" + rx("P", num=r"\d"), r["basis"], re.I)]
-openq = len(re.findall(r"\|\s*open\s*\|?\s*$|\bopen\)?\s*\|?\s*$", req.split("Журнал вопросов")[-1].split("\n## ")[0], re.M | re.I)) if re.search(r"Журнал вопросов|Interview log", req) else 0
+agreed = is_agreed(head)
+def open_questions(lines):
+    section = status_index = None
+    opened = 0
+    for _, line in content_lines(lines):
+        heading = HEADING.match(line)
+        if heading:
+            if section and len(heading[1]) <= section:
+                section = None
+            if heading[2].strip().casefold() in ("журнал вопросов", "interview log"):
+                section = len(heading[1])
+            status_index = None
+            continue
+        if not section or not line.lstrip().startswith("|"):
+            status_index = None
+            continue
+        cells = cell_values(line)
+        if status_index is None:
+            status_index = next((i for i, h in enumerate(cells)
+                                 if re.match(r"^(status|статус)\b", h, re.I)), None)
+            continue
+        if not cells or all(re.fullmatch(r":?-+:?", c) for c in cells):
+            continue
+        status = cells[status_index] if status_index < len(cells) else ""
+        if not re.match(r"^(answered|closed|assumed|superseded|withdrawn|решено|отвечено|закрыт\w*|"
+                        r"допущение|заменено|снято)\b", status.strip("* "), re.I):
+            opened += 1
+    return opened
+
+
+def validations(lines):
+    result = set()
+    for _, line in content_lines(lines):
+        match = re.match(r"^\s*(?:(?:[-*]|\d+\.)\s*\*\*(P-\d+)\.\*\*|\|\s*(P-\d+)\s*\|)", line)
+        if match and not re.search(r"\b(withdrawn|отозвано)\b", line, re.I):
+            result.add(match[1] or match[2])
+    return result
+
+
+def unresolved(basis, active):
+    if not basis:
+        return True
+    basis = basis.casefold()
+    references = set(re.findall(r"(?<![\w-])P-\d+\b", basis.upper()))
+    if references:
+        return not references.issubset(active)
+    if re.match(r"^(unknown|pending|неизвестно)\b", basis):
+        return True
+    if re.search(r"\b(?:unconfirmed|not\s+(?:yet\s+)?confirmed|не\s*подтвержден\w*)\b", basis.replace("ё", "е")):
+        # A known goal may explicitly describe delivery as unconfirmed.
+        return not re.search(r"(?:выполнение|исполнение|implementation|delivery)\s+(?:не\s*подтвержд|unconfirmed)", basis)
+    # A confirmation of one target cannot close a different, later assumption.
+    parts = re.split(r"\b(?:assumed|допущени\w*|предположени\w*)\b", basis)
+    return len(parts) > 1 and not re.search(r"\b(?:confirmed|подтвержд\w*)\b", parts[-1])
+
+
+active = validations(req.splitlines())
+loose = [r["id"] for r in reqs if r["priority"] == "Must" and unresolved(r["basis"], active)]
+openq = open_questions(req.splitlines())
 out.append("CLARITY %d Must requirement(s) rest on unconfirmed assumptions: %s; %d open question(s) in the log" % (len(loose), ", ".join(loose) or "-", openq))
 if agreed and (loose or openq): err("status is 'agreed' but clarity gate is not passed (see CLARITY line)")
 print("\n".join(out) if out else "OK: no findings")

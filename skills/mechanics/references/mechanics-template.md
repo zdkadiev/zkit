@@ -6,7 +6,7 @@ Aim for roughly 2,500-4,500 words plus the executable models. Tables over prose.
 # <Name> — Mechanics
 
 > **Links:** [concept](concept.md) · [requirements](requirements.md) · [resource-math](resource-math.md) · [contracts](contracts.md) · [data](data.md) · [architecture](architecture.md) · [decisions](decisions.md)
-> **Status:** draft / agreed (agreed only when the clarity gate passes, SKILL.md step 6) · **Date:** <date> · **Based on:** requirements.md (<date>), resource-math.md (<date>), contracts.md (<date>), architecture.md (<date>)
+> **Status:** draft / agreed (agreed only when the clarity gate passes, SKILL.md step 6) · **Date:** <date> · **Based on:** requirements.md (<date>), resource-math.md (<date>), contracts.md (<date>), data.md (<date>), architecture.md (<date>)
 > **Counts:** <n> MC   (the checker compares this with the mechanism table)
 
 ## 1. Summary

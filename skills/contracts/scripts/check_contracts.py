@@ -8,6 +8,7 @@ import re, sys, os, glob, json
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "flow", "scripts"))
 try: from ids import rx
 except ImportError: sys.exit("ERROR: zkit id registry flow/scripts/ids.py not found: run this script from the zkit plugin, not from a copied skill")
+from project_records import is_agreed
 from record_anchors import ID_HEADERS
 
 d = next((a for a in sys.argv[1:] if not a.startswith("--")), "docs/zkit")
@@ -37,6 +38,29 @@ def specification_path(row):
     cell = col(row, r"spec|файл|спецификац").strip()
     link = re.fullmatch(r"\[[^\]]+\]\((<[^>]+>|[^)]+)\)", cell)
     return (link.group(1).strip("<>") if link else cell.strip("`")).split("#", 1)[0]
+
+
+def verified(value, *, source_only=False):
+    """Recognise an explicit result, a real research report or a documentation URL."""
+    value = value.strip()
+    if re.search(r"\b(?:not\s+verified|unverified|не\s*проверен\w*)\b", value, re.I):
+        return False
+    if not source_only and re.fullmatch(r"(?:verified|проверен[аоы]?)(?:\s*:\s*.+)?", value, re.I):
+        return True
+    if re.fullmatch(r"(?:\[[^\]]+\]\(https?://[^\s)]+\)|https?://[^\s)]+)", value):
+        return True
+    report = re.fullmatch(r"(R-\d+)|\[(R-\d+)\]\((?:\./)?research/(\2-[^/]+\.md)\)", value)
+    if not report:
+        return False
+    pattern = glob.escape(report[3]) if report[3] else (report[1] + "-*.md")
+    paths = glob.glob(os.path.join(d, "research", pattern))
+    return len([path for path in paths if os.path.isfile(path)]) == 1
+
+
+def mark_unverified(key, reason, serves):
+    warn(f"{key} is consumed and not verified against the counterparty's documentation ({reason})")
+    if any(reqs.get(s) == "Must" for s in serves) and key not in unver_must:
+        unver_must.append(key)
 
 
 reqs = {}
@@ -74,19 +98,26 @@ for r in rows:
     if not spec or not os.path.isfile(path): err("%s: spec file '%s' does not exist" % (x, spec)); continue
     consumed = bool(re.search(r"consumed|потребл", direction)); internal = bool(re.search(r"internal|внутренн", direction))
     ver = col(r, r"verif|провер")
-    if consumed and (not re.search(r"verified|проверен|" + rx("R"), ver, re.I) or re.search(r"unverified|не провер", ver, re.I)):
-        warn("%s is consumed and not verified against the counterparty's documentation" % x)
-        if any(reqs.get(s) == "Must" for s in serves): unver_must.append(x)
+    if consumed and not verified(ver):
+        mark_unverified(x, "index", serves)
     if path.endswith(".md"):
         t = open(path, encoding="utf-8").read()
         for need in (r"layout|формат|структур", r"timing|limit|предел|лимит", r"error|ошиб"):
             if not re.search(need, t, re.I): err("%s: card %s lacks a section matching /%s/" % (x, spec, need))
         continue
     needs_schema_tools = True
-    if yaml is None: continue
+    if yaml is None:
+        if consumed:
+            mark_unverified(x, "cannot inspect x-verified without PyYAML", serves)
+        continue
     try: S = yaml.safe_load(open(path, encoding="utf-8"))
     except Exception as e: err("%s: %s does not parse: %s" % (x, spec, str(e).splitlines()[0])); continue
     if not isinstance(S, dict): err("%s: %s is not a mapping" % (x, spec)); continue
+    if consumed:
+        evidence = S.get("x-verified")
+        if (not isinstance(evidence, dict) or evidence.get("status") != "verified"
+                or not verified(str(evidence.get("source", "")), source_only=True)):
+            mark_unverified(x, "x-verified", serves)
     if S.get("x-boundary") != x: err("%s: %s has x-boundary '%s'" % (x, spec, S.get("x-boundary")))
     dd = str(S.get("x-direction", "")).lower()
     if dd and dd.startswith("cons") != consumed and not (internal and dd.startswith("int")): err("%s: x-direction in %s disagrees with the index" % (x, spec))
@@ -157,7 +188,7 @@ for nm, text in (("requirements", req), ("resource-math", rm), ("ux", ifc)):
     rdte = re.search(r"(?:Дата|Date):\*\*\s*([\d-]+)", text); bd = re.search(nm + r"[^\n]*?(\d{4}-\d{2}-\d{2})", head)
     if not bd: warn("header has no 'Based on' date for %s" % nm)
     elif rdte and rdte.group(1) > bd.group(1): err("%s (%s) is newer than the date the contracts are based on (%s)" % (nm, rdte.group(1), bd.group(1)))
-agreed = bool(re.search(r"(?:Status|Статус):\*\*\s*(agreed|согласовано)", head, re.I))
+agreed = is_agreed(head)
 open_forks = len([l for l in doc.splitlines() if l.startswith("|") and re.search(r"(?i)\btbd\b|не решено", l)])
 out.append("CLARITY %d consumed contract(s) serving a Must requirement and not verified: %s; %d open fork(s)" % (len(unver_must), ", ".join(unver_must) or "-", open_forks))
 if agreed and (unver_must or open_forks): err("status is 'agreed' but the clarity gate is not passed (see CLARITY line)")

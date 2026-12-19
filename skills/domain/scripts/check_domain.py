@@ -7,6 +7,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "flow" / "scripts"))
 from design_inventory import mermaid_label
 from domain_records import STATUSES, VIEWS, parse_domain
+from project_edits import ProjectEdits
 from record_anchors import add_record_anchors
 from design_markdown import content_lines
 
@@ -65,7 +66,8 @@ def main():
     if path.is_symlink() or not path.is_file():
         parser.exit(1, f"ERROR expected a regular file at {path}\n")
     try:
-        text = path.read_bytes().decode("utf-8")
+        edits = ProjectEdits(args.project)
+        text = edits.read(path)
         before, after = split_views(text)
         records, errors = parse_domain(before + after)
         if errors:
@@ -77,7 +79,8 @@ def main():
         if expected != text:
             if not args.update:
                 parser.exit(1, "ERROR domain views or anchors are stale. Run check_domain.py with --update.\n")
-            path.write_bytes(expected.encode("utf-8"))
+            edits.stage(path, expected)
+            edits.publish()
     except (ValueError, OSError) as exc:
         parser.exit(1, f"ERROR {exc}\n")
     views = {v for row in records.values() for v in row.views}

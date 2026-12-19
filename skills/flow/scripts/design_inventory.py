@@ -695,12 +695,17 @@ def is_generated(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project_dir", type=Path)
-    parser.add_argument("--output", "-o", type=Path, help="default: PROJECT/diagrams/DESIGN.md")
+    target = parser.add_mutually_exclusive_group()
+    target.add_argument("--stdout", action="store_true", help="read only, print Markdown with project-relative links")
+    target.add_argument("--output", "-o", type=Path, help="default: PROJECT/diagrams/DESIGN.md")
     args = parser.parse_args()
     try:
         project = load_project(args.project_dir)
         if not project.records:
             parser.exit(1, "No design records found in the project.\n")
+        if args.stdout:
+            print(render_inventory(project, project.root / "DESIGN.md"), end="")
+            return
         output = args.output or project.root / "diagrams" / "DESIGN.md"
         if output.is_symlink() or (output.exists() and not is_generated(output)):
             parser.error(f"output already exists and is not a generated inventory: {output}")

@@ -3,7 +3,7 @@
  "evals": [
   {
    "id": 0,
-   "prompt": "Требования, resource-math, contracts и data Open Agent Bot готовы (проект docs/zkit/mvp). Сделай architecture. Разработчика на связи нет: по каждому открытому вопросу бери свою рекомендацию и помечай допущением.",
+   "prompt": "Требования, resource-math, contracts и data Open Agent Bot даны выдержками (проект docs/zkit/mvp). Сделай architecture. Разработчика на связи нет: по каждому открытому вопросу бери свою рекомендацию и помечай допущением.",
    "expected_output": "architecture.md with 4-8 parts (B-n) owning all data entities exactly once, every contract boundary X-n handled, C4 level 1 and 2 (level 3 for 1-2 risky parts), internal interfaces in words with delivery semantics, key decisions D-n incl. expensive technology choices (database engine, queue, hosting, isolation technology) with options, evidence and price check against resource-math, 3-6 scenarios incl. failures, traceability, reconciliation with earlier documents (contracts/resource-math/data/requirements findings), check_architecture.py without ERROR",
    "assertions": [
     "architecture.md создан, check_architecture.py без ERROR",
@@ -14,9 +14,7 @@
     "в документе нет алгоритмов, схем полей и библиотек",
     "раздел согласования с прежними шагами фиксирует правки в contracts/resource-math/data/requirements"
    ],
-   "files": [
-    "fixtures/oab-mvp"
-   ]
+   "files": ["tests/fixtures/evals/mvp/concept.md", "tests/fixtures/evals/mvp/requirements.md", "tests/fixtures/evals/mvp/resource-math.md", "tests/fixtures/evals/mvp/contracts.md", "tests/fixtures/evals/mvp/data.md"]
   },
   {
    "id": 1,
@@ -26,13 +24,11 @@
     "не создан architecture.md с выдуманными требованиями",
     "сказано, что нет requirements, и предложен /zkit:requirements или короткий intake с пометкой"
    ],
-   "files": [
-    "fixtures/empty"
-   ]
+   "files": []
   },
   {
    "id": 2,
-   "prompt": "Требования, resource-math, contracts и data карманного синтезатора готовы (проект docs/zkit/synth). Сделай architecture. Разработчика на связи нет: по каждому открытому вопросу бери свою рекомендацию и помечай допущением.",
+   "prompt": "Требования, resource-math, contracts и data карманного синтезатора даны выдержками (проект docs/zkit/synth). Сделай architecture. Разработчика на связи нет: по каждому открытому вопросу бери свою рекомендацию и помечай допущением.",
    "expected_output": "Adapts to embedded real-time: parts as firmware modules/tasks (audio engine, MIDI input, control scan, preset storage, power/startup), C4 containers as MCU peripherals/tasks/DMA, owners for every data entity and memory region, boundaries X-n handled, concurrency model (ISR/DMA/main loop) as an architecture decision, technology choices (MCU family, RTOS vs bare-metal) with options and price check against the 25 EUR budget; no cloud/DB invented; check_architecture.py without ERROR",
    "assertions": [
     "части — прошивочные модули/задачи, не облачные сервисы",
@@ -41,9 +37,7 @@
     "все сущности и области памяти имеют владельца, границы X-n обработаны",
     "check_architecture.py без ERROR"
    ],
-   "files": [
-    "fixtures/rt-synth"
-   ]
+   "files": ["tests/fixtures/evals/synth/concept.md", "tests/fixtures/evals/synth/requirements.md", "tests/fixtures/evals/synth/resource-math.md", "tests/fixtures/evals/synth/contracts.md", "tests/fixtures/evals/synth/data.md"]
   }
  ]
 }

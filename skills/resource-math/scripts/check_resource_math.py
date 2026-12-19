@@ -14,6 +14,8 @@ from capacity import capacity_table
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "flow", "scripts"))
 try: from ids import rx
 except ImportError: sys.exit("ERROR: zkit id registry flow/scripts/ids.py not found: run this script from the zkit plugin, not from a copied skill")
+from project_edits import update_block
+from project_records import EVIDENCE, accepts_limit, is_agreed, project_decisions
 from record_anchors import ID_HEADERS
 from design_inputs import resolve_design_inputs
 
@@ -86,7 +88,11 @@ B0, B1 = "<!-- model:begin -->", "<!-- model:end -->"
 m = re.search(re.escape(B0) + r"(.*?)" + re.escape(B1), doc, re.S)
 if not m: err("no %s ... %s block in resource-math.md (section Model)" % (B0, B1))
 elif update:
-    doc = doc[:m.start(1)] + "\n" + block + "\n" + doc[m.end(1):]; open(os.path.join(d, "resource-math.md"), "w", encoding="utf-8").write(doc); print("block updated")
+    try:
+        doc = update_block(d, "resource-math.md", doc, B0, B1, block)
+        print("block updated")
+    except (OSError, ValueError) as exc:
+        sys.exit(f"ERROR {exc}")
 elif m.group(1).strip() != block.strip(): err("the generated model block is stale: run with --update (the model or its assumptions changed)")
 
 # ---------- document vs model
@@ -120,14 +126,15 @@ if req is not None:
 else: warn("no requirements.md: limits cannot be checked against requirements")
 for r in dA:
     ev = col(r, r"evidence|уровень|достовер").lower()
-    if not re.search(r"known|measured|assumed|известно|измерено|допущен", ev): err("%s: evidence level must be known / measured / assumed" % r["_id"])
+    if not EVIDENCE.fullmatch(ev.strip()): err("%s: evidence level must be known / measured / assumed" % r["_id"])
     if not col(r, r"source|источник").strip(): err("%s has no source" % r["_id"])
     if re.search(r"assumed|допущен", ev) and not col(r, r"validation|проверк|валидац").strip(" —-"): warn("%s is assumed and has no validation" % r["_id"])
+decisions = project_decisions(d, err)
 accepted = {}
 for r in dL:
     rq = col(r, r"requirement|требован")
     if reqs and not any(x in reqs for x in re.findall(rx("FR", "NFR", "C"), rq)): err("%s cites no existing requirement" % r["_id"])
-    accepted[r["_id"]] = bool(re.search(rx("D"), col(r, r"accepted|принят")))
+    accepted[r["_id"]] = accepts_limit(decisions, col(r, r"accepted|принят"), r["_id"], err)
 for l in LIM:
     if l["id"] in bad["expected"] and not accepted.get(l["id"]): err("%s fails in the EXPECTED scenario and has no accepting decision (D-n): change the requirement or the design, or record the decision" % l["id"])
     elif l["id"] in bad["worst"] and not accepted.get(l["id"]): warn("%s fails in the WORST scenario: record the risk or an accepting decision" % l["id"])
@@ -144,7 +151,7 @@ if req is not None:
     rd = re.search(r"(?:Дата|Date):\*\*\s*([\d-]+)", req); bd = re.search(r"(?:Основа|Based on):\*\*[^\n]*?(\d{4}-\d{2}-\d{2})", head)
     if not bd: warn("header has no 'Based on: requirements.md (date)'")
     elif rd and rd.group(1) > bd.group(1): err("requirements (%s) are newer than the date the math is based on (%s)" % (rd.group(1), bd.group(1)))
-agreed = bool(re.search(r"(?:Status|Статус):\*\*\s*(agreed|согласовано)", head, re.I))
+agreed = is_agreed(head)
 vd = re.search(r"(?:Verdict|Вердикт):\*\*\s*([^\n]+)", head)
 if not vd: err("header has no Verdict line (fits / fits with changes / does not fit)")
 elif re.search(r"does not fit|не вмещ|не сход", vd.group(1), re.I) and agreed: err("status 'agreed' with the verdict 'does not fit': change requirements or design first")

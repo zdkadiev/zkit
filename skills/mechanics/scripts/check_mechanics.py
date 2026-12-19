@@ -7,6 +7,7 @@ import re, sys, os, glob, importlib.util
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "flow", "scripts"))
 try: from ids import rx
 except ImportError: sys.exit("ERROR: zkit id registry flow/scripts/ids.py not found: run this script from the zkit plugin, not from a copied skill")
+from project_records import is_agreed
 from record_anchors import ID_HEADERS
 
 ROW_HEADERS = ID_HEADERS | {"state", "состояние"}
@@ -124,12 +125,12 @@ for f in re.findall(r"contracts/[\w.-]+\.(?:yaml|yml|md)", isec):
 head = doc.split("\n## ")[0]
 cm = re.search(r"(\d+)\s*MC\b", head)
 if not cm or int(cm.group(1)) != len(MC): err("header Counts must read '%d MC' to match the mechanism table" % len(MC))
-for nm, text in (("requirements", req), ("resource-math", rm), ("contracts", ct), ("architecture", arch)):
+for nm, text in (("requirements", req), ("resource-math", rm), ("contracts", ct), ("data", rdp("data.md")), ("architecture", arch)):
     if text is None: continue
     rdte = re.search(r"(?:Дата|Date):\*\*\s*([\d-]+)", text); bd = re.search(nm + r"[^\n]*?(\d{4}-\d{2}-\d{2})", head)
     if not bd: warn("header has no 'Based on' date for %s" % nm)
     elif rdte and rdte.group(1) > bd.group(1): err("%s (%s) is newer than the date the mechanics are based on (%s)" % (nm, rdte.group(1), bd.group(1)))
-agreed = bool(re.search(r"(?:Status|Статус):\*\*\s*(agreed|согласовано)", head, re.I))
+agreed = is_agreed(head)
 nomodel = [r["_id"] for r in MC if re.match(r"(H|высок)", col(r, r"risk|риск").strip(), re.I) and not re.findall(r"mechanics/model_", col(r, r"verified|провер"))]
 open_forks = len([l for l in doc.splitlines() if l.startswith("|") and re.search(r"(?i)\btbd\b|не решено|open question", l)])
 out.append("CLARITY %d high-risk mechanism(s) without an executable model: %s; %d open fork(s)" % (len(nomodel), ", ".join(nomodel) or "-", open_forks))

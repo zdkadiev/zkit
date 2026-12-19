@@ -39,6 +39,8 @@ Formulas in words, one line each (the code is in `resource-math/model.py`; comme
 |---|---|---|---|---|
 | L-1 | … | NFR-… / C-… | fits / fits with changes / does not fit | `D-<n>` if it fails and the failure is accepted, else — |
 
+For an accepted exception cite one current decision in `Accepted by`. Use an explicit approved status (for example `> **Status:** approved` or `> **Статус:** принято`). Name the limit (L-1) in its title or authored text with the scope, consequence and basis for accepting it. Generated backlinks do not count. Keep the failed measurement visible.
+
 Numeric Must requirements the math cannot test are listed here as **not resource-bound** with the reason.
 
 ## 7. Consequences for the design

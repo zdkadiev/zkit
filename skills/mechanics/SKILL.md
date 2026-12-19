@@ -64,7 +64,7 @@ For the one to three mechanisms marked H (money, isolation, exactly-once, deadli
 **Clarity gate** for *agreed*: every H-risk mechanism has a passing executable model; no fork is open; every requirement and limit a mechanism claims to serve is actually met by its invariants; the reviewer's findings are resolved or recorded. The developer may end the loop earlier; the status then stays *draft* with the open items on top.
 
 ### 7. Write the file
-`mechanics.md` in the developer's language per `references/mechanics-template.md` (read it first). Header `Based on` = the actual dates of requirements, resource-math, contracts and architecture. Run `link_docs.py` at the end. No other index files. Then a short chat summary: the mechanisms that matter, what the models found, changes forced on earlier documents, what is open; name the next step (`resilience`). Don't paste the document.
+`mechanics.md` in the developer's language per `references/mechanics-template.md` (read it first). Header `Based on` = the actual dates of requirements, resource-math, contracts, data and architecture. Run `link_docs.py` at the end. No other index files. Then a short chat summary: the mechanisms that matter, what the models found, changes forced on earlier documents, what is open; name the next step (`resilience`). Don't paste the document.
 
 ## Quality bar
 - Every mechanism traces to a requirement or limit; every part is either covered or declared trivial with a reason.

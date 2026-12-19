@@ -6,7 +6,7 @@ Aim for roughly 3,000-5,000 words plus the model. Tables over prose. Sections in
 # <Name> — Resilience
 
 > **Links:** [concept](concept.md) · [requirements](requirements.md) · [resource-math](resource-math.md) · [contracts](contracts.md) · [data](data.md) · [architecture](architecture.md) · [mechanics](mechanics.md) · [decisions](decisions.md)
-> **Status:** draft / agreed (agreed only when the clarity gate passes, SKILL.md step 6) · **Date:** <date> · **Based on:** requirements.md (<date>), architecture.md (<date>), data.md (<date>), contracts.md (<date>)
+> **Status:** draft / agreed (agreed only when the clarity gate passes, SKILL.md step 6) · **Date:** <date> · **Based on:** requirements.md (<date>), architecture.md (<date>), data.md (<date>), contracts.md (<date>), mechanics.md (<date>)
 > **Counts:** <n> F · <n> T   (the checker compares these with the register)
 
 ## 1. Summary
@@ -58,6 +58,8 @@ Formulas in words (one line each), then the generated block - never type numbers
 | ID | Limit | Requirement | Verdict (expected / worst) | Accepted by |
 |---|---|---|---|---|
 | RL-1 | availability ≥ 99% | NFR-11 | fits / fits with changes / does not fit | `D-<n>` if it fails and the failure is accepted, else — |
+
+For an accepted exception cite one current decision in `Accepted by`. Use an explicit approved status (for example `> **Status:** approved` or `> **Статус:** принято`). Name the limit (RL-1) in its title or authored text with the scope, consequence and basis for accepting it. Generated backlinks do not count. Keep the failed measurement visible.
 
 ## 10. Not applicable
 Targets (`B-`, `I-`, `X-`, `E-`) with nothing that can go wrong, each with the reason.

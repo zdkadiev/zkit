@@ -5,6 +5,7 @@ import re, sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "flow", "scripts"))
 try: from ids import rx
 except ImportError: sys.exit("ERROR: zkit id registry flow/scripts/ids.py not found: run this script from the zkit plugin, not from a copied skill")
+from project_records import is_agreed
 
 d = next((a for a in sys.argv[1:] if not a.startswith("--")), "docs/zkit")
 rdp = lambda n: open(os.path.join(d, n), encoding="utf-8").read() if os.path.exists(os.path.join(d, n)) else None
@@ -108,7 +109,7 @@ for nm, text in (("requirements", req), ("resource-math", rm)):
     rdte = re.search(r"(?:Дата|Date):\*\*\s*([\d-]+)", text); bd = re.search(nm + r"[^\n]*?(\d{4}-\d{2}-\d{2})", head)
     if not bd: warn("header has no 'Based on' date for %s" % nm)
     elif rdte and rdte.group(1) > bd.group(1): err("%s (%s) is newer than the date the ux document is based on (%s)" % (nm, rdte.group(1), bd.group(1)))
-agreed = bool(re.search(r"(?:Status|Статус):\*\*\s*(agreed|согласовано)", head, re.I))
+agreed = is_agreed(head)
 nobudget = len([r for r in U if re.search(INTERACTIVE, col(r, r"kind|вид|тип"), re.I) and not (re.search(r"\d", col(r, r"budget|бюджет")) or re.search(rx("L"), col(r, r"budget|бюджет")))])
 open_forks = len([l for l in doc.splitlines() if l.startswith("|") and re.search(r"(?i)\btbd\b|не решено", l)])
 out.append("CLARITY %d interactive surface(s) without a budget; %d open fork(s)" % (nobudget, open_forks))

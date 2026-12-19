@@ -20,7 +20,7 @@ The boundaries in ≤5 sentences: how many, which are consumed and which publish
 
 `Protocol` identifies the agreed exchange convention for browsing by protocol. Give a version or transport when compatibility depends on it. The Spec path leads to the authoritative contract. Older indexes may give only a Paradigm. When resource math models this boundary’s bottleneck, include the X-n in its CAPACITY entry.
 
-`Direction`: consumed / published. `Verified`: `R-n` (research report) or the documentation link for consumed contracts, `—` for published, `unverified` otherwise. `Limits`: `L-n` of resource-math. `Spec`: path relative to the project folder.
+`Direction`: consumed / published. `Verified`: `R-n` (research report) or the documentation link for consumed contracts, `—` for published, `unverified` otherwise. A reference to a research report must resolve to one report in this project. For a consumed schema keep its `x-verified` status and source in agreement with the index. `Limits`: `L-n` of resource-math. `Spec`: path relative to the project folder.
 
 ## 3. Shared conventions
 Error model, identifiers, time and money formats, pagination, versioning and compatibility rule, authentication in one line each — what every spec inherits so it is not repeated.

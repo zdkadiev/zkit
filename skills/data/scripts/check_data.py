@@ -5,6 +5,7 @@ import re, sys, os, importlib.util
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "flow", "scripts"))
 try: from ids import rx
 except ImportError: sys.exit("ERROR: zkit id registry flow/scripts/ids.py not found: run this script from the zkit plugin, not from a copied skill")
+from project_records import is_agreed
 from record_anchors import ID_HEADERS
 
 ROW_HEADERS = ID_HEADERS | {"entity", "сущность"}
@@ -126,7 +127,7 @@ for nm, text in (("requirements", req), ("resource-math", rm), ("contracts", ct)
     rdte = re.search(r"(?:Дата|Date):\*\*\s*([\d-]+)", text); bd = re.search(nm + r"[^\n]*?(\d{4}-\d{2}-\d{2})", head)
     if not bd: warn("header has no 'Based on' date for %s" % nm)
     elif rdte and rdte.group(1) > bd.group(1): err("%s (%s) is newer than the date the data model is based on (%s)" % (nm, rdte.group(1), bd.group(1)))
-agreed = bool(re.search(r"(?:Status|Статус):\*\*\s*(agreed|согласовано)", head, re.I))
+agreed = is_agreed(head)
 noamount = len([r for r in E if not re.findall(rx("A"), col(r, r"volume|объ[её]м") + col(r, r"growth|рост")) and not re.search(r"\d", col(r, r"volume|объ[её]м"))])
 open_forks = len([l for l in doc.splitlines() if l.startswith("|") and re.search(r"(?i)\btbd\b|не решено", l)])
 out.append("CLARITY %d entity(ies) without a volume figure or assumption; %d open fork(s)" % (noamount, open_forks))

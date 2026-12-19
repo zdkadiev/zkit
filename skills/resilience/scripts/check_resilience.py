@@ -10,6 +10,8 @@ import re, sys, os, importlib.util
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "flow", "scripts"))
 try: from ids import rx
 except ImportError: sys.exit("ERROR: zkit id registry flow/scripts/ids.py not found: run this script from the zkit plugin, not from a copied skill")
+from project_edits import update_block
+from project_records import EVIDENCE, accepts_limit, is_agreed, project_decisions
 
 d = next((a for a in sys.argv[1:] if not a.startswith("--")), "docs/zkit")
 update = "--update" in sys.argv
@@ -59,7 +61,11 @@ else:
     m = re.search(re.escape(B0) + r"(.*?)" + re.escape(B1), doc, re.S)
     if not m: err("no %s ... %s block in resilience.md" % (B0, B1))
     elif update:
-        doc = doc[:m.start(1)] + "\n" + block + "\n" + doc[m.end(1):]; open(os.path.join(d, "resilience.md"), "w", encoding="utf-8").write(doc); print("block updated")
+        try:
+            doc = update_block(d, "resilience.md", doc, B0, B1, block)
+            print("block updated")
+        except (OSError, ValueError) as exc:
+            sys.exit(f"ERROR {exc}")
     elif m.group(1).strip() != block.strip(): err("the generated model block is stale: run with --update")
 
 # ---------- helpers
@@ -138,13 +144,14 @@ if A:
         for i in sorted(set(got) - ids_): err("%s %s is in the document but not in the model" % (nm, i))
     for r in dA:
         ev = col(r, r"evidence|уровень|достовер").lower()
-        if not re.search(r"known|measured|assumed|известно|измерено|допущен", ev): err("%s: evidence must be known / measured / assumed" % r["_id"])
+        if not EVIDENCE.fullmatch(ev.strip()): err("%s: evidence must be known / measured / assumed" % r["_id"])
         if not col(r, r"source|источник").strip(): err("%s has no source" % r["_id"])
+decisions = project_decisions(d, err)
 accepted = {}
 for r in dL:
     rq = col(r, r"requirement|требован")
     if reqs and not any(x in reqs for x in re.findall(rx("FR", "NFR", "C"), rq)): err("%s cites no existing requirement" % r["_id"])
-    accepted[r["_id"]] = bool(re.search(rx("D"), col(r, r"accepted|принят")))
+    accepted[r["_id"]] = accepts_limit(decisions, col(r, r"accepted|принят"), r["_id"], err)
 for l in LIM:
     if l["id"] in bad["expected"] and not accepted.get(l["id"]): err("%s fails in the EXPECTED scenario and has no accepting decision (D-n)" % l["id"])
     elif l["id"] in bad["worst"] and not accepted.get(l["id"]): warn("%s fails in the WORST scenario: record the risk or an accepting decision" % l["id"])
@@ -156,12 +163,12 @@ if miss: warn("Must requirements about reliability/security never mentioned (add
 head = doc.split("\n## ")[0]
 cm = re.search(r"(\d+)\s*F\b.*?(\d+)\s*T\b", head)
 if not cm or (int(cm.group(1)), int(cm.group(2))) != (len(F), len(T)): err("header Counts must read '%d F · %d T' to match the register" % (len(F), len(T)))
-for nm, text in (("requirements", req), ("architecture", arch), ("data", dt), ("contracts", ct)):
+for nm, text in (("requirements", req), ("architecture", arch), ("data", dt), ("contracts", ct), ("mechanics", rdp("mechanics.md"))):
     if text is None: continue
     rdte = re.search(r"(?:Дата|Date):\*\*\s*([\d-]+)", text); bd = re.search(nm + r"[^\n]*?(\d{4}-\d{2}-\d{2})", head)
     if not bd: warn("header has no 'Based on' date for %s" % nm)
     elif rdte and rdte.group(1) > bd.group(1): err("%s (%s) is newer than the date the resilience is based on (%s)" % (nm, rdte.group(1), bd.group(1)))
-agreed = bool(re.search(r"(?:Status|Статус):\*\*\s*(agreed|согласовано)", head, re.I))
+agreed = is_agreed(head)
 nodrill = [r["_id"] for r in F + T if re.match(r"(H|выс)", col(r, r"severity|серьёз|тяжест").strip(), re.I) and r["_id"] not in drills_for]
 unacc = [l["id"] for l in LIM if l["id"] in bad["expected"] and not accepted.get(l["id"])]
 out.append("CLARITY %d target(s) of architecture/contracts/data not covered; %d high-severity row(s) without a drill; %d limit(s) failing in the expected scenario without a decision: %s" % (len(unc), len(nodrill), len(unacc), ", ".join(unacc) or "-"))

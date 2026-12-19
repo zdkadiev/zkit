@@ -7,6 +7,7 @@ import re, sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "flow", "scripts"))
 try: from ids import rx
 except ImportError: sys.exit("ERROR: zkit id registry flow/scripts/ids.py not found: run this script from the zkit plugin, not from a copied skill")
+from project_records import checked_decisions, is_agreed
 
 from design_constraints import parse_design_constraints
 from design_inventory import COLUMNS, cells, ids, plain
@@ -233,12 +234,11 @@ else:
         if not any(b in t for t in covered.values()): warn("%s is not used in any traceability row" % b)
 
 # ---------- decisions: exist, not superseded, links
-known = set(re.findall(r"^###\s*(" + rx("D") + r")", dec or "", re.M))
-anchors = set(re.findall((r'<a id="(' + rx("D") + r')"></a>'), dec or ""))
-dead = set()
-if dec:
-    for m in re.finditer(r"^###\s*(" + rx("D") + r")[^\n]*\n(?:> \*\*Статус:\*\*\s*([^\n]*))?", dec, re.M):
-        if re.search(r"заменено|superseded", (m.group(2) or "") + m.group(0).split("\n")[0], re.I): dead.add(m.group(1))
+decisions = checked_decisions(dec, err)
+known = set(decisions)
+anchors = {key for key, record in decisions.items() if record.anchored}
+dead = {key for key, record in decisions.items() if record.retired}
+if dec is not None:
     for dn in sorted(set(re.findall(r"\b" + rx("D") + r"\b", hld))):
         if dn not in known: err("cites %s, not in decisions" % dn)
         elif dn in dead: err("cites %s, which is superseded" % dn)
@@ -279,7 +279,7 @@ if req is not None:
     if not bd: warn("header has no 'Based on: requirements.md (date)'")
     elif rd and (rd.group(1) or rd.group(2)) > (bd.group(1) or bd.group(2)):
         err("requirements (%s) are newer than the date the design is based on (%s)" % (rd.group(1) or rd.group(2), bd.group(1) or bd.group(2)))
-    if not re.search(r"Status:\*\*\s*(согласовано|agreed)|Статус:\*\*\s*(согласовано|agreed)", req.split("\n## ")[0], re.I):
+    if not is_agreed(req):
         warn("requirements are not marked agreed; the design rests on a draft")
 
 # ---------- details that belong to later stages
@@ -327,7 +327,7 @@ for nm, text in (("resource-math", rm), ("contracts", ct), ("data", dt)):
     elif rdte and rdte.group(1) > bd.group(1): err("%s (%s) is newer than the date the architecture is based on (%s)" % (nm, rdte.group(1), bd.group(1)))
 
 # ---------- clarity gate
-agreed = bool(re.search(r"Status:\*\*\s*(согласовано|agreed)|Статус:\*\*\s*(согласовано|agreed)", head, re.I))
+agreed = is_agreed(head)
 uncovered = sorted(r for r, p in reqs.items() if p == "Must" and (r not in covered or not covered[r]))
 kd = sec("ключевые решения", "key decisions")
 open_forks = len([l for l in kd.splitlines() if l.startswith("|") and re.search(r"(?i)\btbd\b|\bopen (question|fork)\b|не решено|открыт(ый|ая|ое) (вопрос|развилк)|развилка открыта", l)])

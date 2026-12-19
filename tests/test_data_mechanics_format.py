@@ -51,7 +51,7 @@ REQUIREMENTS = """| ID | Requirement | Priority |
 | FR-1 | Display readings | Must |
 """
 MECHANICS = """# Mechanics
-> **Counts:** 1 MC · **Based on:** requirements.md (2026-11-20), architecture.md (2026-11-20)
+> **Counts:** 1 MC · **Based on:** data.md (2026-11-20), requirements.md (2026-11-20), architecture.md (2026-11-20)
 
 ## Mechanisms
 | ID | Part | Mechanism | Kind | Serves | Verified by | Risk |
