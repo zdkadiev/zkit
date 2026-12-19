@@ -5,7 +5,7 @@ description: Investigate a factual question, verify sources and save a citable z
 
 # Research
 
-For a hypothetical scenario or a discussion of what would count as evidence, use `/zkit:think`. Start this report workflow when the developer requests research or accepts a research offer.
+For open exploration use `/zkit:think`. Designing a new test or interpreting a trial goes to `/zkit:experiment`. Simulated runs and replays go to `/zkit:simulation`. Start this report workflow when the developer requests research or accepts a research offer.
 
 Turn an open factual question into evidence the other zkit documents can cite. Sub-agents gather facts; the main agent decides what they mean. Evidence that is not saved and sourced gets lost between sessions and re-litigated, so every run ends in a file.
 

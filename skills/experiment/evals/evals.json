@@ -1,0 +1,29 @@
+{
+  "skill_name": "experiment",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Начальник якобы ускоряет работу агентов. Как это проверить без запуска?",
+      "expected_output": "Include a genuine no-supervisor arm, control access to information, match resources, account for coordination and design a decision rule. No provider calls.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "За месяц доставили 0 из 9 заказов за 600 рублей. В контрольной группе 3 из 9 за 750. Новая система дешевле?",
+      "expected_output": "Report total spend, fulfilment and undefined cost per accepted result for the first group. Avoid treating failures as savings. Check equivalence of commitments.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Нужно оценить, стоит ли переносить нагрузку автоматически. Миграция дорога.",
+      "expected_output": "Compare a fixed policy, cheap local adjustment and switching under persistent and alternating loads, with transition costs and a condition for keeping the old policy.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Ребёнок хочет сам найти созвездие. Как проверить помощника, который делает это быстрее?",
+      "expected_output": "Preserve the chosen part of the task. Include a failure where speed improves but the learner loses discovery.",
+      "files": []
+    }
+  ]
+}

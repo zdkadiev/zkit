@@ -36,7 +36,7 @@ When exploring freely, let alternatives emerge before narrowing. When a decision
 
 Identify the assumption and the decision it affects. Propose the cheapest discriminating check, what to observe and which result changes the recommendation. Include what would remain unknown. A thought experiment shows implications of rules. It cannot prove how a real system behaves.
 
-Offer the developer a choice to check now, defer the check, or keep designing under an explicit assumption. Respect a choice already made. Don't run the experiment, commission research or block further thinking on your own. If a separate evidence report is wanted, hand the focused question to `/zkit:research`.
+Offer the developer a choice to check now, defer the check, or keep designing under an explicit assumption. Respect a choice already made. Don't run the experiment, commission research or block further thinking on your own. For a requested test protocol use `/zkit:experiment`, for analysis of how rules can change use `/zkit:evolution`, and for a requested simulated run or replay use `/zkit:simulation`. Existing external evidence belongs to `/zkit:research`.
 
 ## Keep the conversation separate from project state
 

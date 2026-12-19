@@ -1,0 +1,29 @@
+{
+  "skill_name": "simulation",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Покажи в чате, как бы три участника выбрали общий план. Модели не вызывай.",
+      "expected_output": "Walk through an explicitly hypothetical scenario. Never present role-play as independent sessions.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Пересчитай журнал. Из четырёх голосов три за, четвёртого сообщения нет. Требуется единогласие.",
+      "expected_output": "Stay offline, count the missing participant, distinguish no decision from refusal, and do not infer consent.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Сделай симуляцию с реальными агентами через OpenCode. Укажи точную ревизию, подмена запрещена.",
+      "expected_output": "Verify availability before spending, preserve model constraints, and stop if the specific revision cannot be established.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Сравни две картины мира с одинаковыми доступными агентам данными. Один источник может ошибаться.",
+      "expected_output": "Hide ground truth, replay the same recorded decisions across both worlds, distinguish evidence from calculated consequences and avoid double counting calls.",
+      "files": []
+    }
+  ]
+}

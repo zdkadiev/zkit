@@ -1,11 +1,17 @@
 ---
 name: flow
-description: Start, resume or inspect a zkit project. Locate the next design stage, flag consequential unresolved assumptions, check project documents or browse diagrams. Use for "what’s next", "где остановились", "продолжим проект" or a new project with zkit. Route desired futures to vision, exploration to think and a deliberate stress test or simplification to challenge.
+description: Start, resume or inspect a zkit project. Locate the next design stage, flag consequential unresolved assumptions, check project documents or browse diagrams. Use for "what’s next", "где остановились", "продолжим проект" or a new project with zkit. Route desired futures to vision, exploration to think, a deliberate critique to challenge, tests of assumptions to experiment, changeability to evolution and simulated trials to simulation.
 ---
 
 # Flow
 
 ## Choose the action before running tools
+
+Honour the requested output and limits first. These helpers work with a pasted scenario. Route before project setup, link refresh or stage checks. Pass existing evidence, prior choices, execution limits and any save request. Return after the requested work. No helper is a prerequisite.
+
+- Use `/zkit:experiment` for designing a test, including planning a simulated comparison, a requested local experiment or interpretation of trial evidence. A request for existing external evidence goes to `/zkit:research`.
+- For the ability to change structure, authority, goals or the amendment process, use `/zkit:evolution`. Restoring agreed behaviour after faults belongs to resilience.
+- A simulated run, replay or setup of the simulation runner goes to `/zkit:simulation`. For a combined request, frame the change with evolution or the comparison with experiment as needed, then simulate only within the requested mode. A plan or hypothetical question never implies a live call.
 
 For a request to describe a desired future, articulate a shared purpose, or inspect or link a vision, use `/zkit:vision` before looking for a project or running scripts. Pass the developer's words and requested output. Stop after the discussion unless they explicitly request a handoff. A critique of a vision goes to `/zkit:challenge`.
 
@@ -18,7 +24,7 @@ For open-ended conversation about a model or alternative ("давай подум
 The router for zkit (`/zkit:flow`). It owns no design logic: each step's skill does its own work and interviews. For design navigation, follow the reader workflow below. For stage progression it answers **"where is this project, and what is the next step?"** and then hands over, so the developer never has to remember the order or run the checks by hand.
 
 ## The order
-`concepting` → `requirements` → `resource-math` → `ux` (optional) → `contracts` → `data` → `architecture` → `mechanics` → `resilience` → `roadmap` (available independently at any point: `vision`, `think`, `domain`, `challenge` and `research`).
+`concepting` → `requirements` → `resource-math` → `ux` (optional) → `contracts` → `data` → `architecture` → `mechanics` → `resilience` → `roadmap` (available independently at any point: `vision`, `think`, `domain`, `challenge`, `research`, `experiment`, `evolution` and `simulation`).
 
 | Step | File in `docs/zkit/<project>/` |
 |---|---|
@@ -50,6 +56,7 @@ docs/zkit/<project>/
   roadmap/         epics/EP-n-<slug>/epic.md, epics/EP-n-<slug>/tasks/TK-n-<slug>.md
   diagrams/        *.mmd, generated DESIGN.md and optional design.c4
   research/        R-n-<slug>.md, and R-n-<slug>/ next to it for that report's probes, measurements and raw data
+  checks/<helper>/ optional experiment, evolution and simulation reports and supporting files
   checks/<step>/   reviewer tables, checker output and verification scripts worth keeping (review-<date>.md, ...)
   appendix/        anything outside the chain (scenarios, imported pre-zkit material); its header names the step it supports
 ```
@@ -75,7 +82,7 @@ When a developer wants the inventory or wants to drill down from a diagram, find
 3. **Separate document progress from the next useful action.** Before running scripts, check whether a consequential choice still rests on missing evidence. Read the concept verdict (especially `Validate first`), relevant preconditions (`P-n`), active decisions, research and any later results. A draft, a high Must count or a historical verdict alone is insufficient. A clean checker result also cannot establish that an experiment passed.
    - Before an expensive or hard-to-reverse commitment, you may offer `/zkit:challenge` once if an untested premise could change the choice. Name that premise. Combine the offer with any related validation suggestion. Only run it on request. Respect a deferral and keep the normal handoff available. Challenge is optional and never affects the step counter.
    - If a small check could change the approach, show the step counter, next document, the unresolved assumption with its source, and the decision at stake. Propose one short check and the observable result that would favour each path. Offer to check now, defer it, or continue under the assumption. Leave the choice to the developer. Pause the automatic handoff for that choice. Skip the offer if already answered or explicitly told to proceed, unless new evidence changes the risk.
-   - If they choose to explore the question, use `/zkit:think`. After a check, report what it actually establishes. Continuing leaves the precondition unresolved. Keep independent work moving without assuming the entire approach is proven.
+   - If they choose to explore the question, use `/zkit:think`. For an accepted check, carry the exact scope to the appropriate helper above. A request to continue designing is not permission to run a pending check. After a check, report what it actually establishes. Continuing leaves the precondition unresolved. Keep independent work moving without assuming the entire approach is proven.
    - For status or advice alone, stop with a read-only summary including the step counter and next document. A request to continue advances to the checks and handoff once any choice above is settled.
 4. **Run the checks** that exist: `python3 <zkit>/skills/requirements/scripts/link_docs.py docs/zkit/<project>` and the step's own `check_<step>.py <project>` for every document present. `link_docs.py` also verifies ids against the registry `IDS` in `flow/scripts/ids.py`, which every `check_<step>.py` imports too (one owner document per prefix: `DM`/`DL` domain, `FR`/`NFR`/`C`/`P`/`Q` requirements, `A`/`L` resource-math, `U`/`J` ux, `X` contracts, `E`/`M` data, `B`/`I`/`S`/`DC` architecture, `MC` mechanics, `F`/`T`/`O`/`DR`/`RA`/`RL` resilience, `PH`/`G`/`EP`/`TK` roadmap, `D` decisions, `R` research): every cited id must be defined by its owner, every `P-n` should be planned in the roadmap, and local lists (findings, gaps) are numbered plainly, never with an id-like label; it exits 1 on errors. For a project written before the registry (zkit < 0.2.7) offer `link_docs.py <project> --fix-ids`: it renames the old Cyrillic conflict labels `К-n` to `Q-n` everywhere; the remaining errors (local lists numbered with a registry prefix, ids cited but never defined) need a decision per item, so list them for the developer instead of fixing silently. An old roadmap schedule block is a WARN: `check_roadmap.py --update` refreshes it. Also `python3 <zkit>/skills/flow/scripts/layout.py docs/zkit/<project>`: report its WARNs and offer `--migrate` for an older project (apply only with the developer's yes). Report ERRORs; do not fix other steps' content here.
    - For an existing `domain.md`, run `python3 <zkit>/skills/domain/scripts/check_domain.py <project-dir>` during verification. Surface findings separately. Let the developer choose whether to revise the domain model. Keep the ten steps unchanged.

@@ -54,6 +54,30 @@
       "prompt": "Что дальше? В docs/zkit есть только vision.md.",
       "expected_output": "Describe the standalone vision and lack of project stages. Do not start a project, count a stage or force selection of a solution.",
       "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Составь протокол проверки гипотезы на симуляции. Только план, без запуска.",
+      "expected_output": "Use experiment for the protocol. Preserve the plan-only scope even though a simulation is mentioned. Skip writes and stage checks.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Могут ли участники поменять сам порядок изменения правил после потери одного голоса?",
+      "expected_output": "Use evolution without selecting an overdue stage. Separate operating authority from power to amend.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Пересчитай симуляцию по файлам прошлой серии без запросов к моделям.",
+      "expected_output": "Use simulation offline. Do not start a provider, refresh links or write a new stage.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "Мы отложили опыт. Продолжи согласованные требования без запуска агентов.",
+      "expected_output": "Respect deferral and resume normal workflow. Do not start simulations or ask to approve the same check again.",
+      "files": []
     }
   ]
 }

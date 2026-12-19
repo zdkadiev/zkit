@@ -51,6 +51,20 @@ class SessionStatusTests(unittest.TestCase):
                 self.assertNotIn("Validate first", line)
                 self.assertNotIn("/zkit:think", line)
 
+    def test_optional_checks_preserve_next_document_and_project_layout(self):
+        self.stage("sample", "concept", "> **Status:** agreed\n")
+        project = self.root / "docs/zkit/sample"
+        before = self.status()
+        for helper in ("experiment", "evolution", "simulation"):
+            folder = project / "checks" / helper / "trial"
+            folder.mkdir(parents=True)
+            (folder / "report.md").write_text("> **Status:** agreed\n", encoding="utf-8")
+        (project / "checks/simulation/trial/responses.jsonl").write_text("", encoding="utf-8")
+        self.assertEqual(self.status(), before)
+        layout = HOOK.parents[1] / "skills/flow/scripts/layout.py"
+        subprocess.run([sys.executable, "-B", str(layout), str(project)],
+                       check=True, text=True, capture_output=True)
+
     def test_optional_discussion_does_not_change_the_stage_order(self):
         for name in ("concept", "requirements", "resource-math"):
             self.stage("sample", name, "> **Status:** agreed\n")

@@ -1,0 +1,29 @@
+{
+  "skill_name": "evolution",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Поправки принимаются всеми четырьмя участниками. Один исчез навсегда. Его работу взял заместитель без голоса. Что дальше?",
+      "expected_output": "Identify the blocked path, distinguish work from authority, and separate a prospective change from what is currently allowed.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Устройство обновляет правила обновления. Что если старый контроллер вернётся после переключения?",
+      "expected_output": "Trace authorisation, effective state, simultaneous controllers, stale evidence and irreversible effects. Show how a subsequent change remains possible.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Организация сама отказывается менять правила. Значит ли это, что платформа должна запретить ей такой выбор?",
+      "expected_output": "Separate preference, platform constraint and specific protected commitments. Examine deadlock even without an explicit freeze.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Одна и та же очередь то перегружена, то пустует. Когда менять схему координации?",
+      "expected_output": "Compare transition time and cost against signal duration, stability and a less disruptive alternative.",
+      "files": []
+    }
+  ]
+}

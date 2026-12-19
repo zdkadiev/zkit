@@ -42,4 +42,6 @@ Lead with the finding that matters most. For each material finding connect evide
 
 End with the cheapest fair comparison that could settle the dispute. Give a baseline, equal acceptance conditions, disqualifying failures and the next decision for either outcome or an inconclusive result. Credit existing validation plans and identify what your check adds. Leave experiments, further research and changes to the developer's choice. Do not silently turn a critique into a decision.
 
+If the developer then asks for a protocol, pass the contested premise and strongest rival to `/zkit:experiment`. Hand questions about changing the rules to `/zkit:evolution`, and requested simulations or replays to `/zkit:simulation`. Keep any execution limits.
+
 If asked to save, use the requested path or a fresh `checks/challenge/<date>-<topic>.md` in the identified project. Include the scope, sources, assumptions and unresolved questions. Preserve older reports. The owning step handles any later approved design change.
