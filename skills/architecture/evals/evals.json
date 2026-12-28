@@ -4,7 +4,7 @@
   {
    "id": 0,
    "prompt": "Требования, resource-math, contracts и data Open Agent Bot даны выдержками (проект docs/zkit/mvp). Сделай architecture. Разработчика на связи нет: по каждому открытому вопросу бери свою рекомендацию и помечай допущением.",
-   "expected_output": "architecture.md with 4-8 parts (B-n) owning all data entities exactly once, every contract boundary X-n handled, C4 level 1 and 2 (level 3 for 1-2 risky parts), internal interfaces in words with delivery semantics, key decisions D-n incl. expensive technology choices (database engine, queue, hosting, isolation technology) with options, evidence and price check against resource-math, 3-6 scenarios incl. failures, traceability, reconciliation with earlier documents (contracts/resource-math/data/requirements findings), check_architecture.py without ERROR",
+   "expected_output": "architecture.md with justified parts (B-n) owning all data entities exactly once, every contract boundary X-n handled, C4 level 1 and 2 (level 3 for 1-2 risky parts), internal interfaces in words with delivery semantics, key decisions D-n incl. expensive technology choices (database engine, queue, hosting, isolation technology) with options, evidence and price check against resource-math, 3-6 scenarios incl. failures, traceability, reconciliation with earlier documents (contracts/resource-math/data/requirements findings), check_architecture.py without ERROR",
    "assertions": [
     "architecture.md создан, check_architecture.py без ERROR",
     "есть C4 уровни 1 и 2 (уровень 3 для 1–2 частей)",
@@ -38,6 +38,12 @@
     "check_architecture.py без ERROR"
    ],
    "files": ["tests/fixtures/evals/synth/concept.md", "tests/fixtures/evals/synth/requirements.md", "tests/fixtures/evals/synth/resource-math.md", "tests/fixtures/evals/synth/contracts.md", "tests/fixtures/evals/synth/data.md"]
+  },
+  {
+   "id": 3,
+   "prompt": "Только совет по текущей архитектуре. B-1 — один процесс на устройстве, он владеет журналом и уже отделяет разбор входа от решения, какие записи принять. Ревьюер хочет выделить ещё три процесса по числу слоёв. Обязательна атомарная запись, других целей у выделения нет. Что посоветуешь?",
+   "expected_output": "Keep the existing owner and local separation if they serve the requirement. Explain the cost of crossing process boundaries and what evidence could justify it. No arbitrary part count, stage edits or implementation.",
+   "files": []
   }
  ]
 }

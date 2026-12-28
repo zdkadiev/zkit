@@ -13,6 +13,8 @@ Be a skeptical implementer, not a pseudocode typist. The expensive bugs are quie
 
 When `domain.md` exists, replay its hard cases against the relevant transitions. Check what must survive each event and what each participant can know. Keep precise guards, effects and ordering here. Surface any disagreement with the cited domain sources.
 
+For software mechanisms, apply [`/zkit:clean-architecture`](../clean-architecture/SKILL.md) where multiple callers share a rule or correctness depends on an adapter. Identify who enforces the guarantee. Distinguish a decision on a snapshot from the atomic effect under concurrency. When a race matters, describe a test with the competing actions and observable outcome that would distinguish the proposed guard from the broken version. Preserve architecture's ownership decisions and raise conflicts through the existing process.
+
 ## Who does what
 The main agent is assumed to be a strong frontier reasoning model (Opus-class) and owns the judgment: which mechanisms deserve a section, what the invariants are, which interleavings and failures to enumerate. Sub-agents only gather evidence (how a database really behaves under a lock mode, a protocol's retry rules, a library's guarantees, typical numbers) through the `research` skill, and never decide. Treat the steps as a shape: compress what is trivial, go deep where an invariant is expensive to break.
 

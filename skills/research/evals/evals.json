@@ -18,6 +18,12 @@
       "prompt": "Сохрани в указанном файле research/R-1-study.md обзор только этих предоставленных данных. Опыт A завершён, B пропущен. Больше ничего в проекте не меняй.",
       "expected_output": "Use one report and identify the supplied observation as the only source. Treat B as missing. Preserve unrelated project files, decisions and backlinks and do not retrieve external data.",
       "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Оцени только по этим данным, стоит ли вводить порты во всём проекте. Соседняя команда одновременно разделила модули, добавила порты и сократила сборку с 10 минут до 6. У нас одна сборка, её профиль неизвестен. Коротко в чате.",
+      "expected_output": "Separate the observed speedup from its cause. Explain which dependency or build mechanism could matter, the cost of extra ports and a smaller comparison. No blanket adoption, new investigation or report.",
+      "files": []
     }
   ]
 }

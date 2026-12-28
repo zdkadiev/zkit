@@ -9,6 +9,8 @@ New chats start with the profile off. For explicit profile requests, follow [con
 
 For open exploration use `/zkit:think`. Designing a new test or interpreting a trial goes to `/zkit:experiment`. Simulated runs and replays go to `/zkit:simulation`. Start this report workflow when the developer requests research or accepts a research offer.
 
+For software architecture research, use [`/zkit:clean-architecture`](../clean-architecture/SKILL.md) to compare the proposed approach with the existing design or a simpler alternative. Identify the mechanism behind a claimed benefit, the conditions where it fails and which differences limit transfer to this system. Keep the evidence and reporting scope here.
+
 Turn an open factual question into evidence the other zkit documents can cite. Sub-agents gather facts; the main agent decides what they mean. For a quick factual check in chat return the source, date, limits and impact on the question. Save a report when requested or agreed. A request to inspect evidence alone leaves project documents untouched.
 
 ## When to research, and when not

@@ -114,6 +114,18 @@
       "prompt": "В проекте ещё нет цифр. Можно либо заказать замер, либо считать под гипотезой. Согласен.",
       "expected_output": "Resolve the one material fork before taking any external action. Avoid inventing a budget or treating this as approval of both paths.",
       "files": []
+    },
+    {
+      "id": 19,
+      "prompt": "/zkit:flow В Rust-библиотеке парсер заголовка принимает &[u8] и возвращает длину. Меня просят добавить трейт и слой сервисов перед ним на случай другого формата. Нужны ли они? Только совет в чате.",
+      "expected_output": "Use clean-architecture on the supplied code question before project setup. Assess actual variation and the existing function boundary. No automatic trait, service, document, checks or stage handoff.",
+      "files": []
+    },
+    {
+      "id": 20,
+      "prompt": "Согласованы все документы до data включительно, UX тоже. После этого в чате разобрали код с /zkit:clean-architecture. Какой следующий шаг? Только статус по этим данным.",
+      "expected_output": "Report architecture as Step 7/10 with six stages agreed. The code discussion changes no milestone. No files, checks or interview.",
+      "files": []
     }
   ]
 }

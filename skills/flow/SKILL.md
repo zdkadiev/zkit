@@ -1,6 +1,6 @@
 ---
 name: flow
-description: Start, resume or inspect a zkit project. Handle explicit chat-only profile controls and «подключи мой профиль zkit». Locate the next design stage, flag consequential unresolved assumptions, check project documents or browse diagrams. Use for "где остановились", "продолжим проект" or a new project. Route desired futures to vision, exploration to think, a deliberate critique to challenge, tests of assumptions to experiment, changeability to evolution and simulated trials to simulation.
+description: Start, resume or inspect a zkit project. Handle explicit chat-only profile controls and «подключи мой профиль zkit». Locate the next design stage, flag consequential unresolved assumptions, check project documents or browse diagrams. Use for "где остановились", "продолжим проект" or a new project. Route desired futures to vision, exploration to think, a deliberate critique to challenge, code boundaries to clean-architecture, tests of assumptions to experiment, changeability to evolution and simulated trials to simulation.
 ---
 
 # Flow
@@ -11,6 +11,7 @@ For `/zkit:flow profile on`, `profile off`, `profile status` or an explicit equi
 
 Honour the requested output and limits first. These helpers work with a pasted scenario. Route before project setup, link refresh or stage checks. Pass existing evidence, prior choices, execution limits and any save request. Return after the requested work. No helper is a prerequisite.
 
+- For a standalone software design, implementation or code review question about responsibilities, layers, interfaces or coupling, use [`/zkit:clean-architecture`](../clean-architecture/SKILL.md). A request for a zkit stage document stays with the owning stage. A code question alone leaves the step counter unchanged.
 - Use `/zkit:experiment` for designing a test, including planning a simulated comparison, a requested local experiment or interpretation of trial evidence. A request for existing external evidence goes to `/zkit:research`.
 - For the ability to change structure, authority, goals or the amendment process, use `/zkit:evolution`. Restoring agreed behaviour after faults belongs to resilience.
 - A simulated run, replay or setup of the simulation runner goes to `/zkit:simulation`. For a combined request, frame the change with evolution or the comparison with experiment as needed, then simulate only within the requested mode. A plan or hypothetical question never implies a live call.
@@ -32,7 +33,9 @@ For «далее», «давай» and similar replies, recover the last unambig
 If the developer reopens a premise, use `think` to explore it without advancing the stage. Carry the prior question and any evidence. When resuming, mention only the consequences for the current choice, the latest relevant observation and what is still open. Follow an existing saved result when available. If chat history is missing, distinguish what can be reconstructed from current sources. Do not invent the prior conversation or start another interview just to reconstruct it.
 
 ## The order
-`concepting` → `requirements` → `resource-math` → `ux` (optional) → `contracts` → `data` → `architecture` → `mechanics` → `resilience` → `roadmap` (available independently at any point: `vision`, `think`, `domain`, `challenge`, `research`, `experiment`, `evolution` and `simulation`).
+`concepting` → `requirements` → `resource-math` → `ux` (optional) → `contracts` → `data` → `architecture` → `mechanics` → `resilience` → `roadmap`
+
+`vision`, `think`, `domain`, `challenge`, `research`, `experiment`, `evolution`, `simulation` and `clean-architecture` are available independently at any point.
 
 | Step | File in `docs/zkit/<project>/` |
 |---|---|

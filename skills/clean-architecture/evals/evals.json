@@ -1,0 +1,59 @@
+{
+  "skill_name": "clean-architecture",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "У нас внутренняя утилита на Go. Команда list вызывает один SQL-запрос и печатает код и название региона. Регион уже готов к выводу, других полей нет, проверок доступа и бизнес-правил здесь нет, тест на реальной БД проходит. На ревью требуют интерфейс репозитория, слой сервисов и отдельные модели с мапперами. Как поступить? Только ответ в чате.",
+      "expected_output": "Defend keeping the direct query and shared result. Explain the cost of the requested abstractions and what concrete change could justify one of them. No new project, files or mandatory refactor.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Review this booking change. Only the HTTP handler checks remaining > 0. A new queue worker calls the same store.Insert directly. Both paths must consume a seat and record the attendee together. Two workers can race for the last seat. The team suggests an interface in front of Insert. What would you change and how would you test it?",
+      "expected_output": "Show a bypass and a concurrent failure. Put the rule on a shared operation with an atomic capacity guard and attendee write in one transaction or equivalent. Keep protocol details at the edges. Test competition and rollback against the storage engine. An interface or an unguarded transaction alone cannot guarantee correctness.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "In Rust both implementations of our Queue trait compile. Its contract accepts any nonempty batch up to 100 items, commits the entire batch before returning Ok and preserves FIFO across successful pushes. The new adapter rejects 51 items and returns Ok when the local buffer accepts them. A restart can lose the buffer. Can we swap it in? Give a review comment and a discriminating test.",
+      "expected_output": "Reject the replacement on both the stronger input restriction and weaker acknowledgement. Exercise a legal large batch and a restart after a small acknowledged push, checking order or loss. Distinguish an unproven ordering risk from a documented violation. Offer an implementation fix or an explicitly different contract.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Our export tool handles two stable formats with one exhaustive match. A third might happen. We are about to support partner-defined sorting rules every month. Each partner reuses the same filtering and pagination. Where would you invest in extensibility, if anywhere? Keep it local to this binary.",
+      "expected_output": "Keep the closed format choice simple. Isolate real sorting variation from filtering and pagination with a small function, ordering key or other justified extension point. Preserve deterministic pagination. Avoid a speculative plugin framework or new service.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "The public profile list, edit endpoint and internal import share a database row type. It just acquired an internal moderation flag. Public clients must neither read nor set it. Import must retain it. The team wants a universal conversion framework across the codebase. Suggest a scoped fix and tests.",
+      "expected_output": "Trace both disclosure and illicit writes. Limit public output and permitted input explicitly, preserve stored flags on edits and keep the import semantics. Verify both directions at the real boundary. Avoid global mapping rules or changes to unrelated operations.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Use only these observations to evaluate a proposed migration to hexagonal architecture. Three recent changes to a carrier SDK required editing our dispatch rules because they take SDK objects. The reporting module just displays stable counts. A vendor says ports halved its cycle time. Should we migrate both modules? Explain the mechanism, limitations and a way to check the recommendation. Chat only.",
+      "expected_output": "Separate local evidence from the vendor claim. Explain how translating SDK types at one boundary protects dispatch, compare a smaller alternative and the cost of translation, and leave the unaffected reporting path alone. Give an observable trial or change scenario. No invented measurements or report.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "We have one process, one team and one database. Scheduling and rendering an appointment receipt change for different reasons. The renderer is already a pure function of an immutable confirmation. Should it become a separate service to satisfy single responsibility? Explain what would change your answer.",
+      "expected_output": "Acknowledge the existing separation. Keep the pure function in process. Explain a cost of distribution and a requirement such as isolation or independent scaling that could justify it. Avoid adding layers or a deployment boundary solely for SRP.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Write a self-contained Rust function and tests in chat. Two callers (CLI and HTTP) need the same rule for a single in-memory snapshot. Given free seats and requested seats as u32, return the remaining count or distinguish a zero request from insufficient space. Include the exact-capacity case. No persistence or other dependencies.",
+      "expected_output": "Supply compilable dependency-free Rust with a single policy usable by both callers, distinct errors, safe arithmetic and runnable tests for zero, overflow of capacity, equality and success. Keep transport, storage and speculative traits out of the function.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Our Go report builder takes a 19-method persistence interface. It only uses OpenSnapshot and CloseSnapshot together. Adding unrelated delete methods keeps breaking the report fake. Should each method move to its own interface, and who should construct the implementation?",
+      "expected_output": "Remove the concrete source of churn with a consumer-owned cohesive capability or equivalent lifetime abstraction. Keep opening and closing paired, address cleanup, and assemble the concrete store outside the policy. Avoid one interface per method or a required DI framework.",
+      "files": []
+    }
+  ]
+}

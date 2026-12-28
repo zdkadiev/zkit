@@ -10,7 +10,7 @@ Aim for roughly 3,000-4,500 words. Tables over prose. Use these sections in this
 > **Counts:** <n> B · <n> I · <n> S · <n> decisions (the checker compares these with the tables, so keep the `<n> B`, `<n> I`, `<n> S` form)
 
 ## 1. Summary
-The architecture in ≤5 sentences: the chosen style, the 4-8 parts in one line, the decision that shapes everything else, the biggest remaining risk.
+Summarize the chosen style, main parts, defining decision and biggest remaining risk in at most five sentences.
 
 ## 2. Drivers
 What the structure must serve: the architecturally significant requirements, binding resource-math limits, boundaries and entities that need a guardian.
@@ -54,7 +54,7 @@ Cite the DC-n in the affected records. Keep imposed constraints under C-n in req
 
 Use the optional `Parent` column for containment across cataloged parts. Give the immediate parent's B-n, or `—` for a top-level part. Keep this hierarchy consistent with the scoped Level 3 view. In `Owns`, include the M-n of a memory region the part owns.
 
-Rules: one reason to change per part; every entity E-n has exactly one owner; every boundary X-n is faced by some part; no part is named after a technology.
+Group cohesive responsibilities. Give every entity E-n exactly one owner and cover every boundary X-n with a handling part. Name each part for its responsibility.
 
 ## 5. C4 diagrams
 Mermaid flowcharts in the style of C4. The checker reads the heading to tell the levels apart; keep the words `Level 1`, `Level 2`, `Level 3`.
