@@ -24,6 +24,12 @@
       "prompt": "Оцени только по этим данным, стоит ли вводить порты во всём проекте. Соседняя команда одновременно разделила модули, добавила порты и сократила сборку с 10 минут до 6. У нас одна сборка, её профиль неизвестен. Коротко в чате.",
       "expected_output": "Separate the observed speedup from its cause. Explain which dependency or build mechanism could matter, the cost of extra ports and a smaller comparison. No blanket adoption, new investigation or report.",
       "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Только по этим данным и в чате оцени довод за Observer. После перехода с двух прямых вызовов на уведомления время отправки заказа уменьшилось вдвое. Подтверждение записи теперь приходит до обновления остатков. Остатки должны измениться до подтверждения. Что сравнить?",
+      "expected_output": "Identify the shifted acknowledgement and broken invariant. Compare like-for-like completion and failure with a direct call under the original guarantee. Distinguish optional observers from mandatory work and avoid attributing speedup to the pattern. No external research, trial, saved report or decision.",
+      "files": []
     }
   ]
 }

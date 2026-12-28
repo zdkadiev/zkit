@@ -30,6 +30,8 @@ Use SOLID to reason about consequences. Apply the relevant principles without sc
 
 ## Read only what helps this decision
 
+When a boundary is clear but the collaboration is open, use [`/zkit:design-patterns`](../design-patterns/SKILL.md) to compare ways to construct, adapt or coordinate its participants. Verify that a new variant preserves the owner’s guarantees and dependency direction. Keep a direct call where it suffices.
+
 Hexagonal architecture, use cases, domain models, transactions, dependency injection and testing strategies are contextual tools. Package trees, separate models, mappings, controller or interface counts and build splits are optional techniques.
 
 - [Choosing a style](references/style.md) for layers, actors, apparent duplication and deliberate shortcuts.

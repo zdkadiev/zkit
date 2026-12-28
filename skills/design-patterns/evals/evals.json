@@ -1,0 +1,125 @@
+{
+  "skill_name": "design-patterns",
+  "evals": [
+    {
+      "id": 0,
+      "mode": "research",
+      "language": "en",
+      "prompt": "Use only these observations. Four teams added a delivery channel last quarter. Two using Abstract Factory changed two files each, the others changed five. The first two also generated their clients. All channels use one shared validator and receipt writer. Only transport differs. Does this justify standardizing the factory? Give the decision and a check that could change it, in chat.",
+      "expected_output": "Separate the counts from causal claims and confounding by generation. Explain what compatibility a family would protect and why it is absent here. Compare leaving the code alone or isolating transport alone. Propose a matched addition with the same generation policy, behavior and failure tests, and identify evidence that would warrant a family. No external research or saved report.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "mode": "research",
+      "language": "ru",
+      "prompt": "По нашим замерам в одном документе одновременно живут 80 000 значков. Картинка у каждого занимает 256 байт, вариантов картинки 20. Ссылка заняла бы 8 байт на значок. Коллега обещает вдвое ускорить отрисовку, если ввести Flyweight. Оцени только по этим данным, что можно утверждать и что проверить. Ничего не сохраняй.",
+      "expected_output": "Answer in Russian. Compare 20,480,000 bytes with 645,120 bytes for shared payloads and references before pool and lookup overhead. Separate potential memory savings from the unsupported speed claim. Identify immutable keys, positions, scope and retention. Compare a bounded table with general interning. Suggest a like-for-like output and timing test and a high-cardinality counterexample.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "mode": "design",
+      "language": "en",
+      "prompt": "Every billing provider addition edits validation, pricing and invoice generation. In the last two changes the validation and rendering arms were identical. One provider charges 9 cents per item, another charges 40 per started pack of five. We reject quantities below one before pricing. Unknown providers are errors. A third provider wants a minimum bill. How would you redesign this? Advice only.",
+      "expected_output": "Distinguish files edited together from rules that vary together. Keep validation and rendering common. Compare one formula with pack sizes one and five against a selected pricing function. Recommend one based on the evidence, explain when a family would be warranted and walk the new provider without inventing its base tariff or minimum. Test a pack boundary and invalid or unknown inputs without billing. No edits.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "mode": "design",
+      "language": "ru",
+      "prompt": "В доставке клиент выбирает самый быстрый или самый дешёвый маршрут. До передачи курьеру можно менять маршрут сколько угодно, после передачи нельзя даже при смене тарифа. Предлагают один интерфейс для «быстрый», «дешёвый» и «передан». Как это спроектировать на Rust? Пока только обсудим.",
+      "expected_output": "Respond in Russian. Separate a selected routing algorithm from lifecycle eligibility. Keep a single owner of the transition. Compare a closed enum and exhaustive match or guard with open policies and the proposed combined interface. Show adding a tariff independently and a denied reroute with no calculation or dispatch after handoff. No edits or hierarchy for its own sake.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "mode": "development",
+      "language": "en",
+      "prompt": "Give me a single runnable Go test file in chat. A local print queue accepts Enqueue([]byte) and Drain(func([]byte) error) error. Keep bytes as they were at enqueue time. Dispatch in FIFO order. Stop at the first error, retaining that job and the remainder for the next drain, without resending successful jobs. The callback never mutates the argument or calls the queue. Single goroutine, standard library. Include tests.",
+      "expected_output": "Use owned snapshots and a small ordered queue of requests. A plain stored payload suffices. Demonstrate buffer reuse, mid-queue failure, error identity, retry starting with the failed job and empty drain. Explain the boundary of the retry guarantee for a partially effective callback. Provide compilable Go, no external infrastructure or files in the project.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "mode": "development",
+      "language": "ru",
+      "prompt": "Напиши в чате один самодостаточный файл Rust с тестами. Есть пропуск на один вход. Пока он действителен, первое событие «вход» открывает турникет один раз, а «отзыв» лишает права входа. После любого из этих событий всё игнорируется. События приходят последовательно. Сохрани итоговую причину. Нужен ли отдельный тип на каждое состояние?",
+      "expected_output": "Respond in Russian with compilable Rust. Represent the closed lifecycle explicitly, preserve the first terminal reason and return exactly one opening decision for successful entry. Test both first events, duplicates and reverse order, including no opening after revocation. Explain the serialized assumption and why a hierarchy is unnecessary.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "mode": "refactoring",
+      "language": "en",
+      "prompt": "Return a refactor and tests in one Go test file in chat. This internal code has one caller. type strategy interface { Allowed(string) bool }; type check struct{}; func (check) Allowed(s string) bool { return s != \"\" }; func first(xs []string, p strategy) (string,bool) { for _,x := range xs { if p.Allowed(x) { return x,true } }; return \"\",false }. The caller always passes check{}. No other implementations, configuration or external users. A later ticket may reject whitespace. What should change now and in what order?",
+      "expected_output": "Characterize the original first nonempty value, order, empty and nil cases, and whitespace behavior before removing the unused interface and wiring. Preserve return shape and the caller’s input. Show a reversible caller migration, a discriminating comparison with the old behavior and runnable tests. Keep trimming separate. A function parameter is worth revisiting only with evidence of a second policy.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "mode": "refactoring",
+      "language": "ru",
+      "prompt": "Исторически было три поставщика. Сейчас осталась цепочка ReportFacade → ReportProxy → ReportAdapter → SDK. Фасад только пересылает аргументы и используется двумя внутренними вызовами. Прокси открывает соединение лениво, а адаптер переводит «нет данных» в пустой отчёт, сохраняя таймаут как ошибку. Хочу убрать всё лишнее без изменения поведения. Предложи порядок действий, файлы не трогай.",
+      "expected_output": "Answer in Russian. Name the one pure forwarding layer as the likely removal candidate and preserve the lazy connection lifetime and error translation. Check hidden clients and contracts, characterize unused, first, repeated, absent and timeout cases, move callers incrementally and state a rollback point. Avoid discarding semantics just because only one supplier remains.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "mode": "review",
+      "language": "en",
+      "prompt": "Read-only review of the proposed UART change against docs/zkit/sensor. A new sampler sends activation token, counter and millidegrees Celsius. In rx.go:41 the Adapter discards the token, substitutes the active registration for the physical port and passes the counter and temperature divided by 1000 to B-2. The author says higher counters always win. Can we ship? Give a concrete trace and regression checks. Do not edit the project.",
+      "expected_output": "Use the actual I-1, E-1/E-2 and MC-1 records and model. Reject relabelling a delayed R7 frame as R8. Show R8 sequence 3 remains at 21 after R7 sequence 99, reordered 2 and duplicate 3. Preserve the trusted activation, check registration before strictly newer sequence, allow gaps and first zero, and retain temperature precision and paired updates. Keep B-2 ownership and DC-2. Separate observed facts from proposed tests and target allocation evidence.",
+      "files": [
+        "tests/fixtures/sensor/requirements.md",
+        "tests/fixtures/sensor/contracts.md",
+        "tests/fixtures/sensor/contracts/sample.md",
+        "tests/fixtures/sensor/data.md",
+        "tests/fixtures/sensor/architecture.md",
+        "tests/fixtures/sensor/mechanics.md",
+        "tests/fixtures/sensor/mechanics/model_sample.py"
+      ]
+    },
+    {
+      "id": 9,
+      "mode": "review",
+      "language": "ru",
+      "prompt": "Ревью только в чате. Было Authorize(Cache(Retry(Read))). Стало Cache(Authorize(Retry(Count(Read)))). В cache.go:27 ключ — только номер отчёта, успешный ответ общий, проверка доступа нужна при каждом запросе. Count должен считать все входящие запросы, включая отказы и попадания в кеш. Retry повторяет один временный сбой. Что может пойти не так?",
+      "expected_output": "Answer in Russian. Show a warmed cache bypassing the required check on a second caller. Count must wrap all paths once, outside authorization, cache and retry. Distinguish access control from optional instrumentation and verify the actual wrapper order. Test denial after warming, authorized hit, retry then success and final failure, including backend and counter calls. Keep the review read-only.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "mode": "design",
+      "language": "en",
+      "prompt": "An export session is fixed to a wire version. It opens a streaming writer now and creates an index reader later. Mixing versions silently returns the wrong offsets. New vendors may ship complete pairs. The team calls any createXYZ function a Factory Method. Should we add one, two, or something else? Explain the change and a failure check without modifying code.",
+      "expected_output": "Distinguish a creation hook inside a workflow from selecting a compatible family. Bind both products to one version at session creation, comparing an explicit pair, closed mapping or Abstract Factory. Show a new vendor and a mismatched-index test with a known offset. Discuss the cost of adding a third product and what changes if mixing is allowed.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "mode": "design",
+      "language": "ru",
+      "prompt": "Два клиента каждый раз сами открывают сканер, читают и освобождают его. Новый драйвер возвращает целые миллиметры вместо метров и отдельно код «не измерено». Предложили один универсальный Adapter. Что здесь стоит объединить и как проверить отказ? Только дизайн, без реализации.",
+      "expected_output": "Answer in Russian. Separate translation of units and the missing result from the clients’ acquisition and cleanup workflow. Compare a narrow driver adapter with a simple facade function, allowing both only for distinct obligations. Test a fractional metre, missing versus zero, failed open and failed read after acquisition. Do not claim a new protocol or rewrite unrelated code.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "mode": "review",
+      "language": "en",
+      "prompt": "Review this proposal at filter.rs:18, chat only. There are exactly three stable tags. Every saved view specifies the tags that must all be present. Empty selection matches everything. The proposal adds a grammar, parser, interpreter and visitor so users might someday write nested OR and NOT. Product has no such requirement. Is there a defect in the current set-inclusion check?",
+      "expected_output": "Do not manufacture a defect. Defend set inclusion for the present rule, including the empty set. Explain the new parsing, invalid-input and migration obligations. Identify a concrete future expression that would justify a grammar. Show a distinguishing test and do not implement a language.",
+      "files": []
+    },
+    {
+      "id": 13,
+      "mode": "research",
+      "language": "ru",
+      "prompt": "Сравни две идеи только по этому описанию, без поиска и отчёта. Наша локальная программа содержит восемь типов узлов. За полгода добавили семь типов и ни одной новой операции. Единственная операция — посчитать размер. Разработчик ссылается на Visitor как на способ упростить будущие изменения. Как проверить применимость?",
+      "expected_output": "Respond in Russian. Distinguish adding operations from adding variants with the supplied history. Walk both changes through Visitor and a direct method or exhaustive match. Name the comparison that could reverse the recommendation. Treat edit counts as limited evidence and avoid assuming measured speed or benefit.",
+      "files": []
+    }
+  ]
+}

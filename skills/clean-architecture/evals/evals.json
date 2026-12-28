@@ -102,6 +102,12 @@
       "prompt": "A desktop application loads customer-supplied extensions that sometimes call exit. Those extensions must keep working, and losing an extension must never close the editor or discard unsaved text. We cannot modify their code. Will a stricter plugin interface suffice? Keep the solution offline.",
       "expected_output": "Recognize that in-process code can terminate the host regardless of interface design. Isolate extensions in a separate local process or equivalent execution boundary. Keep unsaved work owned by the editor. Verify extension exit mid-operation leaves the editor and text intact, without requiring a remote service.",
       "files": []
+    },
+    {
+      "id": 17,
+      "prompt": "The billing policy owns settlement. Three gateways translate different external status codes. A proposal moves the decision to release funds into each translator. Gateway mappings change monthly, the release rule rarely changes. How should they collaborate? Advice only.",
+      "expected_output": "Keep translation at each adapter and one settlement owner making the decision. Compare with shared branching and explain what changes for a fourth gateway or an unknown status. Test equivalent meanings, no accidental release and no dependency on gateway-specific codes. No new deployment or stage.",
+      "files": []
     }
   ]
 }

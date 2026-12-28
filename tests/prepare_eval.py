@@ -16,7 +16,7 @@ from pathlib import Path
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURES = ROOT / "tests/fixtures/evals"
+FIXTURES = ROOT / "tests/fixtures"
 
 
 def prepare(case, target):
@@ -24,7 +24,11 @@ def prepare(case, target):
     inputs = []
     for name in case.get("files", []):
         path = (ROOT / name).resolve(strict=True)
-        relative = path.relative_to(FIXTURES)
+        # Reuse the sensor design and its executable model without a second copy.
+        if path.is_relative_to(FIXTURES / "sensor"):
+            relative = path.relative_to(FIXTURES)
+        else:
+            relative = path.relative_to(FIXTURES / "evals")
         if not path.is_file() or len(relative.parts) < 2:
             raise ValueError(f"invalid project fixture: {name}")
         inputs.append((path, target / "docs/zkit" / relative))

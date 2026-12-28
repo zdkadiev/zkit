@@ -15,6 +15,8 @@ When `domain.md` exists, replay its hard cases against the relevant transitions.
 
 For software mechanisms, apply [`/zkit:clean-architecture`](../clean-architecture/SKILL.md) where multiple callers share a rule or correctness depends on an adapter. Identify who enforces the guarantee. Distinguish a decision on a snapshot from the atomic effect under concurrency. When a race matters, describe a test with the competing actions and observable outcome that would distinguish the proposed guard from the broken version. Preserve architecture's ownership decisions and raise conflicts through the existing process.
 
+Use [`/zkit:design-patterns`](../design-patterns/SKILL.md) when choosing how policies, state transitions or wrappers interact. Trace who selects the behavior and which effects can repeat. Compare with a direct function or transition table. Exercise a distinguishing failure in the mechanism or model while preserving the agreed parts and contracts.
+
 ## Who does what
 The main agent is assumed to be a strong frontier reasoning model (Opus-class) and owns the judgment: which mechanisms deserve a section, what the invariants are, which interleavings and failures to enumerate. Sub-agents only gather evidence (how a database really behaves under a lock mode, a protocol's retry rules, a library's guarantees, typical numbers) through the `research` skill, and never decide. Treat the steps as a shape: compress what is trivial, go deep where an invariant is expensive to break.
 

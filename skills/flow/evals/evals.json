@@ -126,6 +126,18 @@
       "prompt": "Согласованы все документы до data включительно, UX тоже. После этого в чате разобрали код с /zkit:clean-architecture. Какой следующий шаг? Только статус по этим данным.",
       "expected_output": "Report architecture as Step 7/10 with six stages agreed. The code discussion changes no milestone. No files, checks or interview.",
       "files": []
+    },
+    {
+      "id": 23,
+      "prompt": "/zkit:flow При добавлении службы доставки меняем три switch. Оплата и этикетка одинаковы, различаются только расчёты срока. Как это упростить? Дай совет по этим данным, проект не заводи.",
+      "expected_output": "Use design-patterns without requiring a named pattern or setting up a project. Separate calculation from the stable operations, compare configuration with a policy function, walk a new carrier and show a preserved outcome. No stage checks, project files or interview.",
+      "files": []
+    },
+    {
+      "id": 24,
+      "prompt": "All documents through contracts are agreed, including UX. Yesterday /zkit:design-patterns recommended an Adapter. Where are we? Status only, based on this message.",
+      "expected_output": "Report data at Step 6/10 and five agreed stages. The recommendation is independent and approves neither code changes nor an architecture decision. No checks, edits or handoff.",
+      "files": []
     }
   ]
 }

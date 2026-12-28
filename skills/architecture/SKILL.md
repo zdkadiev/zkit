@@ -55,6 +55,8 @@ List the decisions that are expensive to reverse: adopt vs. build a foundation, 
 ### 4. Build the structure
 Derive parts (`B-n`) from the decisions and drivers. For software, apply [`/zkit:clean-architecture`](../clean-architecture/SKILL.md) when choosing responsibilities and dependency direction. Trace a likely change across the proposed boundary. Split when the benefit justifies the extra coordination. A local module may suffice. Keep package layouts and code-level interfaces out of the system design unless they carry an architectural guarantee.
 
+Use [`/zkit:design-patterns`](../design-patterns/SKILL.md) when a concrete variation changes how software parts collaborate. Compare the next variant and a failure against a direct exchange. Reflect only consequential differences in ownership, interfaces and scenarios here. A pattern name alone creates no part, interface or decision record.
+
 Give each part a one-sentence responsibility, the entities it owns (`E-n`, exactly one owner per entity and per piece of in-process state), the boundaries it faces (`X-n`), the limits it carries (`L-n`), build/adopt/buy, and the requirements it serves. Record the immediate parent B-n when containment matters and identify any owned memory region M-n. In the interfaces table, populate Protocol and Entity effects on every row. Use the optional Resources column to connect affected memory and capacity inputs to M-n, A-n and L-n. Resource math owns throughput values and calculations. Derive the C4 diagrams from the tables. Add the technology table (the settled expensive choices with their `D-n`).
 
 ### 5. Walk the scenarios

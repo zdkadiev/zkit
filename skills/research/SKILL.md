@@ -11,6 +11,8 @@ For open exploration use `/zkit:think`. Designing a new test or interpreting a t
 
 For software architecture research, use [`/zkit:clean-architecture`](../clean-architecture/SKILL.md) to compare the proposed approach with the existing design or a simpler alternative. Identify the mechanism behind a claimed benefit, the conditions where it fails and which differences limit transfer to this system. Keep the evidence and reporting scope here.
 
+For a claim about a design pattern, use [`/zkit:design-patterns`](../design-patterns/SKILL.md) to identify what would change independently. Compare the same change and failure with a simpler design. Distinguish book rationale from observations about this system. Keep source limits, research approvals and reporting here.
+
 Turn an open factual question into evidence the other zkit documents can cite. Sub-agents gather facts; the main agent decides what they mean. For a quick factual check in chat return the source, date, limits and impact on the question. Save a report when requested or agreed. A request to inspect evidence alone leaves project documents untouched.
 
 ## When to research, and when not
