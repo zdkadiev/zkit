@@ -1,10 +1,12 @@
 # Choosing a style for the change at hand
 
-Hombergs, ch. 1 (pp. 4–10), ch. 11 (pp. 93–99) and ch. 12 (pp. 100–101). These examples apply his discussion of layers, shortcuts and architectural fit to individual decisions.
+Hombergs, ch. 1 (pp. 4–10), ch. 11 (pp. 93–99) and ch. 12 (pp. 100–101).
+
+Martin, ch. 1 (PDF pp. 20–30), ch. 2 (PDF pp. 31–37), ch. 7 (PDF pp. 82–89), ch. 16 (PDF pp. 178–183), ch. 21 (PDF pp. 226–230) and ch. 33 (PDF pp. 329–334).
 
 ## Find the cost in a real change
 
-A layered application can work well. Follow one feature from entry to effect and back. Where did the last change spread, and why? Where would a plausible next change go? Separate that prediction from defects already observed.
+Judge both the behavior delivered today and the cost of changing it. A layered application can work well. Follow one feature from entry to effect and back. Where did the last change spread, and why? Count the affected decisions, tests and releases. Compare similar changes before blaming the architecture for a slowdown. Separate predictions from observed defects.
 
 | Observation | Risk to investigate | Small response worth trying |
 |---|---|---|
@@ -13,7 +15,15 @@ A layered application can work well. Follow one feature from entry to effect and
 | Adding a feature always touches a broad service and its mocks | Unrelated changes compete for the same file, and tests need unrelated dependencies | Name the operation, isolate its dependencies and keep related behavior nearby. |
 | A shared utility moved into storage because everyone could import it | Other packages now pull in the database or depend on hidden initialization order | Put the behavior with its real owner. A small pure function may suffice. |
 
-A large file alone establishes none of these failures. A team waiting for a schema before it can work in parallel may need agreement on operation semantics. Adding separate repositories for every contributor increases coordination if the contract is still moving.
+A large file alone establishes none of these failures. A team waiting for a schema before it can work in parallel may need agreement on operation semantics. Try locating a use case such as `reschedule visit` from the names in the code. A reader who must first understand a framework's directory conventions may benefit more from an explicit operation name than a package migration.
+
+## Find the actor behind the change
+
+An actor in the Single Responsibility Principle is a group with authority over a policy. Several callers can represent the same actor. One screen can answer to several actors. Ask whose decision would legitimately change each result.
+
+For example, the warehouse and a shop both use the same parcel weight limit to accept a return. A marketing campaign happens to use that limit to offer free pickup. If marketing changes the offer, should either return channel start refusing parcels? Keep the shared acceptance rule and give the offer its own decision. A test between the two limits shows the distinction. Copying the acceptance rule per channel would create real duplication.
+
+Look across both dimensions of the change. A new pickup rule can affect one use case from UI to storage. A change to the barcode format can affect many use cases at the input edge. Group by the change that should stay local, and preserve a common invariant wherever callers must agree.
 
 ## Try a smaller alternative first
 
@@ -21,7 +31,7 @@ A route that looks up room names can query and return the same two fields direct
 
 When several entry points enforce changing reservation rules, a domain-centered design can pay off. Put the decision in one place. Let a web request and a background task drive it. Introduce a port where the decision would otherwise depend on the storage client. This local use of hexagonal architecture can coexist with the direct lookup.
 
-**A separate responsibility does not require a separate deployment.** A pure receipt formatter can change independently inside the booking process. A network service would introduce latency, partial failure, retries and another release to operate. Revisit that choice for a concrete isolation, ownership or scaling need. Check whether a local module or a separate worker already meets it. This deployment comparison is an engineering application beyond the book's examples.
+A pure receipt formatter can change independently inside the booking process. A network service would introduce latency, partial failure, retries and another release to operate. For a concrete isolation or scaling need, compare [degrees of separation](boundaries.md).
 
 ## Keep deliberate shortcuts local
 

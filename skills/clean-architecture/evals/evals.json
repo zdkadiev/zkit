@@ -54,6 +54,54 @@
       "prompt": "Our Go report builder takes a 19-method persistence interface. It only uses OpenSnapshot and CloseSnapshot together. Adding unrelated delete methods keeps breaking the report fake. Should each method move to its own interface, and who should construct the implementation?",
       "expected_output": "Remove the concrete source of churn with a consumer-owned cohesive capability or equivalent lifetime abstraction. Keep opening and closing paired, address cleanup, and assemble the concrete store outside the policy. Avoid one interface per method or a required DI framework.",
       "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Самовывоз и доставка показывают срок возврата 30 дней по одному правилу отдела возвратов. Маркетинг тоже использовал 30 дней для показа баннера, поэтому разработчик объединил три проверки. Теперь маркетинг просит 14 дней. Как это изменить и что проверить?",
+      "expected_output": "Keep one returns policy for both channels and separate the marketing decision despite the old matching numbers. Use a distinguishing example such as day 20. No per-channel policy copies or new service.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Review this source dependency graph. A compiler's planner imports htmlreport to print results. htmlreport imports planner for Plan. A new CLI needs the same plan as text. The planner already returns Plan to both callers. Do we need a shared types module, or an interface?",
+      "expected_output": "Show the cycle and remove the planner's presentation dependency. Let the callers format the returned value. Verify an independent planner build and both outputs. A shared module or callback needs an additional reason.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "We ship a versioned telemetry SDK. Its parser and validator always change together for new protocol versions. A desktop dashboard is the only consumer of the chart renderer bundled with them. A renderer update forces embedded clients to requalify the whole SDK. How would you group the code and releases?",
+      "expected_output": "Weigh co-change, reuse and the cost of a new release boundary. Keep protocol changes cohesive and isolate the dashboard-only dependency from the embedded release. Verify a renderer-only change leaves the embedded artifact and required qualification untouched. Avoid a package per class or network service.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "A workflow module has fan-in 6 and fan-out 2. One of its four types is abstract. The team wants CI to reject any nonzero distance from Martin's main sequence and to add interfaces until it passes. Evaluate that proposal. How should the same check handle a module with no edges?",
+      "expected_output": "With the given counts compute I = 0.25, A = 0.25 and D = 0.5. I and D are undefined with no edges. Treat the metrics as clues, look for actual volatility and change cost, and reject interface quotas and a universal gate.",
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "Two workers in different processes were advertised as independently deployable. They both write the same job table, and every new state needs simultaneous changes. Would putting an RPC facade in front of the table fix this? We need rolling upgrades, not independent scaling.",
+      "expected_output": "Trace shared state meanings and ownership across versions. Explain the residual coupling of a facade. Suggest a compatible transition such as upgrading readers before emitting a new state, with mixed-version and rollback checks. No automatic service split.",
+      "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "На устройстве код чтения регистра, выбор режима индикации и вывод на дисплей живут в одном обработчике. Для тестов есть обычный компьютер и редкий доступ к плате. Предлагают переписать всё под универсальный HAL. Как проверить изменение правил индикации?",
+      "expected_output": "Isolate the decision from hardware reads and display effects, test input sequences and results on the host, reserve real hardware checks for wiring, timing and other device behavior. A small boundary can suffice without a generic platform rewrite.",
+      "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "We have to choose storage for a new job queue. Acknowledged jobs must survive power loss and a claim must exclude a second worker. One engineer wants to defer every database decision because storage is a detail. Another wants our domain types to inherit from the chosen ORM now. What should we decide and test first?",
+      "expected_output": "Commit to required durability and claim semantics now. Verify crash recovery and conflicting claims on realistic candidate infrastructure before depending on it. Keep provider details away from policy where useful, without an invented universal database abstraction or ignoring feasibility.",
+      "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "A desktop application loads customer-supplied extensions that sometimes call exit. Those extensions must keep working, and losing an extension must never close the editor or discard unsaved text. We cannot modify their code. Will a stricter plugin interface suffice? Keep the solution offline.",
+      "expected_output": "Recognize that in-process code can terminate the host regardless of interface design. Isolate extensions in a separate local process or equivalent execution boundary. Keep unsaved work owned by the editor. Verify extension exit mid-operation leaves the editor and text intact, without requiring a remote service.",
+      "files": []
     }
   ]
 }

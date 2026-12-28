@@ -1,4 +1,4 @@
-"""Verify the shipped references and execute their examples without a local book."""
+"""Verify the shipped references and execute their examples without local PDFs."""
 
 from pathlib import Path
 import re
@@ -9,8 +9,20 @@ import unittest
 
 
 SKILL = Path(__file__).resolve().parents[1] / "skills/clean-architecture"
-# Printed chapter starts and the first page after chapter 12, Hombergs revision 1.2.
-PAGE_STARTS = (4, 11, 19, 26, 39, 46, 58, 70, 77, 85, 93, 100, 102)
+# Inclusive chapter extents. Hombergs 1.2 uses print pagination. Martin's
+# Russian edition (Piter, 2018) uses PDF positions and has separate part openers.
+HOMBERGS = (
+    (4, 10), (11, 18), (19, 25), (26, 38), (39, 45), (46, 57),
+    (58, 69), (70, 76), (77, 84), (85, 92), (93, 99), (100, 101),
+)
+MARTIN = (
+    (20, 30), (31, 37), (39, 42), (43, 51), (52, 67), (68, 77),
+    (82, 89), (90, 96), (97, 102), (103, 106), (107, 112), (114, 122),
+    (123, 131), (132, 158), (160, 173), (174, 186), (187, 204), (205, 212),
+    (213, 218), (219, 225), (226, 230), (231, 240), (241, 246), (247, 251),
+    (252, 261), (262, 268), (269, 278), (279, 283), (284, 307), (309, 316),
+    (317, 322), (323, 327), (328, 334), (335, 360),
+)
 
 
 class CleanArchitectureTests(unittest.TestCase):
@@ -20,19 +32,37 @@ class CleanArchitectureTests(unittest.TestCase):
         paths = re.findall(r"\]\((references/[^)#]+\.md)(?:#[^)]*)?\)", entry)
         cls.guides = {path: (SKILL / path).read_text(encoding="utf-8") for path in paths}
 
-    def test_linked_sources_cover_all_chapters(self):
-        cited = set()
+    def test_guides_are_reachable(self):
+        guides = {path.relative_to(SKILL).as_posix() for path in (SKILL / "references").glob("*.md")}
+        self.assertEqual(set(self.guides), guides)
         for path, guide in self.guides.items():
-            spans = re.findall(r"ch\. (\d+) \(pp\. (\d+)[–-](\d+)\)", guide)
-            self.assertTrue(spans, path)
-            for chapter, first, last in spans:
-                n = int(chapter)
-                self.assertIn(n, range(1, len(PAGE_STARTS)), path)
-                self.assertLessEqual(PAGE_STARTS[n - 1], int(first), path)
-                self.assertLessEqual(int(first), int(last), path)
-                self.assertLess(int(last), PAGE_STARTS[n], path)
-                cited.update(range(int(first), int(last) + 1))
-        self.assertEqual(cited, set(range(PAGE_STARTS[0], PAGE_STARTS[-1])))
+            for link in re.findall(r"\]\(([^)#]+\.md)(?:#[^)]*)?\)", guide):
+                if "://" not in link:
+                    target = ((SKILL / path).parent / link).resolve()
+                    self.assertIn(SKILL.parent, target.parents)
+                    self.assertTrue(target.is_file(), (path, link))
+
+    def test_linked_sources_cover_all_chapters(self):
+        cited = {"Hombergs": set(), "Martin": set()}
+        for path, guide in self.guides.items():
+            sources = re.findall(r"^(Hombergs|Martin), (.+)$", guide, re.M)
+            self.assertTrue(sources, path)
+            for author, line in sources:
+                book = HOMBERGS if author == "Hombergs" else MARTIN
+                spans = re.findall(r"\bch\. (\d+) \((PDF )?pp\. (\d+)[–-](\d+)\)", line)
+                self.assertEqual(len(spans), len(re.findall(r"\bch\. \d+", line)), path)
+                self.assertTrue(spans, path)
+                for chapter, pdf, first, last in spans:
+                    with self.subTest(path=path, author=author, chapter=chapter):
+                        self.assertEqual(bool(pdf), author == "Martin")
+                        n = int(chapter)
+                        self.assertIn(n, range(1, len(book) + 1))
+                        start, end = book[n - 1]
+                        self.assertTrue(start <= int(first) <= int(last) <= end, line)
+                        cited[author].update(range(int(first), int(last) + 1))
+        self.assertEqual(cited["Hombergs"], set(range(4, 102)))
+        for n, (start, end) in enumerate(MARTIN, 1):
+            self.assertFalse(cited["Martin"].isdisjoint(range(start, end + 1)), f"Martin ch. {n}")
 
     def examples(self, language):
         blocks = []

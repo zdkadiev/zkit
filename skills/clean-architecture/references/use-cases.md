@@ -1,10 +1,14 @@
 # Use cases, adapters and atomic changes
 
-Hombergs, ch. 4 (pp. 26–38), ch. 5 (pp. 39–45) and ch. 6 (pp. 46–57). The concurrency scenarios and Go code below are original applications.
+Hombergs, ch. 4 (pp. 26–38), ch. 5 (pp. 39–45) and ch. 6 (pp. 46–57).
+
+Martin, ch. 3 (PDF pp. 39–42), ch. 6 (PDF pp. 71–76), ch. 19 (PDF pp. 213–218), ch. 20 (PDF pp. 219–225) and ch. 22 (PDF pp. 231–240).
 
 ## Find the owner of each decision
 
-A use case describes an outcome such as reserving seats. Its implementation can be a function. Follow one request through the system to locate the checks that must survive a new caller.
+Ask what rule would still apply if a staff member did the work manually. A workshop cannot admit more people than it has places. That constraint belongs with the domain behavior. Requiring an invitation code on the self-service path can be specific to the application. Parsing a QR payload belongs to the input adapter. The use case coordinates these decisions and their effects.
+
+Policy level reflects independence from particular inputs and outputs. A controller can be the first call and still depend on a higher-level policy. The circles in a Clean Architecture diagram do not prescribe a layer count. These responsibilities can fit in a few functions.
 
 | Concern | Place it where the necessary facts are available |
 |---|---|
@@ -14,6 +18,8 @@ A use case describes an outcome such as reserving seats. Its implementation can 
 | What changes together? | The use case defines the required outcome and coordinates effects. The persistence adapter translates values, performs the storage work and reports meaningful outcomes. |
 
 Dependence on current state is a useful clue for finding a business rule. A rule can also be independent of state, such as a fixed limit on seats per group. Avoid duplicating the rule at each entry point. Split controllers by operation when unrelated validation, dependencies or changes collide. A cohesive handler group is fine.
+
+When choosing an implementation, separate the questions. Can the algorithm be decomposed into testable decisions? Does the direction of a call require an interchangeable collaborator? Can most steps consume immutable facts and return a proposed change, leaving mutation to a small, explicit owner? These techniques can be combined or used individually.
 
 ## Go example — a decision without infrastructure
 
@@ -77,6 +83,8 @@ func TestReserve(t *testing.T) {
 ```
 
 This tests the decision on one value. It cannot grant exclusive use of the last seat. Two callers can both read one free seat, both compute zero and both report success.
+
+The same risk exists with an append-only history. Two callers can propose valid reservations against the same history and append both. Enforce an expected version on the stream or serialize admission. Re-evaluate the rule on conflict. Event sourcing can pay for history or replay needs, but it introduces ordering, replay and schema evolution costs. A current-state update can be sufficient.
 
 ## Put the guarantee at the write
 

@@ -2,7 +2,15 @@
 
 Hombergs, ch. 8 (pp. 70–76). See also ch. 4 (pp. 33–38) and ch. 11 (pp. 95–96) on operation-specific models and sharing.
 
+Martin, ch. 16 (PDF pp. 182–183), ch. 20 (PDF pp. 224–225) and ch. 22 (PDF pp. 233–239).
+
 Compare what each side believes a value means, who may set or see it, and how long it remains valid. Equal field names can hide differences in units, nullability, ownership or allowed transitions. Conversely, different package names alone give no reason to copy a value.
+
+## When the authors favor different choices
+
+Martin recommends protecting an inner rule from transport records, database rows and the evolution of request and response models. Hombergs allows sharing on simple paths. Test a plausible change in each direction. If renaming a wire field would force edits to the rule, or changing the entity would silently change a published response, isolate that representation. A shared, application-owned value that keeps the same meaning and permissions may need no copy.
+
+For example, an adapter can translate a generated request into two ordinary arguments. The public function keeps its signature, existing callers keep working, and the rule can be tested without generated types. If the operation later needs to report several outcomes to different callers, consider an application-owned result. A [presenter](testing.md) can translate that result into a particular display.
 
 ## Four choices, made per boundary and operation
 
