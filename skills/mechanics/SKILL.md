@@ -17,6 +17,8 @@ For software mechanisms, apply [`/zkit:clean-architecture`](../clean-architectur
 
 Use [`/zkit:design-patterns`](../design-patterns/SKILL.md) when choosing how policies, state transitions or wrappers interact. Trace who selects the behavior and which effects can repeat. Compare with a direct function or transition table. Exercise a distinguishing failure in the mechanism or model while preserving the agreed parts and contracts.
 
+Use [`/zkit:clean-code`](../clean-code/SKILL.md) when a software transition hides ordering or side effects. Name the guard, the point where state changes, the result visible on failure and who releases resources on cancellation. Exercise the boundary or interrupted path in the relevant scenario or model. Leave production code to implementation.
+
 ## Who does what
 The main agent is assumed to be a strong frontier reasoning model (Opus-class) and owns the judgment: which mechanisms deserve a section, what the invariants are, which interleavings and failures to enumerate. Sub-agents only gather evidence (how a database really behaves under a lock mode, a protocol's retry rules, a library's guarantees, typical numbers) through the `research` skill, and never decide. Treat the steps as a shape: compress what is trivial, go deep where an invariant is expensive to break.
 

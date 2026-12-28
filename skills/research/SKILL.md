@@ -13,6 +13,8 @@ For software architecture research, use [`/zkit:clean-architecture`](../clean-ar
 
 For a claim about a design pattern, use [`/zkit:design-patterns`](../design-patterns/SKILL.md) to identify what would change independently. Compare the same change and failure with a simpler design. Distinguish book rationale from observations about this system. Keep source limits, research approvals and reporting here.
 
+For code quality claims, use [`/zkit:clean-code`](../clean-code/SKILL.md) to connect the proposed practice to a specific maintenance task. Separate author advice, local observations and measured outcomes. Check what else changed, what the comparison cost and whether the same benefit is plausible here. Keep research within the requested sources and output.
+
 Turn an open factual question into evidence the other zkit documents can cite. Sub-agents gather facts; the main agent decides what they mean. For a quick factual check in chat return the source, date, limits and impact on the question. Save a report when requested or agreed. A request to inspect evidence alone leaves project documents untouched.
 
 ## When to research, and when not

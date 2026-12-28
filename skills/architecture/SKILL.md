@@ -57,6 +57,8 @@ Derive parts (`B-n`) from the decisions and drivers. For software, apply [`/zkit
 
 Use [`/zkit:design-patterns`](../design-patterns/SKILL.md) when a concrete variation changes how software parts collaborate. Compare the next variant and a failure against a direct exchange. Reflect only consequential differences in ownership, interfaces and scenarios here. A pattern name alone creates no part, interface or decision record.
 
+When a software change spans parts, use [`/zkit:clean-code`](../clean-code/SKILL.md) to check whether they duplicate one decision or merely use similar data. Identify who can change the rule, who owns mutable state and how a scenario would reveal disagreement. Keep the result at the level of responsibilities and guarantees.
+
 Give each part a one-sentence responsibility, the entities it owns (`E-n`, exactly one owner per entity and per piece of in-process state), the boundaries it faces (`X-n`), the limits it carries (`L-n`), build/adopt/buy, and the requirements it serves. Record the immediate parent B-n when containment matters and identify any owned memory region M-n. In the interfaces table, populate Protocol and Entity effects on every row. Use the optional Resources column to connect affected memory and capacity inputs to M-n, A-n and L-n. Resource math owns throughput values and calculations. Derive the C4 diagrams from the tables. Add the technology table (the settled expensive choices with their `D-n`).
 
 ### 5. Walk the scenarios

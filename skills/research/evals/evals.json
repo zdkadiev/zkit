@@ -26,6 +26,12 @@
       "files": []
     },
     {
+      "id": 4,
+      "prompt": "Use only the numbers here to evaluate a rule banning functions with more than three parameters. Team A also added typed IDs and tests in the same release. It saw one swapped-ID bug afterwards versus four before. We have no counts of calls or releases observed. Should we adopt the rule? Chat only.",
+      "expected_output": "Separate the observations, changes in exposure and competing explanations. Compare a targeted type or naming change with a parameter cap and the status quo. Give a way to check the maintenance claim without inventing causal evidence, searching or saving a report.",
+      "files": []
+    },
+    {
       "id": 5,
       "prompt": "Только по этим данным и в чате оцени довод за Observer. После перехода с двух прямых вызовов на уведомления время отправки заказа уменьшилось вдвое. Подтверждение записи теперь приходит до обновления остатков. Остатки должны измениться до подтверждения. Что сравнить?",
       "expected_output": "Identify the shifted acknowledgement and broken invariant. Compare like-for-like completion and failure with a direct call under the original guarantee. Distinguish optional observers from mandatory work and avoid attributing speedup to the pattern. No external research, trial, saved report or decision.",

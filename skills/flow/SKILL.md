@@ -1,6 +1,6 @@
 ---
 name: flow
-description: Start, resume or inspect a zkit project. Handle explicit chat-only profile controls and «подключи мой профиль zkit». Locate the next design stage, flag consequential unresolved assumptions, check project documents or browse diagrams. Use for "где остановились", "продолжим проект" or a new project. Route desired futures to vision, exploration to think, a deliberate critique to challenge, code boundaries to clean-architecture, component collaboration and variation to design-patterns, tests of assumptions to experiment, changeability to evolution and simulated trials to simulation.
+description: Start, resume or inspect a zkit project. Handle explicit chat-only profile controls and «подключи мой профиль zkit». Locate the next design stage, flag consequential unresolved assumptions, check project documents or browse diagrams. Use for "где остановились", "продолжим проект" or a new project. Route desired futures to vision, exploration to think, a deliberate critique to challenge, code boundaries to clean-architecture, component collaboration and variation to design-patterns, code quality and refactoring to clean-code, tests of assumptions to experiment, changeability to evolution and simulated trials to simulation.
 ---
 
 # Flow
@@ -13,6 +13,7 @@ Honour the requested output and limits first. These helpers work with a pasted s
 
 - For a standalone software design, implementation or code review question about responsibilities, layers, interfaces or coupling, use [`/zkit:clean-architecture`](../clean-architecture/SKILL.md). A request for a zkit stage document stays with the owning stage. A code question alone leaves the step counter unchanged.
 - For a concrete choice about how software components collaborate, vary or get created, use [`/zkit:design-patterns`](../design-patterns/SKILL.md) even when no pattern is named. Examples include adding a provider across several switches, deciding who controls transitions or removing a redundant wrapper. A stage request stays with its owner.
+- For local code design, development, refactoring or review involving readability, behavior, errors, tests or shared state, use [`/zkit:clean-code`](../clean-code/SKILL.md). Work directly on the supplied question or code. Combine perspectives only where the decision needs them. Keep advice and review read-only.
 - Use `/zkit:experiment` for designing a test, including planning a simulated comparison, a requested local experiment or interpretation of trial evidence. A request for existing external evidence goes to `/zkit:research`.
 - For the ability to change structure, authority, goals or the amendment process, use `/zkit:evolution`. Restoring agreed behaviour after faults belongs to resilience.
 - A simulated run, replay or setup of the simulation runner goes to `/zkit:simulation`. For a combined request, frame the change with evolution or the comparison with experiment as needed, then simulate only within the requested mode. A plan or hypothetical question never implies a live call.
@@ -36,7 +37,7 @@ If the developer reopens a premise, use `think` to explore it without advancing 
 ## The order
 `concepting` → `requirements` → `resource-math` → `ux` (optional) → `contracts` → `data` → `architecture` → `mechanics` → `resilience` → `roadmap`
 
-`vision`, `think`, `domain`, `challenge`, `research`, `experiment`, `evolution`, `simulation`, `clean-architecture` and `design-patterns` are available independently at any point.
+`vision`, `think`, `domain`, `challenge`, `research`, `experiment`, `evolution`, `simulation`, `clean-architecture`, `design-patterns` and `clean-code` are available independently at any point.
 
 | Step | File in `docs/zkit/<project>/` |
 |---|---|

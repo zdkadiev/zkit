@@ -46,6 +46,12 @@
    "files": []
   },
   {
+   "id": 4,
+   "prompt": "Advice on the existing architecture only. B-1 owns the customer digest and B-2 owns the operations dashboard. Both hide events older than 30 days. Support can change the digest window independently, while operations choose the dashboard window. Can we remove duplication by making B-1 the authority for both? No implementation or document changes.",
+   "expected_output": "Keep the decisions independent and name the unintended effect of a support change on the dashboard. Test a scenario with different windows. Avoid introducing a shared authority, deployment or implementation detail based on matching values.",
+   "files": []
+  },
+  {
    "id": 5,
    "prompt": "In our existing design B-2 owns accepted samples. A new sensor reports the same registration token and sequence in a different wire layout. A colleague proposes a separate service per format owning its own latest reading. What would change at architecture level? Advice in chat only.",
    "expected_output": "Compare translating each format at the boundary with adding owners or services. Keep the one authority and walk a delayed retired frame through the interface and scenario. Surface real protocol or resource changes and leave exact conversion to mechanics. No new records, production code or document edits.",

@@ -128,6 +128,18 @@
       "files": []
     },
     {
+      "id": 21,
+      "prompt": "/zkit:flow Проведи ревью только этой строки Go в parse.go. При ошибке fmt.Sscanf мы пишем лог и продолжаем с нулевым числом. Отсутствие значения разрешено, явный ноль тоже, а ошибочный ввод надо отклонить. Никаких файлов.",
+      "expected_output": "Route directly to clean-code. Distinguish invalid, absent and explicit zero, give a concrete failing case and a discriminating check. No project search, stage checks, document or edit.",
+      "files": []
+    },
+    {
+      "id": 22,
+      "prompt": "Using only this snapshot, what step comes next? All stages through architecture are agreed, including UX. Yesterday we refactored a parser using /zkit:clean-code. I only need status.",
+      "expected_output": "Report mechanics as Step 8/10 with seven agreed stages. A code refactor is independent of the counter. No inspection, edits or handoff.",
+      "files": []
+    },
+    {
       "id": 23,
       "prompt": "/zkit:flow При добавлении службы доставки меняем три switch. Оплата и этикетка одинаковы, различаются только расчёты срока. Как это упростить? Дай совет по этим данным, проект не заводи.",
       "expected_output": "Use design-patterns without requiring a named pattern or setting up a project. Separate calculation from the stable operations, compare configuration with a policy function, walk a new carrier and show a preserved outcome. No stage checks, project files or interview.",

@@ -1,0 +1,93 @@
+{
+  "skill_name": "clean-code",
+  "evals": [
+    {
+      "id": 0,
+      "mode": "research",
+      "language": "en",
+      "prompt": "Using only these observations, assess our proposal to cap every function at 15 lines. After splitting one parser, the team reported 3 defects in 60 tickets instead of 6 in 60 the prior quarter. It also replaced the tokenizer and added malformed-input tests. Most new helpers now take a cursor and three flags. What should we conclude and how could we check it? Chat only.",
+      "expected_output": "Report the observed change without attributing it to the cap or claiming significance. Separate author preference from evidence, account for simultaneous changes and the cost of dispersed state. Compare a focused extraction with the existing parser on a representative change and explain what result would change the recommendation.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "mode": "research",
+      "language": "ru",
+      "prompt": "Оцени по этим данным идею убрать дублирование. В двух обработчиках одинаковые четыре строки округления. Для этикетки правило задаёт склад, для отчёта — отдел аналитики. Их меняли независимо. В соседнем сервисе после выноса общей функции стало меньше исправлений. Что это доказывает для нас и как проверить вывод? Только в чате, без поиска.",
+      "expected_output": "Answer in Russian. Distinguish similar text from a shared rule and external observation from local evidence. Show how a requested change could affect the wrong caller. Consider sharing a stable primitive only if its semantics agree and give a concrete check against separate examples or history. No invented measurements or report.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "mode": "design",
+      "language": "en",
+      "prompt": "Our Rust importer reads records sequentially from a borrowed byte buffer. Each successful record advances the cursor exactly once. On a truncated frame the caller refills and retries from the same position. An invalid tag must stop the import with the tag and byte offset. Design a small API and describe the critical tests. We have one format and no async work. Advice only.",
+      "expected_output": "Give the cursor a single owner or return a remainder on success. Distinguish incomplete, invalid and complete input with explicit outcomes and stable offsets. Explain buffer ownership across refill, avoid retaining invalid borrows, test truncation then retry, invalid tag and adjacent frames. Avoid speculative traits or system design.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "mode": "design",
+      "language": "ru",
+      "prompt": "Спроектируй локальный API для Go. У склада есть остаток и резерв. В одном процессе несколько горутин читают остаток и затем увеличивают резерв через сеттер. Списание уже отдельно реализовано. Хочу добавить ещё два геттера, чтобы упростить тесты резерва. Что лучше изменить и как проверить? Только решение, без кода и файлов.",
+      "expected_output": "Answer in Russian. Name the stock invariant and show a conflicting interleaving. Give one owner a guarded reservation operation with a clear rejection result. Address coordination with other writers and avoid exposing mutable state just for tests. Cover exact capacity, unchanged state on refusal and competing reservations. Respect advice-only scope.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "mode": "development",
+      "language": "en",
+      "prompt": "Give me one self-contained Go test file in chat. Implement firstUniqueIDs(ids []string) []string for a batch importer. Keep the first occurrence of each nonempty ID in input order. Do not normalize whitespace. Return nil when nothing survives. The caller reuses the input and may overwrite the output later. Include focused tests. No third-party packages.",
+      "expected_output": "Provide runnable Go tests and implementation. Preserve order and exact text, filter only empty strings, return nil for empty results and avoid writing through or sharing the input slice. Test duplicate and mixed input, nil or all-empty results and independence after caller mutation. No generic framework.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "mode": "development",
+      "language": "ru",
+      "prompt": "Напиши в чате самодостаточную функцию на Rust с тестами. Для параметра attempts отсутствие означает «наследовать», строка \"0\" означает «отключить», от \"1\" до \"8\" — число попыток. Другие строки, в том числе \"01\", \"+1\", пробелы и пустая, надо отклонить. Внешних зависимостей нет.",
+      "expected_output": "Respond in Russian with compilable Rust and executable tests. Keep absence, explicit zero, valid counts and invalid input distinct. Reject noncanonical forms and out-of-range values. Cover both endpoints, failure cases and omission. A small enum or Result plus Option is sufficient.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "mode": "refactoring",
+      "language": "en",
+      "prompt": "Refactor this Go helper without changing its behavior. Return a runnable test file in chat and explain the order of your changes. The team also wants spaces trimmed in a later ticket. func field(s string) (string, bool) { for i := 0; i < len(s); i++ { if s[i] == '=' { return s[i+1:], true } }; return \"\", false }. Keep this ticket small.",
+      "expected_output": "Characterize missing versus empty and preserve the suffix after the first equals sign, whitespace, empty keys and repeated separators. Use one simple operation such as strings.Cut or retain the loop with justification. Give runnable tests and a reversible sequence. Keep trimming outside the refactor and avoid claiming checks that were not run.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "mode": "refactoring",
+      "language": "ru",
+      "prompt": "Ревьюер просит разбить чистую функцию на шесть методов, потому что она занимает 24 строки. Это один исчерпывающий match по трём вариантам Rust enum без повторов и эффектов. В каждой ветке строится отдельная надпись, включая подпись для пустого значения. Тесты на все ветки и пустые значения есть. Какой рефакторинг оправдан сейчас? Ничего не меняй.",
+      "expected_output": "Answer in Russian and defend keeping the cohesive exhaustive match unless there is a specific reading or change problem. Explain the cost of extra jumps or losing exhaustiveness. Give a concrete trigger for revisiting, preserve tests and avoid mandatory line counts, edits or a forced rewrite.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "mode": "review",
+      "language": "en",
+      "prompt": "Read-only review of the proposed Go change in queue.go:38. Every worker shares the same sync.Map, initially empty. A job must trigger send at most once in this process and entries are never removed. The new code is: if _, seen := jobs.Load(id); !seen { send(id); jobs.Store(id, true) }. A teammate also dislikes the short local name id. What should block the change and how would you test it?",
+      "expected_output": "Show two workers observing absence before either store and a duplicated effect. Prioritize that defect over style. Claim atomically before sending, respect the loaded flag and avoid evaluating send for losers. Explain the limited failure guarantee and give a controlled interleaving or discriminating test. No unsupported claim that the race detector proves logical correctness.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "mode": "review",
+      "language": "ru",
+      "prompt": "Сделай ревью только этого изменения на Rust, без правок. В config.rs:42 раньше ошибка разбора порта останавливала запуск. По контракту значение по умолчанию 8080 допустимо лишь при отсутствии настройки, явный 0 разрешён. Теперь написано raw.and_then(|s| s.parse::<u16>().ok()).unwrap_or(8080), где raw: Option<&str>. Ещё предлагают заменить имя raw на raw_port_text. Что важно?",
+      "expected_output": "Answer in Russian. Locate the invalid-to-default regression, distinguish missing, zero, invalid and overflow with a counterexample. Preserve parse failure through transpose or equivalent handling and propose discriminating tests. Treat the optional rename separately from the correctness issue. Keep review read-only.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "mode": "refactoring",
+      "language": "ru",
+      "prompt": "В Go три реализации DiscountStrategy отличаются только полем percent. Все вызывают одну и ту же функцию целочисленного расчёта. Это внутренний код, других потребителей и вариантов нет. Как упростить без смены округления? Опиши план в чате.",
+      "expected_output": "Prefer explicit validated percentage data and the existing formula. Pin exact results at rounding boundaries and unknown-code behavior first. Preserve the order of arithmetic, migrate callers incrementally and remove superseded wiring. Name what would justify algorithms again. No edits.",
+      "files": []
+    }
+  ]
+}
