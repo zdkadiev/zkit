@@ -1,7 +1,7 @@
 {
   "name": "zkit",
-  "version": "0.13.0",
-  "description": "Explore ideas, challenge assumptions, run experiments and simulations, design systems and apply Clean Architecture, design patterns and Clean Code to software decisions.",
+  "version": "0.14.0",
+  "description": "Explore ideas, challenge assumptions, run experiments and simulations, design systems and apply Clean Architecture, design patterns, Clean Code and refactoring to software decisions.",
   "author": {
     "name": "Zaur Kadiev"
   }
