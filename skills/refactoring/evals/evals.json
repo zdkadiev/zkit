@@ -1,0 +1,101 @@
+{
+  "skill_name": "refactoring",
+  "evals": [
+    {
+      "id": 0,
+      "mode": "research",
+      "language": "en",
+      "prompt": "A team cut average function length by 40% and reports fewer defects after also changing its test suite. Based only on this, should we split every long method? No files.",
+      "expected_output": "Separate the observation from causation. Compare comprehension or edit risk on the same task and account for changed testing. Give a case where extraction disperses state. No arbitrary threshold.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "mode": "research",
+      "language": "ru",
+      "prompt": "Оцени идею вынести общий расчёт из счёта и прогноза. Сейчас формулы совпадают, но финансовый отдел меняет счёт задним числом, а аналитики сохраняют прогноз. Только обсуждение.",
+      "expected_output": "Answer in Russian. Walk one independent rule change through both clients. Keep separate owners and historical semantics, sharing only a verified common primitive. State what evidence would change that advice.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "mode": "design",
+      "language": "en",
+      "prompt": "Design a migration from read(start,end) to a Range object. Old jobs persist the method name and parameters. Readers treat end as exclusive. Releases overlap. Give a plan only.",
+      "expected_output": "Keep the old name and wire representation as a translating bridge. Preserve endpoints, failure behavior and mixed-version reads. Include a rollback, queued jobs and concrete retirement evidence. No implementation.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "mode": "design",
+      "language": "ru",
+      "prompt": "Хочу перенести расчёт доставки из двух обработчиков в доменную модель. У одного вход в граммах, у второго в килограммах. Код не меняй. Как проверить границу?",
+      "expected_output": "Answer in Russian. Compare actual rounding and thresholds, move conversion to adapters and share only the proven common decision. Preserve old outputs and error handling. Migrate one caller at a time without coupling policy to transport.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "mode": "development",
+      "language": "en",
+      "prompt": "We need to add a new export format next week. Today two handlers write the same header and finalize differently on failure. Show the preparatory refactor in pseudocode, then how you would add the format.",
+      "expected_output": "Capture byte output and partial failure. Isolate the shared header, keep divergent finalization and ownership visible. Add a separate feature test and new format afterward. No broad hierarchy by default.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "mode": "development",
+      "language": "ru",
+      "prompt": "В Rust нужно добавить настройку повторов. Сейчас отсутствие и пустая строка дают разные результаты. Как подготовить существующий парсер и добавить новый вариант? Дай тестовые случаи и набросок кода только в чате.",
+      "expected_output": "Answer in Russian. Preserve None versus Some(\"\") with a typed result, pin existing behavior before adding a new input. Show a separate test for the requested extension and avoid silently accepting malformed values. Mark missing contract facts.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "mode": "refactoring",
+      "language": "en",
+      "prompt": "Refactor this Go helper and return a runnable test file in chat. I may want to trim later. func splitField(v string) (string, bool) { for i := 0; i < len(v); i++ { if v[i] == ':' { return v[i+1:], true } }; return \"\",false }",
+      "expected_output": "Use first-separator semantics. Distinguish missing from empty, keep whitespace and the rest of the suffix. Include runnable tests and report execution honestly. Avoid the future trimming change.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "mode": "refactoring",
+      "language": "ru",
+      "prompt": "Предлагают заменить один исчерпывающий match по трём закрытым вариантам Rust на фабрику и три trait-объекта. Выбор встречается ровно один раз. Как лучше провести рефакторинг? Только совет.",
+      "expected_output": "Answer in Russian. Defend keeping the exhaustive match unless a demonstrated cost warrants change. Discuss exhaustiveness and indirection. Give a concrete trigger for revisiting and preserve variant tests.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "mode": "review",
+      "language": "en",
+      "prompt": "Review only. In stock.go:45 a mutex used to cover check and decrement together. Now Available() and Decrement() each lock independently. Tests and the race detector pass. Should this merge?",
+      "expected_output": "Identify the check-then-act regression with two callers and one remaining item. Preserve a single atomic public operation, optionally extracting a pure decision inside. Give a controlled interleaving test and explain the race detector limit.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "mode": "review",
+      "language": "ru",
+      "prompt": "Ревью без правок. Считаем события за (t−20,t] в целых секундах. Для экономии памяти предложено заменить журнал четырьмя счётчиками по пять секунд. Зелёные тесты. Что проверить?",
+      "expected_output": "Answer in Russian. Give two histories with equal bucket counts and distinct correct answers. Separate changed precision from refactoring. Address time assumptions, exact expiry, idle gaps, bursts, replay and memory measurement.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "mode": "review",
+      "language": "en",
+      "prompt": "Review this change without edits. Fetching a user can fail or return a missing result. A new Null User with no permissions now replaces both. Auditing retries network failures. Is this a safe simplification?",
+      "expected_output": "Show a lost retry on failure. Keep the error channel distinct and use a neutral object only where absence consistently has neutral behavior. Test absent, denied and unavailable.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "mode": "refactoring",
+      "language": "ru",
+      "prompt": "Сделай рефакторинг в чате на Rust. Внутренний метод fn next_id(n: &mut u32) -> u32 { let id = *n; *n += 1; id } вызывается под одной блокировкой. Раздели чтение и изменение и дай тест.",
+      "expected_output": "Answer in Russian with runnable Rust. Keep one public atomic operation under the same lock with private helpers. Test the returned old value, a single increment, repeated reads and the same overflow semantics.",
+      "files": []
+    }
+  ]
+}
