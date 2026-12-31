@@ -3,7 +3,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "skills/flow/scripts"
+SCRIPTS = Path(__file__).resolve().parents[1] / "skills/swe-design-flow/scripts"
 sys.path.insert(0, str(SCRIPTS))
 from detail_diagrams import render_detail_diagrams
 

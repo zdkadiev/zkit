@@ -5,9 +5,9 @@ Needs PyYAML to read the specs and jsonschema to validate examples; without them
 Spec extensions: x-boundary (X-n), x-direction (consumed|published), x-verified {status: verified|unverified, source},
 x-limits [L-n of resource-math], x-serves [FR/NFR/C ids]; non-GET operations carry x-idempotency."""
 import re, sys, os, glob, json
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "flow", "scripts"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "swe-design-flow", "scripts"))
 try: from ids import rx
-except ImportError: sys.exit("ERROR: zkit id registry flow/scripts/ids.py not found: run this script from the zkit plugin, not from a copied skill")
+except ImportError: sys.exit("ERROR: zkit id registry swe-design-flow/scripts/ids.py not found: run this script from the zkit plugin, not from a copied skill")
 from project_records import is_agreed
 from record_anchors import ID_HEADERS
 

@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "flow" / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "swe-design-flow" / "scripts"))
 from design_inventory import mermaid_label
 from domain_records import STATUSES, VIEWS, parse_domain
 from project_edits import ProjectEdits

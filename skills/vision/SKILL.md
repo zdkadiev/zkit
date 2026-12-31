@@ -5,7 +5,7 @@ description: Articulate a desired future, why it matters, and how to recognise p
 
 # Vision
 
-New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../swe-design-flow/references/profile.md) within the user’s chosen scope.
 
 Start from the developer's picture of a future. Speak their language. A vision can motivate several products, community efforts or changes in practice. It can survive the failure of any of them. Work in chat by default, even with no repository or project.
 

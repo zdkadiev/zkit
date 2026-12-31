@@ -5,7 +5,7 @@ description: Apply Clean Code when researching maintainability, designing local 
 
 # Clean Code
 
-Use `/zkit:clean-code` on a question, design, codebase or diff. Respond in the developer’s language. Respect the requested scope and output. Advice and review stay read-only. No project setup, stage transition or report is required. For explicit zkit profile requests, follow [conversation preferences](../flow/references/profile.md).
+Use `/zkit:clean-code` on a question, design, codebase or diff. Respond in the developer’s language. Respect the requested scope and output. Advice and review stay read-only. No project setup, stage transition or report is required. For explicit zkit profile requests, follow [conversation preferences](../swe-design-flow/references/profile.md).
 
 Start with a behavior someone depends on. Read the relevant callers, tests and local conventions when available. Identify what a maintainer might misunderstand or change incorrectly. Show the consequence with a specific input, change or sequence of events. Compare the smallest useful improvement with leaving the code alone, including any extra indirection or compatibility cost. Stop when further edits have no clear benefit.
 
@@ -19,7 +19,7 @@ Start with a behavior someone depends on. Read the relevant callers, tests and l
 
 Report what you actually checked and what remains unverified. A heuristic, line count or argument count alone never establishes a defect.
 
-When repeated branches or layers of wrappers raise a concrete choice about what should vary independently, use [`/zkit:design-patterns`](../design-patterns/SKILL.md). Check whether a value, function or removal of an abstraction makes the rule easier to change safely. Keep purely local readability work here.
+When repeated branches or layers of wrappers raise a concrete choice about what should vary independently, use [`/zkit:gof-patterns`](../gof-patterns/SKILL.md). Check whether a value, function or removal of an abstraction makes the rule easier to change safely. Keep purely local readability work here.
 
 ## Read selectively
 

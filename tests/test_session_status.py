@@ -61,7 +61,7 @@ class SessionStatusTests(unittest.TestCase):
             (folder / "report.md").write_text("> **Status:** agreed\n", encoding="utf-8")
         (project / "checks/simulation/trial/responses.jsonl").write_text("", encoding="utf-8")
         self.assertEqual(self.status(), before)
-        layout = HOOK.parents[1] / "skills/flow/scripts/layout.py"
+        layout = HOOK.parents[1] / "skills/swe-design-flow/scripts/layout.py"
         subprocess.run([sys.executable, "-B", str(layout), str(project)],
                        check=True, text=True, capture_output=True)
 

@@ -5,7 +5,7 @@ description: Stress-test the case for a project, requirement, design or decision
 
 # Challenge
 
-New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../swe-design-flow/references/profile.md) within the user’s chosen scope.
 
 For a vision, challenge the assumed route from action to outcome. Follow explicit vision links when relevant. Compare the stated aspiration, the project’s contribution and evidence of progress. Keep the vision available even if a particular product fails.
 

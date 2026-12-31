@@ -5,7 +5,7 @@ description: Design the logical data model for a zkit project. Use after contrac
 
 # Data
 
-New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../swe-design-flow/references/profile.md) within the user’s chosen scope.
 
 Take the requirements, the resource math and the contracts and produce **one file**: the data the system has to hold, in logical form - what it is, who creates it, how much, how long, how sensitive, how consistent, and which class of storage fits - so that the architecture can assign owners and the numbers of the resource math can be checked against real data. The boundary contracts told us what crosses the edge; this step says what lives inside and how it ages.
 
@@ -42,7 +42,7 @@ Zkit docs folder: default `docs/zkit/`; `AGENTS.md`/`CLAUDE.md` may name another
 Read the requirements, scenarios and contract payloads as a data steward and list the entities (`E-n`): things the system must remember, produce or hold in memory, including the quiet ones (journals, versions, caches, derived summaries, upload staging, backups, exports, credentials, counters). For each: meaning in a line, writers (actors), size per item and count (as resource-math `A-n` or a known figure), growth, retention, storage class, sensitivity (public / internal / personal / secret), consistency and access needs (needs a transaction with E-m, read-mostly, append-only, latency budget `L-n`), the requirements it serves. Draw the relations in one Mermaid `erDiagram`. Show the developer the entity list in a few lines; ask only what is genuinely open.
 
 ### 3. Settle the forks - one question at a time
-For a formal interview, follow the shared [rounds and stopping rules](../flow/references/interview.md) with the criteria below. Ask one consequential question at a time. For exploration or advice alone, stay in chat without writing or starting a round.
+For a formal interview, follow the shared [rounds and stopping rules](../swe-design-flow/references/interview.md) with the criteria below. Ask one consequential question at a time. For exploration or advice alone, stay in chat without writing or starting a round.
 
 Typical forks: one store for everything or classes per group, history kept or overwritten, soft vs hard delete, copies and their lifetime vs the deletion requirement, what is derived and recomputable vs stored, who may see which sensitivity, memory strategy (static vs pool vs heap) in constrained systems. For each: 2-3 genuinely different options, what each costs and where it is wrong, compared against the requirement and the resource-math numbers, with your recommendation. Facts you lack go to `research` (state *recommended / optional / not needed, because …*; run it in the background if the developer agrees; cite `[R-n](research/R-n-<slug>.md)`). Ask the developer **one question per turn, 2-4 options, recommended first marked "(Recommended)"**, in plain language with a concrete example of what goes wrong and what each option means; decide yourself only forks with an obvious engineering winner and say so. On "you decide" take your recommendation, mark it *assumed* and name how to validate it. Record each settled fork as `D-<n>` in `decisions.md` (anchor, `### D-<n>: …`, status, alternatives, why, date; continue numbering).
 

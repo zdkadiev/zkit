@@ -2,7 +2,7 @@
 
 An id is defined as the first cell of a table row in its owner, except D (heading '### D-n' in decisions.md),
 R (file research/R-n-<slug>.md), P and Q (list items '**P-n.**', '**Q-n.**' in requirements.md).
-To add a prefix: add it here, to its step's template, and to the list in flow/SKILL.md.
+To add a prefix: add it here, to its step's template, and to the list in swe-design-flow/SKILL.md.
 """
 
 IDS = {   # prefix: (owner document, what it names)
@@ -27,7 +27,7 @@ IDS = {   # prefix: (owner document, what it names)
 def rx(*prefixes, num=r"\d+"):
     """Match registered prefixes at a word boundary, including in ranges such as FR-1–FR-3."""
     bad = [p for p in prefixes if p not in IDS]
-    if bad: raise KeyError("not in the id registry (flow/scripts/ids.py): " + ", ".join(bad))
+    if bad: raise KeyError("not in the id registry (swe-design-flow/scripts/ids.py): " + ", ".join(bad))
     return r"(?<!\w)(?:%s)-%s" % ("|".join(prefixes), num)
 
 

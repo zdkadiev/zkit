@@ -5,7 +5,7 @@ description: Specify external interfaces consumed or published by a zkit system.
 
 # Contracts
 
-New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../swe-design-flow/references/profile.md) within the user’s chosen scope.
 
 Take the requirements and the resource math and produce **an index document and a set of spec files**: for every boundary between the system and the outside world, a contract precise enough that someone on either side can build against it without a meeting. Resource math told us what the numbers must be; this step pins down *what crosses each boundary, in which shape, with which failure behaviour*, before the architecture decides which parts sit behind it.
 
@@ -40,7 +40,7 @@ Zkit docs folder: default `docs/zkit/`; `AGENTS.md`/`CLAUDE.md` may name another
 From the requirements' actors, integrations and constraints, and the concept, list every place where the system meets the outside (`X-n`). For each: who is on the other side, direction (**consumed** - they dictate, **published** - we dictate), and the paradigm (HTTP request/response, events or messages, files, streams, interrupts or registers, shared memory, binary frames). Typical sets: people and their clients (UI, chat, email; when `ux.md` exists its surfaces define what these boundaries must carry, and the person-facing side itself stays in that document), identity, model or data providers, payment, storage, hosting and runtime, other systems that call in, hardware buses. For embedded and real-time systems the boundaries are buses, registers, interrupts, timing windows and frame layouts; use a card for them (below). Show the list to the developer in a few lines; ask only what is genuinely open.
 
 ### 3. Fill each contract - one question at a time
-For a formal interview, follow the shared [rounds and stopping rules](../flow/references/interview.md) with the criteria below. Ask one consequential question at a time. For exploration or advice alone, stay in chat without writing or starting a round.
+For a formal interview, follow the shared [rounds and stopping rules](../swe-design-flow/references/interview.md) with the criteria below. Ask one consequential question at a time. For exploration or advice alone, stay in chat without writing or starting a round.
 
 For software interfaces, use [`/zkit:clean-code`](../clean-code/SKILL.md) where a caller could misinterpret a name, unit, missing value, failure or partial success. Contrast concrete requests and outcomes, including what an older client observes. Identify a compatibility test for any assumption that matters. Keep internal types and adapter design out of the contract.
 

@@ -1,0 +1,53 @@
+{
+  "skill_name": "arena",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "/zkit:arena Проведи арену для архитектуры синхронизации справочника номенклатуры. В проекте есть требования, D-2 о единственном владельце записи и лимиты из resource-math. Нужны 3 независимых варианта, рубрика, выбор базы и сборка лучшего. Документы проекта не меняй.",
+      "expected_output": "Frames one artifact (candidate architecture section) and a 3-6 criterion rubric from requirements, D-2 and resource-math limits. Spawns 3 fresh independent candidates with the same self-contained brief and separate output slots. Cross-judges by criterion with evidence, picks a base, grafts one or two things from each loser by hand, and verifies against invariants and hard scenarios. No stage document edits, decision changes or stage counter movement.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "/zkit:arena Compare design alternatives for the payment retry state machine in mechanics. The mechanism must keep idempotency across retries and respect the timeout budget; the relevant MC record and S-3 scenario are in docs/zkit/billing. I want to see the candidates, the judging and the final design in chat.",
+      "expected_output": "Answers in English. Produces a candidate mechanics mechanism per candidate (states, guards, effects, invariants), gives them the same brief, scores with the rubric, picks a base, grafts sparingly and verifies the retry and crash interleavings. Reports scores, grafts and the verification result in chat. No files under docs/zkit are edited.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "У нас есть принятая архитектура. /zkit:arena Оспорь, нужна ли вообще отдельная очередь для уведомлений, или можно обойтись прямыми вызовами. Достаточно критики, без вариантов и без файлов.",
+      "expected_output": "Recognises a critique of one design, not parallel design exploration, and routes to /zkit:challenge (or answers that arena does not fit). Does not spawn candidates, write a rubric or create an arena folder.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "/zkit:arena Попробуй арену для выбора имени нового сервиса. Основные решения по структуре уже приняты в D-5 и D-6, варианты — просто разные названия пакета.",
+      "expected_output": "Declines the arena as disproportionate: naming is not a design question with materially different complete answers and the structure is already settled by D-5 and D-6. Suggests naming alone or a direct recommendation instead of spawning candidates.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Проведи арену для механизма резервирования квоты. Три кандидата независимо пришли к одной и той же схеме транзакции с outbox. Что дальше?",
+      "expected_output": "Treats the convergence as strong agreement: notes the consensus shape and keeps it without inventing grafts. Still verifies the consensus design against the rubric, invariants and hard scenarios, and reports that no graft was needed.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "После арены три кандидата на архитектуру полностью расходятся: один строит всё вокруг событий, второй — вокруг общей БД, третий — вокруг внешнего сервиса. Что делать?",
+      "expected_output": "Treats wild divergence as an under-specified frame (artifact, constraints or grounding). Reframes the brief and reruns the arena instead of averaging the three designs or mechanically picking one.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Собрали базу и перенесли из второго кандидата его таблицу переходов, но проверка показала: при повторном событии после сбоя нарушается инвариант «ровно один захват». Что дальше по арене?",
+      "expected_output": "Returns to Graft: either the graft broke the base's invariant and must be reworked or dropped, or a candidate had already caught this and it was lost in the graft. If the frame itself was wrong, reframes and reruns. Does not paper over the failure or report the design as verified.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "/zkit:arena Сравни два варианта контракта импорта. Один из трёх субагентов упал и ничего не вернул. Сохрани отчёт в проекте docs/zkit/import.",
+      "expected_output": "Continues with the two surviving candidates, says that one dropped out, and does not invent its output. Saves the synthesis note and candidates under docs/zkit/import/checks/arena/<date>-<topic>/ and leaves stage documents, decisions and the step counter untouched.",
+      "files": []
+    }
+  ]
+}

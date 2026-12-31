@@ -5,13 +5,13 @@ description: Investigate a factual question, verify sources and save a citable z
 
 # Research
 
-New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../swe-design-flow/references/profile.md) within the user’s chosen scope.
 
 For open exploration use `/zkit:think`. Designing a new test or interpreting a trial goes to `/zkit:experiment`. Simulated runs and replays go to `/zkit:simulation`. Start this report workflow when the developer requests research or accepts a research offer.
 
 For software architecture research, use [`/zkit:clean-architecture`](../clean-architecture/SKILL.md) to compare the proposed approach with the existing design or a simpler alternative. Identify the mechanism behind a claimed benefit, the conditions where it fails and which differences limit transfer to this system. Keep the evidence and reporting scope here.
 
-For a claim about a design pattern, use [`/zkit:design-patterns`](../design-patterns/SKILL.md) to identify what would change independently. Compare the same change and failure with a simpler design. Distinguish book rationale from observations about this system. Keep source limits, research approvals and reporting here.
+For a claim about a design pattern, use [`/zkit:gof-patterns`](../gof-patterns/SKILL.md) to identify what would change independently. Compare the same change and failure with a simpler design. Distinguish book rationale from observations about this system. Keep source limits, research approvals and reporting here.
 
 For code quality claims, use [`/zkit:clean-code`](../clean-code/SKILL.md) to connect the proposed practice to a specific maintenance task. Separate author advice, local observations and measured outcomes. Check what else changed, what the comparison cost and whether the same benefit is plausible here. Keep research within the requested sources and output.
 

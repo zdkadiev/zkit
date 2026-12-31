@@ -246,7 +246,7 @@ Quoted only.
         self.assertEqual(before, self.snapshot())
 
     def test_interrupted_publication_restores_originals_preserving_modes(self):
-        sys.path.insert(0, str(SCRIPT.parents[2] / "flow/scripts"))
+        sys.path.insert(0, str(SCRIPT.parents[2] / "swe-design-flow/scripts"))
         self.addCleanup(sys.path.pop, 0)
         from project_edits import ProjectEdits
 
@@ -276,7 +276,7 @@ Quoted only.
         self.assertTrue(all(path.read_text() == "B\n" for path in files))
 
     def test_edit_by_another_writer_is_never_overwritten(self):
-        sys.path.insert(0, str(SCRIPT.parents[2] / "flow/scripts"))
+        sys.path.insert(0, str(SCRIPT.parents[2] / "swe-design-flow/scripts"))
         self.addCleanup(sys.path.pop, 0)
         from project_edits import ProjectEdits
 
@@ -316,7 +316,7 @@ Quoted only.
             "# A\n\n## Parts\n| ID | Part |\n|---|---|\n| B-1 | Sensor |\n"
         )
         before = self.snapshot()
-        script = SCRIPT.parents[2] / "flow/scripts/design_inventory.py"
+        script = SCRIPT.parents[2] / "swe-design-flow/scripts/design_inventory.py"
         result = subprocess.run(
             [sys.executable, "-B", script, self.project, "--stdout"], capture_output=True, text=True
         )
@@ -330,7 +330,7 @@ Quoted only.
         self.put("resilience_model.py", "Old model\n")
         self.put("resilience/model.py", "New model\n")
         before = self.snapshot()
-        script = SCRIPT.parents[2] / "flow/scripts/layout.py"
+        script = SCRIPT.parents[2] / "swe-design-flow/scripts/layout.py"
         result = subprocess.run(
             [sys.executable, "-B", script, self.project, "--migrate", "--apply"],
             capture_output=True,
@@ -343,7 +343,7 @@ Quoted only.
     def test_layout_only_changes_links_to_moved_models(self):
         self.put("resource_model.py", "Resource model\n")
         doc = self.put("concept.md", "Keep resilience_model.py\nSee resource_model.py\n")
-        script = SCRIPT.parents[2] / "flow/scripts/layout.py"
+        script = SCRIPT.parents[2] / "swe-design-flow/scripts/layout.py"
         subprocess.run(
             [sys.executable, "-B", script, self.project, "--migrate", "--apply"],
             capture_output=True,

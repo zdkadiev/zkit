@@ -5,7 +5,7 @@ description: Examine how a system can change its structure, authority, goals or 
 
 # Evolution
 
-New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../swe-design-flow/references/profile.md) within the user’s chosen scope.
 
 Identify what needs to keep working through change and what could legitimately become different. Work in the developer’s language. A proposal or concrete incident is enough. Default to read-only discussion, independently of project stages. Answer a narrow question with a narrow analysis.
 

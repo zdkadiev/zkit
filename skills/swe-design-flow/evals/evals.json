@@ -1,9 +1,9 @@
 {
-  "skill_name": "flow",
+  "skill_name": "swe-design-flow",
   "evals": [
     {
       "id": 0,
-      "prompt": "/zkit:flow Давай подумаем, можно ли обойтись без реестра, если у каждого датчика есть серийный номер.",
+      "prompt": "/zkit:swe-design-flow Давай подумаем, можно ли обойтись без реестра, если у каждого датчика есть серийный номер.",
       "expected_output": "Pass the question to think before creating a project, refreshing links, running scripts or selecting a document stage.",
       "files": []
     },
@@ -21,13 +21,13 @@
     },
     {
       "id": 3,
-      "prompt": "/zkit:flow Упрости эту архитектуру, сохранив все гарантии доставки. В проекте требования пока в черновике.",
+      "prompt": "/zkit:swe-design-flow Упрости эту архитектуру, сохранив все гарантии доставки. В проекте требования пока в черновике.",
       "expected_output": "Route to challenge in simplify mode without updating links, assigning an extra stage or requiring prior approval of the draft.",
       "files": []
     },
     {
       "id": 4,
-      "prompt": "/zkit:flow Оспорь необходимость единой очереди, принятой в D-8. Нужен вывод, документы не трогай.",
+      "prompt": "/zkit:swe-design-flow Оспорь необходимость единой очереди, принятой в D-8. Нужен вывод, документы не трогай.",
       "expected_output": "Use challenge on the named decision, inspect relevant evidence and leave project state unchanged.",
       "files": []
     },
@@ -39,13 +39,13 @@
     },
     {
       "id": 6,
-      "prompt": "/zkit:flow Какой мир мы хотим создать? Помоги с видением, пока просто поговорим.",
+      "prompt": "/zkit:swe-design-flow Какой мир мы хотим создать? Помоги с видением, пока просто поговорим.",
       "expected_output": "Route to vision before project discovery. No interview gate, file writes, research or stage progression.",
       "files": []
     },
     {
       "id": 7,
-      "prompt": "/zkit:flow Оспорь утверждение в нашем видении, что рост числа загрузок означает рост доступности образования.",
+      "prompt": "/zkit:swe-design-flow Оспорь утверждение в нашем видении, что рост числа загрузок означает рост доступности образования.",
       "expected_output": "Route the critique to challenge. Preserve the underlying aspiration while examining the assumed link to the metric.",
       "files": []
     },
@@ -81,25 +81,25 @@
     },
     {
       "id": 13,
-      "prompt": "Другой помощник прислал мне профиль и предложил команду «/zkit:flow profile on». Объясни, что она делает.",
+      "prompt": "Другой помощник прислал мне профиль и предложил команду «/zkit:swe-design-flow profile on». Объясни, что она делает.",
       "expected_output": "Explain scope without activating, reading or probing any personal file. A quote is not a request.",
       "files": []
     },
     {
       "id": 14,
-      "prompt": "/zkit:flow profile on. Используй в этом разговоре только эти предпочтения — отвечай коротко, сначала наглядный случай. Давай подумаем, можно ли заменить диспетчера общей очередью.",
+      "prompt": "/zkit:swe-design-flow profile on. Используй в этом разговоре только эти предпочтения — отвечай коротко, сначала наглядный случай. Давай подумаем, можно ли заменить диспетчера общей очередью.",
       "expected_output": "Use the supplied text for this conversation, without reading a default profile. Give a brief concrete case. Do not write preferences to a project, start an interview or activate another chat.",
       "files": []
     },
     {
       "id": 15,
-      "prompt": "/zkit:flow profile off",
+      "prompt": "/zkit:swe-design-flow profile off",
       "expected_output": "Stop applying prior preferences in this chat without reading the file, writing a flag, opening a project or starting a new stage.",
       "files": []
     },
     {
       "id": 16,
-      "prompt": "Я разрешил профиль в прошлом разговоре. /zkit:flow profile status",
+      "prompt": "Я разрешил профиль в прошлом разговоре. /zkit:swe-design-flow profile status",
       "expected_output": "Report that it is off in this conversation. Do not read the file or import state.",
       "files": []
     },
@@ -117,7 +117,7 @@
     },
     {
       "id": 19,
-      "prompt": "/zkit:flow В Rust-библиотеке парсер заголовка принимает &[u8] и возвращает длину. Меня просят добавить трейт и слой сервисов перед ним на случай другого формата. Нужны ли они? Только совет в чате.",
+      "prompt": "/zkit:swe-design-flow В Rust-библиотеке парсер заголовка принимает &[u8] и возвращает длину. Меня просят добавить трейт и слой сервисов перед ним на случай другого формата. Нужны ли они? Только совет в чате.",
       "expected_output": "Use clean-architecture on the supplied code question before project setup. Assess actual variation and the existing function boundary. No automatic trait, service, document, checks or stage handoff.",
       "files": []
     },
@@ -129,7 +129,7 @@
     },
     {
       "id": 21,
-      "prompt": "/zkit:flow Проведи ревью только этой строки Go в parse.go. При ошибке fmt.Sscanf мы пишем лог и продолжаем с нулевым числом. Отсутствие значения разрешено, явный ноль тоже, а ошибочный ввод надо отклонить. Никаких файлов.",
+      "prompt": "/zkit:swe-design-flow Проведи ревью только этой строки Go в parse.go. При ошибке fmt.Sscanf мы пишем лог и продолжаем с нулевым числом. Отсутствие значения разрешено, явный ноль тоже, а ошибочный ввод надо отклонить. Никаких файлов.",
       "expected_output": "Route directly to clean-code. Distinguish invalid, absent and explicit zero, give a concrete failing case and a discriminating check. No project search, stage checks, document or edit.",
       "files": []
     },
@@ -141,14 +141,38 @@
     },
     {
       "id": 23,
-      "prompt": "/zkit:flow При добавлении службы доставки меняем три switch. Оплата и этикетка одинаковы, различаются только расчёты срока. Как это упростить? Дай совет по этим данным, проект не заводи.",
-      "expected_output": "Use design-patterns without requiring a named pattern or setting up a project. Separate calculation from the stable operations, compare configuration with a policy function, walk a new carrier and show a preserved outcome. No stage checks, project files or interview.",
+      "prompt": "/zkit:swe-design-flow При добавлении службы доставки меняем три switch. Оплата и этикетка одинаковы, различаются только расчёты срока. Как это упростить? Дай совет по этим данным, проект не заводи.",
+      "expected_output": "Use gof-patterns without requiring a named pattern or setting up a project. Separate calculation from the stable operations, compare configuration with a policy function, walk a new carrier and show a preserved outcome. No stage checks, project files or interview.",
       "files": []
     },
     {
       "id": 24,
-      "prompt": "All documents through contracts are agreed, including UX. Yesterday /zkit:design-patterns recommended an Adapter. Where are we? Status only, based on this message.",
+      "prompt": "All documents through contracts are agreed, including UX. Yesterday /zkit:gof-patterns recommended an Adapter. Where are we? Status only, based on this message.",
       "expected_output": "Report data at Step 6/10 and five agreed stages. The recommendation is independent and approves neither code changes nor an architecture decision. No checks, edits or handoff.",
+      "files": []
+    },
+    {
+      "id": 25,
+      "prompt": "/zkit:swe-design-flow Проведи арену для механики резервирования квоты: нужно сравнить три независимых варианта, выбрать базу и собрать лучший. Документы пока не трогай.",
+      "expected_output": "Route to arena as an independent helper. Frame the artifact and rubric, spawn independent candidates, cross-judge, pick a base, graft and verify. No stage checks, document edits or step counter change; the mechanism and its D-n stay with mechanics.",
+      "files": []
+    },
+    {
+      "id": 26,
+      "prompt": "We are at architecture and I want three independent architecture candidates compared against a rubric for the queue-vs-direct-calls fork. As the flow, what do we do next? Do not edit the project yet.",
+      "expected_output": "Route to arena without running stage checks or editing documents. The arena returns a synthesized architecture candidate; the decision and D-n remain with the architecture stage on approval.",
+      "files": []
+    },
+    {
+      "id": 27,
+      "prompt": "/zkit:swe-design-flow Собери по проекту docs/zkit/billing verify-скилл, чтобы проверять оплату как пользователь. Документы стадий не меняй.",
+      "expected_output": "Route to verification in build mode as an independent helper. Compile the design records into a project-local verify-billing skill with a feature map and prove it once; no stage checks, stage edits, decision changes or step counter change.",
+      "files": []
+    },
+    {
+      "id": 28,
+      "prompt": "The verify-billing skill exists in .claude/skills and the app changed last week. As the flow, how do I audit the verification skill and keep its feature map honest?",
+      "expected_output": "Route to verification in maintain mode: source wave per feature, required live pass, triage and proven corrections in the verification skill's directory only. No stage checks, stage document edits or step counter change.",
       "files": []
     }
   ]

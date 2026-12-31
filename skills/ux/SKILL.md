@@ -5,7 +5,7 @@ description: Design the human-facing surfaces of a zkit system, including screen
 
 # UX
 
-New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../swe-design-flow/references/profile.md) within the user’s chosen scope.
 
 Take the requirements and the resource math and produce **one file**: how people meet the system - which surfaces they use, what they try to do on them, what they see and can do in every state, how fast the system must answer to feel right, and what each surface needs from the system - so that the contracts can be written for the operations the surfaces really need, and not for a guess. Requirements said *what must be true*; this step pins down *what a person experiences while it is true*.
 
@@ -44,7 +44,7 @@ Zkit docs folder: default `docs/zkit/`; `AGENTS.md`/`CLAUDE.md` may name another
 From the requirements' people-actors, scenarios, usability NFRs and the concept, list the surfaces (`U-n`): kind (screen or page, command line, console or TUI, chat, notification, config file, voice, physical controls), who uses it, on which platform and input device. Then the journeys (`J-n`): the tasks each actor must complete, with the happy path in steps, and the empty, error and unavailable cases. Cover the first-run and the recovery journeys, which are the ones usually forgotten. Show the developer both lists in a few lines; ask only what is genuinely open.
 
 ### 3. Settle the forks - one question at a time
-For a formal interview, follow the shared [rounds and stopping rules](../flow/references/interview.md) with the criteria below. Ask one consequential question at a time. For exploration or advice alone, stay in chat without writing or starting a round.
+For a formal interview, follow the shared [rounds and stopping rules](../swe-design-flow/references/interview.md) with the criteria below. Ask one consequential question at a time. For exploration or advice alone, stay in chat without writing or starting a round.
 
 Typical forks: one surface or several for the same task, guided flow vs. expert shortcuts, how much the surface does offline or while the system is slow, confirmation for destructive actions, notifications vs. polling, language and units, accessibility level, what the first run looks like. For each: 2-3 genuinely different options, what each costs the person and the system, compared against the requirement and the resource-math numbers, with your recommendation. Facts you lack go to `research` (state *recommended / optional / not needed, because …*; run it in the background if the developer agrees; cite `[R-n](research/R-n-<slug>.md)`). Ask the developer **one question per turn, 2-4 options, recommended first marked "(Recommended)"**, in plain language with a concrete example of what the person sees under each option; decide yourself only forks with an obvious usability winner and say so. On "you decide" take your recommendation, mark it *assumed* and name how to validate it (a clickable prototype, five people, dogfooding). Record each settled fork as `D-<n>` in `decisions.md` (anchor, `### D-<n>: …`, status, alternatives, why, date; continue numbering).
 

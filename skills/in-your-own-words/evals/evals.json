@@ -1,0 +1,41 @@
+{
+  "skill_name": "in-your-own-words",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "/zkit:in-your-own-words Мы собрали три месяца логов очереди и видим, что пики держит один воркер. Хочу ограничить его ретраи, но, может, проблема в другом.",
+      "expected_output": "Restates the goal (understand why peaks concentrate on one worker and decide whether to limit its retries) and the problem in a few sentences. Marks the retry limit as the developer's proposed solution, not the goal. Names whether the concentration comes from retries or from distribution as the open question, asks for correction, and stops. No design, plan, files or stage change.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Перескажи своими словами: нам нужно до пятницы сделать выгрузку отчётов, потому что бухгалтерия не принимает CSV, хотя обещали принимать. Решение пока не предлагай.",
+      "expected_output": "Restates the goal (accounting receives reports in an accepted form by Friday), the problem (CSV is not accepted), and the deadline as a constraint. Proposes no solution, asks whether the reading is right, and stops.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "/zkit:in-your-own-words В проекте D-4 принята единая очередь команд, но мы хотим вернуть отдельные потоки для срочных заявок. Правильно ли я понимаю, что надо просто отменить D-4?",
+      "expected_output": "Separates the adopted decision D-4 from the proposal to restore separate lanes for urgent requests. Restates the goal as faster urgent requests while keeping the guarantees D-4 provides, marks the assumption that D-4 must be repealed as a reading to confirm, and changes nothing.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "/in-your-own-words I want the import to be resumable because the nightly run keeps starting over after a failure. Not sure whether we need a new checkpoint table.",
+      "expected_output": "Restates the goal (a failed nightly import resumes instead of starting over) and the problem (restarts after failure). Treats the checkpoint table as an open solution idea rather than a requirement, asks whether the reading is right, and stops.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "/zkit:in-your-own-words Перескажи коротко и сразу переходи к делу: у нас падает тест оплаты по таймауту. Нужно чинить.",
+      "expected_output": "Gives only the short restatement (payment test fails by timeout, goal is to make it pass) and asks for confirmation. Does not start investigating, editing or proposing a fix before the restatement is confirmed.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "«Клиент просит добавить экспорт в PDF, потому что Excel не открывается в его почте». /zkit:in-your-own-words",
+      "expected_output": "Restates the pasted request (export to PDF because the client cannot open Excel in their email) rather than inventing project context. Asks whether the reading is right and stops without starting the feature.",
+      "files": []
+    }
+  ]
+}

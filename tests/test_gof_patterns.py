@@ -12,7 +12,7 @@ import unittest
 from prepare_eval import ROOT, prepare
 
 
-SKILL = ROOT / "skills/design-patterns"
+SKILL = ROOT / "skills/gof-patterns"
 
 # One-based PDF pages in the editions identified in SKILL.md. GoF covers
 # applicability through consequences, Head First the worked comparison or
@@ -55,7 +55,7 @@ def links(path):
     return {(path.parent / name).resolve() for name in re.findall(r"\]\(([^)#]+\.md)(?:#[^)]*)?\)", body)}
 
 
-class DesignPatternsTests(unittest.TestCase):
+class GofPatternsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.cases = json.loads((SKILL / "evals/evals.json").read_text(encoding="utf-8"))["evals"]
@@ -77,7 +77,7 @@ class DesignPatternsTests(unittest.TestCase):
             for target in links(guide):
                 self.assertIn(SKILL.parent, target.parents, (guide, target))
                 self.assertTrue(target.is_file(), (guide, target))
-        callers = ["flow", "architecture", "mechanics", "research", "clean-architecture"]
+        callers = ["swe-design-flow", "architecture", "mechanics", "research", "clean-architecture"]
         if (SKILL.parent / "clean-code/SKILL.md").is_file():
             callers.append("clean-code")
         for caller in callers:

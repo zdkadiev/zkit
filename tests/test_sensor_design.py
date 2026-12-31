@@ -42,8 +42,8 @@ class SensorDesignTest(unittest.TestCase):
                 self.assertIn("no timeout / crash / failure", warnings[1])
             else:
                 self.assertNotIn("WARN ", report)
-        self.invoke("flow/scripts/design_inventory.py")
-        self.invoke("flow/scripts/design_views.py")
+        self.invoke("swe-design-flow/scripts/design_inventory.py")
+        self.invoke("swe-design-flow/scripts/design_views.py")
         return (self.project / "diagrams/DESIGN.md").read_text()
 
     def test_sensor_drilldown_and_refresh(self):

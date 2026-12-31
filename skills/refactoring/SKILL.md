@@ -31,4 +31,4 @@ Use `/zkit:refactoring` on a question, pasted code, repository or diff. Respond 
 - Language mismatch → [adaptations](references/adaptation.md) for identity, inheritance, errors and example execution.
 - Readability or source question → [chapter guide](references/chapters.md), including the practical techniques from *The Art of Readable Code* and the rationale behind Fowler’s catalog.
 
-Consult [Clean Code](../clean-code/SKILL.md) for a local quality judgment, [Clean Architecture](../clean-architecture/SKILL.md) for where a rule belongs, or [Design Patterns](../design-patterns/SKILL.md) for what should vary independently. Use the resulting decision here to plan or execute the transition. None is a prerequisite.
+Consult [Clean Code](../clean-code/SKILL.md) for a local quality judgment, [Clean Architecture](../clean-architecture/SKILL.md) for where a rule belongs, or [GoF Patterns](../gof-patterns/SKILL.md) for what should vary independently. Use the resulting decision here to plan or execute the transition. None is a prerequisite.

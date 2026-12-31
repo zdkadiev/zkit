@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "skills/flow/scripts"
+SCRIPTS = ROOT / "skills/swe-design-flow/scripts"
 LINKER = ROOT / "skills/requirements/scripts/link_docs.py"
 ARCHITECTURE = """# Instrument
 

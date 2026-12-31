@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "skills/flow/scripts/design_views.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "skills/swe-design-flow/scripts/design_views.py"
 
 ARCHITECTURE = """# Sensor instrument — Architecture
 

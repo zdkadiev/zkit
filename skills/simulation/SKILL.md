@@ -5,7 +5,7 @@ description: Design, run or replay a bounded simulation with synthetic events, r
 
 # Simulation
 
-New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../swe-design-flow/references/profile.md) within the user’s chosen scope.
 
 Treat the simulated world, the participants’ observations, their decisions and the judge as separate things. Work in the developer’s language. This is an optional tool, even without a project.
 

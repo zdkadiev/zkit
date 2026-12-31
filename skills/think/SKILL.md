@@ -1,11 +1,11 @@
 ---
 name: think
-description: Explore a design question together in chat, with or without a zkit project. Use for "давай подумаем", "а что если", "проверь мою модель", "think this through", counterexamples or comparing mental models. Use vision for a desired future, challenge for a deliberate critique or a minimal replacement. Use concepting for a product concept or build verdict, research for an evidence report, and flow for stage progress.
+description: Explore a design question together in chat, with or without a zkit project. Use for "давай подумаем", "а что если", "проверь мою модель", "think this through", counterexamples or comparing mental models. Use vision for a desired future, challenge for a deliberate critique or a minimal replacement. Use concepting for a product concept or build verdict, research for an evidence report, and swe-design-flow for stage progress.
 ---
 
 # Think
 
-New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../swe-design-flow/references/profile.md) within the user’s chosen scope.
 
 Help the developer see something they couldn't see before the conversation. Work in their language. A useful distinction, a counterexample or a sharper question can be a complete result. Curiosity alone is a valid goal.
 
@@ -48,4 +48,4 @@ Offer the developer a choice to check now, defer the check, or keep designing un
 
 ## Keep the conversation separate from project state
 
-Default to chat and read-only inspection. Skip project creation, link refresh, generated views, model execution, edits and stage transitions. Agreement in conversation alone doesn't authorise recording a decision. If asked to formalise an outcome, pass the agreed points, unresolved assumptions and sources to the owning step. Preserve the difference between a proposal and an accepted change. Return to `/zkit:flow` only when the developer wants to resume the chain.
+Default to chat and read-only inspection. Skip project creation, link refresh, generated views, model execution, edits and stage transitions. Agreement in conversation alone doesn't authorise recording a decision. If asked to formalise an outcome, pass the agreed points, unresolved assumptions and sources to the owning step. Preserve the difference between a proposal and an accepted change. Return to `/zkit:swe-design-flow` only when the developer wants to resume the chain.

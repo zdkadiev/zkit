@@ -6,7 +6,7 @@ import re
 import sys
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/flow/scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/swe-design-flow/scripts"))
 from project_records import STAGES, is_agreed, parse_decisions
 
 
@@ -67,7 +67,7 @@ def status(project):
                 hint = f" Stale: {detail}." + hint
             return (
                 f"{prefix}{len(agreed)}/{len(STAGES)} agreed: {', '.join(agreed) or 'none'}; "
-                f"next document: {skill}. Step {index}/{len(STAGES)}.{hint} Run /zkit:flow to continue."
+                f"next document: {skill}. Step {index}/{len(STAGES)}.{hint} Run /zkit:swe-design-flow to continue."
             )
     return prefix + "all steps agreed."
 

@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "skills" / "flow" / "scripts"
+SCRIPTS = Path(__file__).resolve().parents[1] / "skills" / "swe-design-flow" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 from design_inventory import access_by_part, load_project, render_inventory
 

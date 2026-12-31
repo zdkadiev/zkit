@@ -5,7 +5,7 @@ description: Design a discriminating test of an assumption or analyse a trial fo
 
 # Experiment
 
-New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../swe-design-flow/references/profile.md) within the user’s chosen scope.
 
 Work in the developer's language. Start with the choice the evidence could change. A claim and a concrete situation are enough. Keep this optional and independent of stage progress. Default to a plan in chat. An experiment design, an authorised run, saving a report and changing a product are distinct requests.
 

@@ -3,7 +3,7 @@
 Use the preview when a reader needs to follow an edge or a part from LikeC4 into the corresponding project record. The launcher uses Python 3, an installed LikeC4 CLI and Pandoc. The checked toolchain uses LikeC4 1.61.0, Pandoc 3.13 and Mermaid CLI 12.2.0. Explicit executable paths take precedence. By default, the launcher looks on PATH, then checks `~/.local/share/zkit/preview-tools/node_modules/.bin` for LikeC4 and Mermaid CLI. To render Mermaid ER, state and sequence diagrams as local SVGs, also provide an installed Mermaid CLI with its browser runtime. The launcher detects `mmdc` on PATH or accepts `--mmdc /path/to/mmdc`. Select a local Chromium executable with `PUPPETEER_EXECUTABLE_PATH` when needed. When it is unavailable, the preview keeps the Mermaid source blocks and reports that fallback.
 
 ```sh
-python3 -B skills/flow/scripts/design_preview.py docs/zkit/<project>
+python3 -B skills/swe-design-flow/scripts/design_preview.py docs/zkit/<project>
 ```
 
 An early project with domain records and no B-n parts or X-n boundaries opens directly at `/docs/domain.md`. This path needs Pandoc and can render SVGs with Mermaid CLI without LikeC4. The preview refreshes the projections only in its temporary snapshot. After architecture or contracts are available the viewer links to the same domain document from the navigation bar.
@@ -11,7 +11,7 @@ An early project with domain records and no B-n parts or X-n boundaries opens di
 For a toolchain installed in a project directory, pass its executable directly.
 
 ```sh
-python3 -B skills/flow/scripts/design_preview.py docs/zkit/<project> \
+python3 -B skills/swe-design-flow/scripts/design_preview.py docs/zkit/<project> \
   --likec4 ./node_modules/.bin/likec4 --pandoc /opt/homebrew/bin/pandoc
 ```
 

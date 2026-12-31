@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 SKILLS = Path(__file__).resolve().parents[1] / "skills"
-sys.path.insert(0, str(SKILLS / "flow/scripts"))
+sys.path.insert(0, str(SKILLS / "swe-design-flow/scripts"))
 from design_constraints import parse_design_constraints
 from ids import rx
 from record_anchors import add_record_anchors

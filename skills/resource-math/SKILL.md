@@ -5,7 +5,7 @@ description: Estimate workload, capacity, unit economics and binding constraints
 
 # Resource math
 
-New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../swe-design-flow/references/profile.md) within the user’s chosen scope.
 
 Take the requirements and produce **a document and a model**: how much work arrives, which resources it consumes, whether the numbers fit the limits the requirements and the budget set, and which assumptions the answer hangs on. Requirements said *what must be true*; this step checks that it *can* be true before anyone draws an architecture around it - the cheapest moment to learn that a budget, a frame time or a battery cannot work.
 
@@ -43,7 +43,7 @@ Read the requirements as a calculator: which are numeric and resource-bound (lat
 Write the **workload model**: the units that arrive (users, organizations, agents, tasks, messages, frames, samples), how many, how often, how bursty, and how they combine. Show the developer the binding resources and the workload in a few lines; ask only what is genuinely open.
 
 ### 3. Fill the inputs - one question at a time
-For a formal interview, follow the shared [rounds and stopping rules](../flow/references/interview.md) with the criteria below. Ask one consequential question at a time. For exploration or advice alone, stay in chat without writing or starting a round.
+For a formal interview, follow the shared [rounds and stopping rules](../swe-design-flow/references/interview.md) with the criteria below. Ask one consequential question at a time. For exploration or advice alone, stay in chat without writing or starting a round.
 
 List the assumptions (`A-n`) the formulas need - about 15-20, not more: merge inputs that always move together, and write inputs that cannot change any verdict as plain constants in the model with a comment (trial runs produced 35-44 assumptions and 5,000-word documents, which buried the three that mattered). For each give a unit, a **best / expected / worst** value, an evidence level (**known** - from a requirement or source; **measured**; **assumed**) and a source. Facts you lack go to `research` (prices, published benchmarks, vendor limits): state your opinion - *recommended / optional / not needed, because …* - and, if the developer agrees, run it in the background; cite `[R-n](research/R-n-<slug>.md)`. For facts only the developer has (expected users, usage pattern, what they are willing to pay or spend), ask **one question per turn, 2-4 options, recommended first marked "(Recommended)"**, in plain language with a concrete example of what changes in the result and what each option means. When the developer says "you decide", take your value, mark it *assumed* and give the cheapest validation (a measurement, a spike, a pilot - it becomes a task at the roadmap).
 

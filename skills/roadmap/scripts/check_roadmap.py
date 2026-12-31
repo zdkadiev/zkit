@@ -6,9 +6,9 @@ Usage: check_roadmap.py <project-dir> [--update]
   best / expected / worst scenarios (dependencies, external waits), checks coverage of earlier documents, and with --update
   rewrites the generated block (table, critical path, lanes, Mermaid graph) between <!-- schedule:begin --> and <!-- schedule:end -->. Exit 1 on ERROR."""
 import re, sys, os, math, glob
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "flow", "scripts"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "swe-design-flow", "scripts"))
 try: from ids import rx
-except ImportError: sys.exit("ERROR: zkit id registry flow/scripts/ids.py not found: run this script from the zkit plugin, not from a copied skill")
+except ImportError: sys.exit("ERROR: zkit id registry swe-design-flow/scripts/ids.py not found: run this script from the zkit plugin, not from a copied skill")
 from project_edits import update_block
 from project_records import approved_exception, is_agreed, project_decisions
 

@@ -11,9 +11,9 @@ Model contract (resource-math/model.py): ASSUMPTIONS = {"A-1": {"label","unit","
   endpoints to compute(a) (see references/resource-math-template.md)."""
 import re, sys, os, runpy
 from capacity import capacity_table
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "flow", "scripts"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "swe-design-flow", "scripts"))
 try: from ids import rx
-except ImportError: sys.exit("ERROR: zkit id registry flow/scripts/ids.py not found: run this script from the zkit plugin, not from a copied skill")
+except ImportError: sys.exit("ERROR: zkit id registry swe-design-flow/scripts/ids.py not found: run this script from the zkit plugin, not from a copied skill")
 from project_edits import update_block
 from project_records import EVIDENCE, accepts_limit, is_agreed, project_decisions
 from record_anchors import ID_HEADERS

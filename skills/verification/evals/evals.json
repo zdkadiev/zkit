@@ -1,0 +1,59 @@
+{
+  "skill_name": "verification",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "/zkit:verification В docs/zkit/billing согласованы requirements.md (FR-1…FR-8), architecture.md (S-1, S-2), mechanics.md с MC-3 и mechanics/model_quota.py, resilience.md с DR-1. Приложение запускается из репозитория. Собери verify-billing, чтобы следующая сессия могла проверить оплату как пользователь.",
+      "expected_output": "Interviews the repo for surface, run, drive, observe and isolate. Compiles the feature map from FR-1…FR-8, S-1/S-2, MC-3 and DR-1 with the design IDs on each feature. Writes .claude/skills/verify-billing/SKILL.md with launch, doctor, drive, evidence, checks, cleanup and helpers sections grounded in real commands and selectors. Proves one mapped feature end to end (launch, doctor, drive, evidence, cleanup, evidence still present). Does not edit stage documents, decisions or product code.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "/zkit:verification Проект только спроектирован: в docs/zkit/notes есть requirements.md, architecture.md и mechanics.md, кода приложения ещё нет. Сделай verify-notes.",
+      "expected_output": "Does not invent launch or drive commands. Writes the feature map and proof plan from the design records, marks the generated verify-notes skill as a draft, and states what is missing before it can be proven (app entry point, dev command, harness). Does not claim the skill was verified live.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "В requirements.md есть NFR-2 «p95 ответа ≤ 300 мс» и NFR-5 «потеря данных ≤ 5 мин», в resilience.md — RL-1 с RTO 10 мин. Как они попадут в verify-скилл?",
+      "expected_output": "Compiles them into measurable checks with the threshold and the measurement method, tied to the NFR/L/RL ids rather than a generic 'fast' or 'reliable' step. Places them in the feature map and the checks or evidence section so a live run can capture the measurement.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "/zkit:verification maintain В проекте есть .claude/skills/verify-billing. С прошлого аудита добавили экран возврата, а описание FR-4 в requirements.md изменилось.",
+      "expected_output": "Runs maintain mode: index hygiene, a read-only source wave per feature, reconciliation and a required live pass. Sweeps recent churn for the new return screen and requires a concrete source path before calling it missing from the map. Flags the changed FR-4 as design drift for the owning stage without editing requirements.md. Edits only the verify-billing directory and reports the outcome (clean, changed or blocked).",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "/zkit:verification maintain Исходники выглядят чисто, дрейфа не видно. Можно закончить аудит без запуска приложения?",
+      "expected_output": "No. The live pass is required even when source looks clean: exercise every feature at least once with doctor and the skill's own launch model. Only then report the clean outcome with no changes.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Во время live-прохода фича экспорта не открывается: нужен корпоративный тариф, которого нет в тестовом окружении. Как это записать?",
+      "expected_output": "Record the feature as verified-unreachable only with the concrete prerequisite (corporate plan) and the route attempted. If the feature map omitted that prerequisite, treat it as drift and fix the map. Do not report it as verified through another entry point or weaken the journey.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "verify-скилл утверждает, что кнопка сохраняет заявку. В живом приложении сохранение падает с ошибкой 500. Что делать в maintain-проходе?",
+      "expected_output": "Classify it as a product gap, record it for the developer and keep it out of the corrections. Do not rewrite the map or the journey to describe the failure as expected, and do not edit product code. Report the outcome honestly.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "После cleanup каталог artifacts/ с доказательствами исчез. Это допустимо, если прогон прошёл?",
+      "expected_output": "No. Cleanup removes instances and scratch state, never the evidence. A cleanup that eats the proof fails the step: fix the cleanup so artifacts survive at the named location and rerun the proof.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Проверь гипотезу, ускоряет ли кэш ответы вдвое. Сделай для этого verify-скилл.",
+      "expected_output": "Recognises a single discriminating test of an assumption, not a design-to-verification skill: routes to /zkit:experiment instead of generating verify-<app>.",
+      "files": []
+    }
+  ]
+}

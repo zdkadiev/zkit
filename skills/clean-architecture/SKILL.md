@@ -5,7 +5,7 @@ description: Apply Clean Architecture and SOLID when researching software design
 
 # Clean Architecture
 
-Use `/zkit:clean-architecture` directly on a question, code, diff or design. Work within the requested scope. Advice and review stay read-only. No zkit project, document or stage change is required. For explicit zkit profile requests only, follow [conversation preferences](../flow/references/profile.md).
+Use `/zkit:clean-architecture` directly on a question, code, diff or design. Work within the requested scope. Advice and review stay read-only. No zkit project, document or stage change is required. For explicit zkit profile requests only, follow [conversation preferences](../swe-design-flow/references/profile.md).
 
 Start with a behavior to preserve and a plausible change. Who can request that change? Trace the callers, decision and state owner. What else would need editing, retesting or redeploying? **Before adding an abstraction**, name the problem it solves and the complexity it adds. Compare a simpler option and the cost of waiting. Keeping the current design can be the best answer.
 
@@ -30,7 +30,7 @@ Use SOLID to reason about consequences. Apply the relevant principles without sc
 
 ## Read only what helps this decision
 
-When a boundary is clear but the collaboration is open, use [`/zkit:design-patterns`](../design-patterns/SKILL.md) to compare ways to construct, adapt or coordinate its participants. Verify that a new variant preserves the owner’s guarantees and dependency direction. Keep a direct call where it suffices.
+When a boundary is clear but the collaboration is open, use [`/zkit:gof-patterns`](../gof-patterns/SKILL.md) to compare ways to construct, adapt or coordinate its participants. Verify that a new variant preserves the owner’s guarantees and dependency direction. Keep a direct call where it suffices.
 
 Hexagonal architecture, use cases, domain models, transactions, dependency injection and testing strategies are contextual tools. Package trees, separate models, mappings, controller or interface counts and build splits are optional techniques.
 

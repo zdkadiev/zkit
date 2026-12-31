@@ -1,13 +1,13 @@
 ---
-name: design-patterns
+name: gof-patterns
 description: Research, design, implement, refactor or review how software components collaborate, vary or get created. Use for concrete choices even without a pattern name, e.g. adding providers touches several switches, wrappers change call order, «как расширить без переписывания», «какой паттерн выбрать» or «убрать лишнюю абстракцию». Compare GoF patterns with simpler alternatives. Skip mechanical edits, naming alone and unrelated project stages.
 ---
 
-# Design patterns
+# GoF patterns
 
 **What should we be able to change independently, and what must remain true when we change it?**
 
-Use `/zkit:design-patterns` on a question, design, codebase or diff. Answer in the developer’s language, including English or Russian. Advice and review stay read-only. Implement only when requested, in the requested medium. The helper requires no project setup or report and leaves the stage counter unchanged. A calling stage keeps its document ownership, scope and approvals. For explicit profile requests follow [conversation preferences](../flow/references/profile.md).
+Use `/zkit:gof-patterns` on a question, design, codebase or diff. Answer in the developer’s language, including English or Russian. Advice and review stay read-only. Implement only when requested, in the requested medium. The helper requires no project setup or report and leaves the stage counter unchanged. A calling stage keeps its document ownership, scope and approvals. For explicit profile requests follow [conversation preferences](../swe-design-flow/references/profile.md).
 
 ## Make the decision
 

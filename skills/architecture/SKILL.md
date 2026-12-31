@@ -5,7 +5,7 @@ description: Design a zkit system’s parts, ownership, internal interfaces, C4 
 
 # Architecture
 
-New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../swe-design-flow/references/profile.md) within the user’s chosen scope.
 
 Take the requirements, the numbers, the boundaries and the data, and produce **one file**: the structure that makes them true - which big parts exist, what each is responsible for and owns, how they talk, which few expensive decisions (including the technology under them) shape everything else - with proof that it can meet the requirements. Earlier steps said *what must be true*, *how much*, *what crosses the edge* and *what is stored*; this step answers *what structure carries all that*, so that `mechanics`, `resilience` and `roadmap` have something solid to refine.
 
@@ -44,7 +44,7 @@ Zkit docs folder: default `docs/zkit/`; `AGENTS.md`/`CLAUDE.md` may name another
 Read everything as an architect: which requirements are *architecturally significant* (hard to meet, numeric, cross-cutting, or constraining the structure), which resource-math limits and ceilings bind a part, which boundaries `X-n` need a dedicated guardian, which entities `E-n` need a transaction, isolation or a deletion path. Write the driver table (driver → why it shapes the structure), rank the top 3-5 quality attributes, and gather the constraints and load figures the design is sized against. Show this to the developer in a few lines and ask only if the ranking is genuinely open (e.g. cost vs. reliability) - one question, with your recommendation.
 
 ### 3. Settle the forks - one question at a time
-For a formal interview, follow the shared [rounds and stopping rules](../flow/references/interview.md) with the criteria below. Ask one consequential question at a time. For exploration or advice alone, stay in chat without writing or starting a round.
+For a formal interview, follow the shared [rounds and stopping rules](../swe-design-flow/references/interview.md) with the criteria below. Ask one consequential question at a time. For exploration or advice alone, stay in chat without writing or starting a round.
 
 List the decisions that are expensive to reverse: adopt vs. build a foundation, how work is modelled (workers, actors, agents), where isolated environments live, how approvals are enforced, tenant isolation, how state and history are kept (database engine, queue, file storage), managed vs. self-hosted, runtime and language, hosting. For each fork:
 - 2-3 genuinely different options, what each costs and where it is the wrong choice, compared on the drivers **and on resource-math prices and limits**, with your recommendation.
@@ -52,10 +52,12 @@ List the decisions that are expensive to reverse: adopt vs. build a foundation, 
 - Ask the developer **one question per turn, 2-4 options, your recommended one first marked "(Recommended)"**, in plain language with a concrete example of what goes wrong and what each option means (they may not share your jargon); use an interactive question tool if available. Decide yourself only forks that are pure engineering with an obvious winner, and say so. When the developer says "you decide", take your recommendation and mark it *assumed* with the way to validate it.
 - Record each settled fork as `D-<n>` in `decisions.md` (anchor, `### D-<n>: …`, status, alternatives, why, date; continue numbering).
 
+When a fork has several genuinely different complete structures and one attempt would lock in the wrong shape, offer [`/zkit:arena`](../arena/SKILL.md) to compare independent candidates against a rubric. The arena returns a synthesized candidate and a synthesis note; the decision, its `D-n` and the document stay here.
+
 ### 4. Build the structure
 Derive parts (`B-n`) from the decisions and drivers. For software, apply [`/zkit:clean-architecture`](../clean-architecture/SKILL.md) when choosing responsibilities and dependency direction. Trace a likely change across the proposed boundary. Split when the benefit justifies the extra coordination. A local module may suffice. Keep package layouts and code-level interfaces out of the system design unless they carry an architectural guarantee.
 
-Use [`/zkit:design-patterns`](../design-patterns/SKILL.md) when a concrete variation changes how software parts collaborate. Compare the next variant and a failure against a direct exchange. Reflect only consequential differences in ownership, interfaces and scenarios here. A pattern name alone creates no part, interface or decision record.
+Use [`/zkit:gof-patterns`](../gof-patterns/SKILL.md) when a concrete variation changes how software parts collaborate. Compare the next variant and a failure against a direct exchange. Reflect only consequential differences in ownership, interfaces and scenarios here. A pattern name alone creates no part, interface or decision record.
 
 When a software change spans parts, use [`/zkit:clean-code`](../clean-code/SKILL.md) to check whether they duplicate one decision or merely use similar data. Identify who can change the rule, who owns mutable state and how a scenario would reveal disagreement. Keep the result at the level of responsibilities and guarantees.
 
@@ -77,7 +79,7 @@ A legacy interface table missing both Protocol and Entity effects keeps its exis
 The **clarity gate** for the status *agreed*: every Must requirement is covered by a part; every boundary handled and every entity owned; no fork is still open; each architectural assumption that carries a Must requirement has a named validation (a spike or measurement - it becomes a task at the roadmap stage); the reviewer's findings are resolved or recorded. The developer can end the loop earlier; then the status stays *draft* and the open items sit at the top.
 
 ### 8. Write the file
-Write `architecture.md` in the project folder in the developer's language, using `references/architecture-template.md` (read it before writing). If the file exists, read and revise it: keep IDs, add a short `## Changes since previous version`. Set the header's `Based on` line to the actual dates of the earlier documents (the script uses them to detect drift) and record the check outcome in *Consistency check*. Run `link_docs.py` at the end (write mentions as plain `D-<n>`). When the developer requests navigable views, follow the **Browse a design** workflow in the `flow` skill. It builds a Markdown inventory and optional LikeC4 views from these records. Keep Mermaid and adjacent record links available in repository Markdown.
+Write `architecture.md` in the project folder in the developer's language, using `references/architecture-template.md` (read it before writing). If the file exists, read and revise it: keep IDs, add a short `## Changes since previous version`. Set the header's `Based on` line to the actual dates of the earlier documents (the script uses them to detect drift) and record the check outcome in *Consistency check*. Run `link_docs.py` at the end (write mentions as plain `D-<n>`). When the developer requests navigable views, follow the **Browse a design** workflow in the `swe-design-flow` skill. It builds a Markdown inventory and optional LikeC4 views from these records. Keep Mermaid and adjacent record links available in repository Markdown.
 
 Then a short chat summary: the architecture in two sentences, the 2-3 decisions that matter most, the check results, the riskiest assumption and how it will be validated, changes forced on earlier documents, what is open; offer another question round if gaps remain; name the next step (`mechanics`). Don't paste the document.
 

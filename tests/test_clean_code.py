@@ -70,7 +70,7 @@ class CleanCodeTests(unittest.TestCase):
                 target = (SKILL / "references" / link).resolve()
                 self.assertIn(SKILL.parent, target.parents, (name, link))
                 self.assertTrue(target.is_file(), (name, link))
-        for caller in ("flow", "research", "contracts", "architecture", "mechanics"):
+        for caller in ("swe-design-flow", "research", "contracts", "architecture", "mechanics"):
             directory = SKILL.parent / caller
             content = (directory / "SKILL.md").read_text(encoding="utf-8")
             links = re.findall(r"\]\(([^)#]+/SKILL\.md)(?:#[^)]*)?\)", content)

@@ -5,7 +5,7 @@ description: Turn the concept and decisions into testable functional and non-fun
 
 # Requirements
 
-New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../swe-design-flow/references/profile.md) within the user’s chosen scope.
 
 Take the concept document and produce **one file**: a numbered, testable statement of what the system must do and how well, precise enough that the next stage (`resource-math`) can be judged against it and the last stage (`roadmap`) can be traced to it. The concept said *what we'd build and why*; this step pins down *what exactly must be true when it is built*.
 
@@ -49,7 +49,7 @@ Do the work you can do alone, so the developer reviews instead of authors:
 - Check the draft against the concept: every success criterion and in-scope capability should map to at least one requirement, and every requirement should map back to something — an orphan means either invented scope or a missing concept item.
 
 ### 3. Close the gaps — one question at a time, until the picture is clear
-For a formal interview, follow the shared [rounds and stopping rules](../flow/references/interview.md) with the criteria below. Ask one consequential question at a time. For exploration or advice alone, stay in chat without writing or starting a round.
+For a formal interview, follow the shared [rounds and stopping rules](../swe-design-flow/references/interview.md) with the criteria below. Ask one consequential question at a time. For exploration or advice alone, stay in chat without writing or starting a round.
 
 This loop ends on clarity or on the developer's decision at a round end, not on tiredness. Don't propose wrapping up while the **clarity gate** is open: (1) every Must requirement whose number or scope rests on your assumption has been shown to the developer and either confirmed (basis `confirmed`) or knowingly deferred to a named validation (`assumed → P-n`); (2) no open conflict between requirements, or between requirements and the concept; (3) no open question in the log that blocks a Must; (4) the preconditions' outcomes are either known or listed as gates. The check script prints a `CLARITY` line with exactly what is left; use it to choose the next question and to tell the developer how far from clear the document is. The developer can always end the loop; then the document stays `Status: draft` and the remaining gaps are listed at the top. Only when the gate passes, set `Status: agreed` — the script refuses that status while the gate is open.
 Ask about the gaps that change the outcome most: a number you can't derive (latency, volume, budget per user), a priority fork (is this must-have for v1?), a conflict between two requirements, a boundary between v1 and later. One question per turn, **2-4 concrete options with your recommended one first, marked "(Recommended)", and a one-line reason**; use an interactive question tool (e.g. AskUserQuestion) if available, plain text otherwise. For numbers, offer concrete values with the reasoning, not "how fast do you want it?". When the developer is unsure or says "you decide", take your recommendation and mark it *assumed*. Skip questions whose answer wouldn't change a requirement. Check in before closing ("I think the list is complete — anything missing before I write it up?"); the developer can end the loop at any time.

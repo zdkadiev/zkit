@@ -7,7 +7,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
-FLOW = SKILLS / "flow/scripts"
+FLOW = SKILLS / "swe-design-flow/scripts"
 CHECK = SKILLS / "domain/scripts/check_domain.py"
 LINK = SKILLS / "requirements/scripts/link_docs.py"
 TEMPLATE = SKILLS / "domain/references/domain-template.md"

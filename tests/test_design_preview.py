@@ -12,7 +12,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "skills/flow/scripts/design_preview.py"
+SCRIPT = ROOT / "skills/swe-design-flow/scripts/design_preview.py"
 SENSOR = ROOT / "tests/fixtures/sensor"
 PANDOC = shutil.which("pandoc")
 STUB = """#!/usr/bin/env python3

@@ -5,7 +5,7 @@ description: Develop a researched product or system concept, assess whether to b
 
 # Concepting
 
-New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../flow/references/profile.md) within the user’s chosen scope.
+New chats start with the profile off. For explicit profile requests, follow [conversation preferences](../swe-design-flow/references/profile.md) within the user’s chosen scope.
 
 For a desired future without a request for a product concept, route to `/zkit:vision`. A vision is optional. When an existing header or the developer explicitly ties the project to one, read the identified source if available. Preserve the reference and explain the project's contribution as a hypothesis with a failure signal. Keep product feasibility and the wider aspiration separate. If the source is missing, report the gap and proceed with the available intent. Never infer an association from folder proximity.
 
@@ -41,7 +41,7 @@ Rules of thumb:
 ## Workflow
 
 ### 1. Clarify together — the agent brings answers, not just questions
-For a formal interview, follow the shared [rounds and stopping rules](../flow/references/interview.md) with the criteria below. Ask one consequential question at a time. For exploration or advice alone, stay in chat without writing or starting a round.
+For a formal interview, follow the shared [rounds and stopping rules](../swe-design-flow/references/interview.md) with the criteria below. Ask one consequential question at a time. For exploration or advice alone, stay in chat without writing or starting a round.
 
 The idea lives in the developer's head, but clarity is a joint job: don't hand the developer a questionnaire. First do the thinking you can do alone — restate the idea in 2-4 sentences, infer the most plausible intent, audience and scope, and run a quick search if a fact would sharpen a question (e.g. "does a standard tool for this already exist?").
 
@@ -94,7 +94,7 @@ Write a single Markdown file, in the developer's language. It lives in a **proje
 docs/zkit/
   <project>/                  a project: "mvp", or a big feature (kebab-case name); everything about it lives here
     concept.md
-    requirements.md           (later stages add resource-math.md, ux.md, contracts.md, data.md, architecture.md, ... in the same folder, and the step folders of the layout in the `flow` skill)
+    requirements.md           (later stages add resource-math.md, ux.md, contracts.md, data.md, architecture.md, ... in the same folder, and the step folders of the layout in the `swe-design-flow` skill)
     decisions.md              ONE file: every decision as an entry `### D-<n>: title`, numbered within the project
     research/R-<n>-<slug>.md  one file per research question, numbered within the project
 ```

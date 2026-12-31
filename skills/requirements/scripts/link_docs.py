@@ -23,12 +23,12 @@ import os, re, sys
 from pathlib import Path
 from urllib.parse import unquote
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "flow", "scripts"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "swe-design-flow", "scripts"))
 try:
     from ids import IDS, rx  # the id registry: one owner document per prefix
 except ImportError:
     sys.exit(
-        "ERROR: zkit id registry flow/scripts/ids.py not found: run this script from the zkit plugin, not from a copied skill"
+        "ERROR: zkit id registry swe-design-flow/scripts/ids.py not found: run this script from the zkit plugin, not from a copied skill"
     )
 
 from design_markdown import INLINE_CODE
@@ -383,7 +383,7 @@ def verify_ids(d, rd, paths, stage_docs, design_paths, docs_all, decisions, rfil
                 % (rf, xs, "; --fix-ids renames К-n to Q-n" if x == "К" and f == req_p else "")
             )
         else:
-            warns.append("%s: prefix %s- (%s) is not in the id registry (flow/scripts/ids.py)" % (rf, x, xs))
+            warns.append("%s: prefix %s- (%s) is not in the id registry (swe-design-flow/scripts/ids.py)" % (rf, x, xs))
     flagged = {i for xs in local.values() for i in xs}
     for i, fs in sorted(cited.items()):
         pre = i.split("-")[0]

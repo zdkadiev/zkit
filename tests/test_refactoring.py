@@ -196,7 +196,7 @@ class Guides(unittest.TestCase):
                 target = (path.parent / filename).resolve() if filename else path
                 self.assertIn(SKILL.parent, target.parents, (path, link))
                 self.assertTrue(target.is_file(), (path, link))
-                self.assertNotIn(SKILL.parent / "flow", target.parents)
+                self.assertNotIn(SKILL.parent / "swe-design-flow", target.parents)
                 if anchor:
                     headings = re.findall(r"^#+ (.+)$", target.read_text(), re.M)
                     self.assertIn(anchor, [h.lower().replace(" ", "-") for h in headings], (path, link))

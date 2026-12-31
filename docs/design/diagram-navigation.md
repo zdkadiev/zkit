@@ -39,7 +39,7 @@ Use the existing sensor design. A reader should be able to open the instrument, 
 
 Before adopting a renderer, test the same route from repository Markdown and the interactive preview. Rename a part, change the protocol once, and add a second exchange between the same participants. Both readers should show the new facts, preserve link targets and distinguish the two interfaces. Accept the optional build if it meets those checks and authors can maintain the design in one place. Otherwise ship linked Markdown views and revisit the interactive build when a concrete navigation need remains.
 
-See the [browse workflow](../../skills/flow/SKILL.md#browse-a-design) for the installed commands and optional preview dependencies.
+See the [browse workflow](../../skills/swe-design-flow/SKILL.md#browse-a-design) for the installed commands and optional preview dependencies.
 
 ## Sources
 

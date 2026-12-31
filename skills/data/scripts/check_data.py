@@ -2,9 +2,9 @@
 """Mechanical check of data.md (logical data model) against requirements, resource-math and contracts of one zkit project.
 Usage: check_data.py <project-dir>   (exit 1 on ERROR). Stdlib only (resource-math/model.py is imported when present)."""
 import re, sys, os, importlib.util
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "flow", "scripts"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "swe-design-flow", "scripts"))
 try: from ids import rx
-except ImportError: sys.exit("ERROR: zkit id registry flow/scripts/ids.py not found: run this script from the zkit plugin, not from a copied skill")
+except ImportError: sys.exit("ERROR: zkit id registry swe-design-flow/scripts/ids.py not found: run this script from the zkit plugin, not from a copied skill")
 from project_records import is_agreed
 from record_anchors import ID_HEADERS
 
