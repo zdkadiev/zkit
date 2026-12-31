@@ -1,6 +1,6 @@
 {
   "name": "zkit",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Explore ideas, challenge assumptions, run experiments and simulations, compare parallel design candidates in an arena, compile the design into a verification skill, design systems and apply Clean Architecture, GoF patterns, Clean Code and refactoring to software decisions.",
   "author": {
     "name": "Zaur Kadiev"
