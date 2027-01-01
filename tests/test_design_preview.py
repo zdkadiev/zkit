@@ -1,5 +1,6 @@
 """Exercise the localhost preview through its public command and HTTP routes."""
 from contextlib import contextmanager
+import json
 from pathlib import Path
 import re
 import shutil
@@ -141,6 +142,32 @@ Path(sys.argv[sys.argv.index("-o") + 1]).write_text('<svg xmlns="http://www.w3.o
             with self.assertRaises(HTTPError) as context:
                 urlopen(Request(base, headers={"Host": "untrusted.example"}), timeout=3)
             self.assertEqual(context.exception.code, 403)
+
+    @unittest.skipUnless(PANDOC, "preview integration requires local pandoc")
+    def test_search_page_indexes_records_and_documents(self):
+        with self.server() as base:
+            with urlopen(base + "search.html", timeout=3) as response:
+                self.assertEqual(response.headers.get_content_type(), "text/html")
+                page = response.read().decode()
+            self.assertIn('role="combobox"', page)
+            self.assertIn('src="/search.js"', page)
+            self.assertIn("Content-Security-Policy", page)
+            payload = re.search(r'<script type="application/json" id="search-index">(.*?)</script>', page, re.S)
+            self.assertIsNotNone(payload)
+            index = json.loads(payload[1])
+            records = {record["id"]: record for record in index["records"]}
+            for rid in ("FR-1", "B-2", "S-1", "MC-1", "D-1"):
+                self.assertIn(rid, records)
+            self.assertEqual(records["FR-1"]["url"], "/docs/requirements.md#FR-1")
+            self.assertIn("requirements.md", {doc["path"] for doc in index["documents"]})
+            with urlopen(base + "search.js", timeout=3) as response:
+                script = response.read().decode()
+            self.assertIn("ArrowDown", script)
+            self.assertIn("suggestions", script)
+            with urlopen(base + "docs/requirements.md", timeout=3) as response:
+                requirements = response.read().decode()
+            self.assertIn('id="FR-1"', requirements)
+            self.assertIn('href="/search.html"', requirements)
 
     def test_reports_missing_executable(self):
         result = subprocess.run(self.command() + ["--likec4", str(self.root / "missing")], capture_output=True, text=True)

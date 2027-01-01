@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Serve an offline LikeC4 build and its linked design documents on localhost."""
+"""Serve an offline LikeC4 build, its linked design documents and a record search page on localhost."""
 import argparse
 from collections import deque
 import errno
@@ -19,6 +19,7 @@ import tempfile
 from urllib.parse import unquote, urlsplit
 
 from design_inventory import LINK, load_project, render_inventory
+from design_search import build_search_index, write_search
 from design_views import generate
 from preview_mermaid import MermaidPreview
 from record_anchors import add_record_anchors, content_lines
@@ -166,12 +167,13 @@ def build_preview(project, work, site, docs_url, likec4, pandoc, mmdc):
              "--use-hash-history", "--no-app-config", "--no-build-webcomponent"], cwd=work)
         if not (site / "index.html").is_file():
             raise ValueError("LikeC4 build produced no index.html")
-    navigation = ['<a href="/docs/diagrams/DESIGN.md">Design inventory</a>']
+    navigation = ['<a href="/search.html">Search</a>', '<a href="/docs/diagrams/DESIGN.md">Design inventory</a>']
     if not domain_only:
         navigation.insert(0, '<a href="/">Interactive diagrams</a>')
     if has_domain:
         navigation.append('<a href="/docs/domain.md">Domain</a>')
     mermaid = MermaidPreview(site, mmdc)
+    write_search(site, build_search_index(sources, records), ' · '.join(navigation))
     for path in sorted(sources.rglob("*")):
         if not path.is_file():
             continue
