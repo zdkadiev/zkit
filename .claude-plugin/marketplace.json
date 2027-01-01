@@ -1,0 +1,16 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
+  "name": "zkit",
+  "description": "Explore ideas, compare designs, search design records, generate verification skills, practice explaining code and apply Clean Architecture, GoF patterns, Clean Code and refactoring.",
+  "owner": {
+    "name": "Zaur Kadiev"
+  },
+  "plugins": [
+    {
+      "name": "zkit",
+      "description": "Explore ideas, compare designs, search design records, generate verification skills, practice explaining code and apply Clean Architecture, GoF patterns, Clean Code and refactoring.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
