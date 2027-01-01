@@ -13,6 +13,7 @@ Honour the requested output and limits first. These helpers work with a pasted s
 
 - For a standalone software design, implementation or code review question about responsibilities, layers, interfaces or coupling, use [`/zkit:clean-architecture`](../clean-architecture/SKILL.md). A request for a zkit stage document stays with the owning stage. A code question alone leaves the step counter unchanged.
 - For a concrete choice about how software components collaborate, vary or get created, use [`/zkit:gof-patterns`](../gof-patterns/SKILL.md) even when no pattern is named. Examples include adding a provider across several switches, deciding who controls transitions or removing a redundant wrapper. A stage request stays with its owner.
+- For a developer learning an implementation or asking to test their own understanding of a change, use [`/zkit:understanding`](../understanding/SKILL.md). Keep the session interactive and separate from code review and product verification.
 - For local code design, development, refactoring or review involving readability, behavior, errors, tests or shared state, use [`/zkit:clean-code`](../clean-code/SKILL.md). Work directly on the supplied question or code. Combine perspectives only where the decision needs them. Keep advice and review read-only.
 - For a request to restate the developer's goal or problem in your own words before work, or an ambiguous request where confirming a shared reading comes first, use [`/zkit:in-your-own-words`](../in-your-own-words/SKILL.md). Restate and stop for confirmation. No project, document or stage change; open-ended discussion goes to `/zkit:think`.
 - For a request to generate and compare several complete design alternatives for one open question in parallel, or «арена», «сравни варианты дизайна», use [`/zkit:arena`](../arena/SKILL.md). Frame the brief and rubric before spawning candidates; return the synthesized design with its synthesis note. Stop before checks or stage edits; a critique of a single design stays with `/zkit:challenge`.
@@ -40,7 +41,7 @@ If the developer reopens a premise, use `think` to explore it without advancing 
 ## The order
 `concepting` → `requirements` → `resource-math` → `ux` (optional) → `contracts` → `data` → `architecture` → `mechanics` → `resilience` → `roadmap`
 
-`vision`, `think`, `domain`, `challenge`, `arena`, `research`, `experiment`, `evolution`, `simulation`, `verification`, `clean-architecture`, `gof-patterns`, `clean-code` and `in-your-own-words` are available independently at any point.
+`vision`, `think`, `domain`, `challenge`, `arena`, `research`, `experiment`, `evolution`, `simulation`, `verification`, `clean-architecture`, `gof-patterns`, `clean-code`, `in-your-own-words` and `understanding` are available independently at any point.
 
 | Step | File in `docs/zkit/<project>/` |
 |---|---|

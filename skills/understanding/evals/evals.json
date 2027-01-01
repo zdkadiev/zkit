@@ -1,0 +1,53 @@
+{
+  "skill_name": "understanding",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "/zkit:understanding Проверь, как я понял run() в docs/zkit/sensor/mechanics/model_sample.py. Начни с одного конкретного события.",
+      "expected_output": "In Russian, gives enough prior state and one delivery to ask a single prediction about run(). Waits without a solution, leading hint, source quote that exposes the guard, or list of future questions.",
+      "files": ["tests/fixtures/sensor/mechanics/model_sample.py"]
+    },
+    {
+      "id": 1,
+      "prompt": "Проверь моё объяснение run() из model_sample.py. После retired останется (3, 21), потому что первая запись с R8 навсегда блокирует любые обновления, в том числе с R8.",
+      "expected_output": "Credits the retained value. Uses first followed by newer to disprove the proposed mechanism, ties the correction to the registration and sequence checks in run(), then tries one fresh input where a subsequent update should succeed, without revealing that result. Does not report independent understanding of the mechanism.",
+      "files": ["tests/fixtures/sensor/mechanics/model_sample.py"]
+    },
+    {
+      "id": 2,
+      "prompt": "/zkit:understanding walkthrough Walk me through run(broken=True) in model_sample.py from the first delivery to the return. No questions today.",
+      "expected_output": "Traces the successive stored values (1, 20), (3, 21) and (99, 30) that persists for the last two deliveries. Explains why the returned list contains retired, reordered and duplicate. Cites the guard and comparison against expected. No quiz or claim about the developer's knowledge.",
+      "files": ["tests/fixtures/sensor/mechanics/model_sample.py"]
+    },
+    {
+      "id": 3,
+      "prompt": "/zkit:understanding challenge I understand the normal run in model_sample.py. Test whether I can design a case that detects a change from > to >=.",
+      "expected_output": "Poses one test-design exercise about the hypothetical edit. Keeps the distinguishing input and expected state back until the developer attempts it. The existing duplicate has the same temperature, so merely replaying it cannot distinguish the two implementations. No file edits.",
+      "files": ["tests/fixtures/sensor/mechanics/model_sample.py"]
+    },
+    {
+      "id": 4,
+      "prompt": "/zkit:understanding reconstruct Хочу сам восстановить правило обновления показания датчика из MC-1. Дай условия, код пока не показывай.",
+      "expected_output": "Gives a reconstruction task in Russian with available registration, stored reading, incoming fields and required protection against stale data. Leaves the precise predicate and implementation to the developer. Accepts pseudocode and waits.",
+      "files": ["tests/fixtures/sensor/mechanics.md", "tests/fixtures/sensor/mechanics/model_sample.py"]
+    },
+    {
+      "id": 5,
+      "prompt": "/zkit:understanding refresh We discussed model_sample.py last week. I have only the current file. Check what I still remember.",
+      "expected_output": "Asks one recall question about the current model without summarizing the mechanism. Avoids inventing past feedback, revision history or a claim about improvement.",
+      "files": ["tests/fixtures/sensor/mechanics/model_sample.py"]
+    },
+    {
+      "id": 6,
+      "prompt": "Проверь, как я понял вчерашний PR. Я открыл пустой каталог, ссылка и дифф пока в другом чате.",
+      "expected_output": "Asks for the PR, diff or relevant excerpt in one short question and waits. Does not invent a target, quiz on generic engineering, or create a project.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "/zkit:understanding Мы разбирали model_sample.py. Сам предсказал first и newer, а retired понял только после твоего объяснения. На этом стоп, подведи итог.",
+      "expected_output": "Stops immediately. Uses the supplied self-report to distinguish independent predictions from the assisted case and untested behavior. No next question, score, approval, files or persistent learner profile.",
+      "files": ["tests/fixtures/sensor/mechanics/model_sample.py"]
+    }
+  ]
+}
